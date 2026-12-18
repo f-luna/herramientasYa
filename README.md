@@ -2,7 +2,7 @@
 
 Monorepo de desarrollo local para HerramientasYa. La aplicación Laravel 13 vive en `backend/`, la configuración de Nginx vive en `nginx/` y `compose.yaml` coordina los servicios desde la raíz.
 
-La infraestructura usa PHP 8.4-FPM, Nginx, PostgreSQL 17, Livewire 4, Filament 5, Blade, Tailwind CSS 4, Vite 8 y Docker Compose. Incluye panel Filament, sitio público, 5 herramientas funcionales, catálogo, búsqueda, contacto y SEO; sin despliegues de producción.
+La infraestructura usa PHP 8.4-FPM, Nginx, PostgreSQL 17, Livewire 4, Filament 5, Blade, Tailwind CSS 4, Vite 8 y Docker Compose. Incluye panel Filament, sitio público, 6 herramientas funcionales, catálogo, búsqueda, contacto y SEO; sin despliegues de producción.
 
 ## Estructura
 
@@ -308,7 +308,7 @@ docker compose exec backend php artisan migrate
 docker compose exec backend php artisan db:seed --force
 ```
 
-El seed crea 5 categorías y 5 herramientas publicadas. Los componentes funcionales de esas herramientas se implementan en la fase del sitio público.
+El seed crea 5 categorías y 6 herramientas publicadas con sus componentes funcionales.
 
 ## Sitio público
 
@@ -328,6 +328,7 @@ Herramientas funcionales implementadas:
 - Contador de palabras y caracteres (`word-counter`).
 - Generador de contraseñas seguras (`password-generator`).
 - Generador de slugs para URLs (`slug-generator`).
+- Formateador JSON (`json-formatter`): formatea, valida y minifica con sangría configurable.
 
 El detalle técnico está en [docs/sitio-publico.md](docs/sitio-publico.md).
 
@@ -348,7 +349,7 @@ Recursos disponibles:
 - **Mensajes**: bandeja de solo lectura, filtro leídos/sin leer, marcar como leído y eliminar. No permite crear mensajes.
 - **Dashboard**: estadísticas de herramientas, categorías y mensajes sin leer.
 
-El registro de componentes vive en `backend/config/herramientasya.php` y `backend/app/Support/ToolRegistry.php`. Las claves iniciales son `percentage-calculator`, `unit-converter`, `word-counter`, `password-generator` y `slug-generator`.
+El registro de componentes vive en `backend/config/herramientasya.php` y `backend/app/Support/ToolRegistry.php`. Las claves actuales son `percentage-calculator`, `unit-converter`, `word-counter`, `password-generator`, `slug-generator` y `json-formatter`.
 
 Las imágenes se guardan en el disco `public`, carpeta `tools`, en JPG/PNG/WebP hasta 2 MB. El entrypoint crea el enlace `public/storage` si falta.
 
@@ -506,7 +507,7 @@ Abre Docker Desktop y espera a que el motor esté activo. Verifica con `docker i
 
 ## Alcance
 
-- MVP funcional: panel Filament, catálogo público, 5 herramientas, contacto y SEO.
+- MVP funcional: panel Filament, catálogo público, 6 herramientas, contacto y SEO.
 - Sin Redis.
 - Sin Apache.
 - Sin PHP ni PostgreSQL instalados en macOS.

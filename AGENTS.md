@@ -94,7 +94,7 @@ Reglas relevantes:
 - `Tool::renderedDescription()` y `renderedHowToUse()` usan `RichContentRenderer::make(...)->toHtml()` (sanitiza HTML). Nunca renderizar `{!! $tool->description !!}` sin sanitizar.
 - `User::canAccessPanel()` exige `is_admin`. Policies autorizan solo a admin. No se instaló Spatie; migrar cuando existan editor/redactor u otros roles.
 
-Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (5 categorías), `ToolSeeder` (5 herramientas publicadas, 3 destacadas). El seed es idempotente por slug.
+Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (5 categorías), `ToolSeeder` (6 herramientas publicadas, 3 destacadas). El seed es idempotente por slug.
 
 ### Registro de herramientas
 
@@ -105,6 +105,7 @@ Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (5 categorías),
 - `word-counter` -> `App\Livewire\Tools\WordCounter`
 - `password-generator` -> `App\Livewire\Tools\PasswordGenerator`
 - `slug-generator` -> `App\Livewire\Tools\SlugGenerator`
+- `json-formatter` -> `App\Livewire\Tools\JsonFormatter`
 
 El admin elige una clave registrada; no escribe código. Para añadir una herramienta: crear componente Livewire, vista en `resources/views/livewire/tools/`, registrarla en `config/herramientasya.php`, añadir metadatos en seeder/Filament y pruebas.
 
@@ -146,6 +147,7 @@ Herramientas Livewire:
 - Contador: palabras (regex Unicode), caracteres, sin espacios, oraciones, párrafos, tiempo de lectura.
 - Contraseñas: longitud 8-64, conjuntos configurables, `random_int`, medidor de entropía, copiar con Alpine; no persiste.
 - Slugs: `Str::slug`, copiar con Alpine; no persiste.
+- JSON: formatea/minifica con `json_decode`/`json_encode`, `JSON_THROW_ON_ERROR`, conserva Unicode/slashes, sangría 2/4/tab, límite 100.000 caracteres, errores de sintaxis y copiar con Alpine; no persiste.
 
 Contacto (`App\Livewire\ContactForm`):
 
@@ -247,4 +249,4 @@ Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_
 
 ## Estado de validación de referencia
 
-Última validación local: `38 passed` / `172 assertions`, Pint OK, Composer válido, 25 enlaces internos sin errores, assets y Livewire JS `200`, sitemap XML válido, sin secretos en archivos versionados.
+Última validación local: `41 passed` / `195 assertions`, Pint OK, Composer válido, enlaces internos sin errores, assets y Livewire JS `200`, sitemap XML válido, sin secretos en archivos versionados.

@@ -58,6 +58,7 @@ Claves iniciales:
 - `word-counter`
 - `password-generator`
 - `slug-generator`
+- `json-formatter`
 
 El admin elige una clave registrada; no escribe código. Los componentes Livewire correspondientes se implementan en la fase del sitio público.
 

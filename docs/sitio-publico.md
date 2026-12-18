@@ -31,6 +31,7 @@ Borradores, herramientas sin `published_at`, categorías inactivas y componentes
 | `word-counter` | `App\Livewire\Tools\WordCounter` | Palabras, caracteres, sin espacios, oraciones, párrafos y tiempo de lectura |
 | `password-generator` | `App\Livewire\Tools\PasswordGenerator` | Contraseñas aleatorias con longitud, conjuntos de caracteres y medidor de fuerza |
 | `slug-generator` | `App\Livewire\Tools\SlugGenerator` | Slugs limpios para URLs con minúsculas, sin acentos y con guiones |
+| `json-formatter` | `App\Livewire\Tools\JsonFormatter` | Formatea, valida y minifica JSON con sangría de 2/4 espacios o tabulador |
 
 Las vistas están en `backend/resources/views/livewire/tools/`.
 

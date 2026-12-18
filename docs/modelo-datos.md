@@ -74,7 +74,7 @@ Borradores y herramientas de categorías inactivas quedan fuera de catálogo, de
 
 - `AdminUserSeeder`: administrador desde variables `ADMIN_*`.
 - `CategorySeeder`: 5 categorías iniciales.
-- `ToolSeeder`: 5 herramientas publicadas con metadatos y SEO inicial.
+- `ToolSeeder`: 6 herramientas publicadas con metadatos y SEO inicial.
 
 ```bash
 docker compose exec backend php artisan db:seed --force
@@ -93,7 +93,7 @@ Todas autorizan operaciones de administración solo a `is_admin`. `ContactMessag
 
 ## Registro de componentes
 
-`App\Support\ToolRegistry` lee `config/herramientasya.php` y expone las claves válidas para `tools.component_key`. Los 5 componentes Livewire están implementados en `app/Livewire/Tools` y se renderizan en el detalle público.
+`App\Support\ToolRegistry` lee `config/herramientasya.php` y expone las claves válidas para `tools.component_key`. Los 6 componentes Livewire están implementados en `app/Livewire/Tools` y se renderizan en el detalle público.
 
 ## Archivos principales
 

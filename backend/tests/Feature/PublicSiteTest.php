@@ -54,6 +54,10 @@ class PublicSiteTest extends TestCase
         $this->get('/herramientas?q=descuento')
             ->assertOk()
             ->assertSee('Calculadora de porcentajes');
+
+        $this->get('/herramientas?q=json')
+            ->assertOk()
+            ->assertSee('Formateador JSON');
     }
 
     public function test_category_page_filters_tools_and_inactive_categories_return_not_found(): void

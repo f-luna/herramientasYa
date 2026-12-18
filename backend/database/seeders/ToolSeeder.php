@@ -84,6 +84,20 @@ class ToolSeeder extends Seeder
                 'meta_title' => 'Generador de slugs para URLs online',
                 'meta_description' => 'Convierte títulos en slugs amigables para URLs y SEO. Herramienta gratuita y online.',
             ],
+            [
+                'category' => 'desarrollo',
+                'name' => 'Formateador JSON',
+                'slug' => 'formateador-json',
+                'short_description' => 'Formatea, valida y minifica JSON al instante, con sangría configurable.',
+                'description' => '<p>Formatea JSON para hacerlo legible o minifícalo para reducir su tamaño. Valida la sintaxis y conserva acentos, emojis y estructuras anidadas.</p><p>Ideal para desarrolladores, pruebas de API y depuración de configuraciones.</p>',
+                'how_to_use' => '<p>Pega tu JSON, elige la sangría de 2 espacios, 4 espacios o tabulador y pulsa Formatear o Minificar. Si hay un error de sintaxis, la herramienta te lo indicará.</p>',
+                'component_key' => 'json-formatter',
+                'is_featured' => false,
+                'sort_order' => 6,
+                'search_keywords' => 'json, formatear json, json formatter, minificar json, validar json, embellecer json, desarrollo',
+                'meta_title' => 'Formateador JSON online gratuito',
+                'meta_description' => 'Formatea, valida y minifica JSON online. Herramienta gratuita, rápida y sin registro.',
+            ],
         ];
 
         foreach ($tools as $data) {

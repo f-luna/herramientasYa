@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Tools\JsonFormatter;
 use App\Livewire\Tools\PasswordGenerator;
 use App\Livewire\Tools\PercentageCalculator;
 use App\Livewire\Tools\SlugGenerator;
@@ -33,6 +34,10 @@ return [
         'slug-generator' => [
             'label' => 'Generador de slugs para URLs',
             'component' => SlugGenerator::class,
+        ],
+        'json-formatter' => [
+            'label' => 'Formateador JSON',
+            'component' => JsonFormatter::class,
         ],
     ],
 ];

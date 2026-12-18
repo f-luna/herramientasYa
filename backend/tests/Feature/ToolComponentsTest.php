@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Tools\JsonFormatter;
 use App\Livewire\Tools\PasswordGenerator;
 use App\Livewire\Tools\PercentageCalculator;
 use App\Livewire\Tools\SlugGenerator;
@@ -109,5 +110,63 @@ class ToolComponentsTest extends TestCase
             ->assertSee('como-crear-un-slug-perfecto-para-seo-en-2026')
             ->call('clear')
             ->assertSee('tu-slug-aqui');
+    }
+
+    public function test_json_formatter_formats_minifies_and_preserves_unicode(): void
+    {
+        $input = '{"nombre":"HerramientasYa","activo":true,"saludo":"Hola 👋 ñandú","url":"https://example.com/a/b","etiquetas":["uno","dos"],"detalle":{"nivel":2}}';
+        $minified = '{"nombre":"HerramientasYa","activo":true,"saludo":"Hola 👋 ñandú","url":"https://example.com/a/b","etiquetas":["uno","dos"],"detalle":{"nivel":2}}';
+
+        $component = Livewire::test(JsonFormatter::class)
+            ->set('input', $input)
+            ->call('format')
+            ->assertSet('error', null)
+            ->assertSee('"nombre": "HerramientasYa"')
+            ->assertSee('"saludo": "Hola 👋 ñandú"')
+            ->assertSee('https://example.com/a/b')
+            ->call('minify')
+            ->assertSet('output', $minified);
+
+        $formatted = $component->call('format')->get('output');
+
+        $this->assertStringContainsString("\n  \"nombre\": \"HerramientasYa\",", $formatted);
+
+        $component->set('indent', '4')->call('format');
+        $this->assertStringContainsString("\n    \"nombre\": \"HerramientasYa\",", $component->get('output'));
+
+        $component->set('indent', 'tab')->call('format');
+        $this->assertStringContainsString("\n\t\"nombre\": \"HerramientasYa\",", $component->get('output'));
+    }
+
+    public function test_json_formatter_reports_invalid_empty_and_large_inputs(): void
+    {
+        Livewire::test(JsonFormatter::class)
+            ->set('input', '{"invalido": }')
+            ->call('format')
+            ->assertSet('output', '')
+            ->assertSee('JSON inválido');
+
+        Livewire::test(JsonFormatter::class)
+            ->set('input', '   ')
+            ->call('format')
+            ->assertSet('output', '')
+            ->assertSee('Pega un JSON para comenzar.');
+
+        Livewire::test(JsonFormatter::class)
+            ->set('input', '"'.str_repeat('a', 100000).'"')
+            ->call('format')
+            ->assertSet('output', '')
+            ->assertSee('demasiado grande');
+    }
+
+    public function test_json_formatter_loads_example_and_clears(): void
+    {
+        Livewire::test(JsonFormatter::class)
+            ->call('loadExample')
+            ->assertSet('output', fn (string $output): bool => str_contains($output, '"herramienta": "Formateador JSON"'))
+            ->call('clear')
+            ->assertSet('input', '')
+            ->assertSet('output', '')
+            ->assertSet('error', null);
     }
 }
