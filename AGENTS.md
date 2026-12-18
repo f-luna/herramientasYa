@@ -1,0 +1,250 @@
+# AGENTS.md — Contexto de HerramientasYa
+
+Este archivo resume el contexto del proyecto para continuar trabajo en sesiones futuras. Leerlo antes de modificar código. Comandos y documentación están en español; identificadores de código en inglés.
+
+## Resumen del producto
+
+HerramientasYa es una plataforma de **herramientas digitales gratuitas y online**: calculadoras, conversores, generadores de texto y utilidades para estudiantes, profesionales y desarrolladores.
+
+- No es marketplace, ni venta, ni alquiler, ni plataforma de pagos.
+- Administración centralizada: solo el administrador publica y gestiona contenido desde Filament.
+- Visitantes anónimos: usan las herramientas y leen contenido sin registro ni cuenta.
+- No hay registro público, login de usuarios, comentarios, ratings ni favoritos.
+- Idioma de la interfaz: español.
+
+## Stack actual
+
+- Laravel `13.48.0` (esqueleto `laravel/laravel` v13.11.0), PHP `8.4.29` FPM, Composer 2.
+- Livewire `4.4.13`, Filament `5.12.6`, Blade, Tailwind CSS 4, Vite 8.4.4.
+- Alpine.js viene incluido con Livewire; no se instaló paquete Alpine separado.
+- PostgreSQL 17 (`postgres:17-alpine`), Nginx `stable-alpine`, Docker Compose.
+- Node.js LTS en macOS solo para Vite: probado con Node `26.14.0` y npm `11.21.3`.
+- PHP, Composer y PostgreSQL corren en contenedores. No instalar PHP, Composer ni PostgreSQL en macOS.
+
+## Repositorio y ramas
+
+- GitHub público: `https://github.com/f-luna/herramientasYa`
+- Rama actual: `main`, sincronizada con `origin/main`.
+- Estrategia futura de ramas: `develop` (desarrollo), `stage` (preproducción), `main` (producción).
+- No crear ramas automáticamente. No hay despliegues implementados.
+- No hacer commit ni push sin que el usuario lo pida explícitamente.
+- No reescribir historial ni forzar push.
+
+## Estructura y arquitectura
+
+```text
+/
+├── backend/          Laravel 13 + PHP-FPM + Livewire + Filament + Vite
+│   ├── app/
+│   │   ├── Enums/ToolStatus.php
+│   │   ├── Filament/Resources/... y Widgets/CatalogStatsOverview.php
+│   │   ├── Http/Controllers/Site/...
+│   │   ├── Livewire/ContactForm.php y Livewire/Tools/...
+│   │   ├── Models/...
+│   │   ├── Policies/...
+│   │   └── Support/ToolRegistry.php
+│   ├── config/herramientasya.php
+│   ├── database/{migrations,factories,seeders}
+│   ├── docker/php/{php.ini,entrypoint.sh}
+│   ├── resources/{css,js,views}
+│   ├── routes/web.php
+│   ├── Dockerfile, .dockerignore, .env, .env.example
+├── nginx/Dockerfile y nginx/conf.d/default.conf
+├── database/backups/
+├── docs/
+├── scripts/backup-db.sh
+├── compose.yaml
+├── .env, .env.example, .gitignore, README.md
+```
+
+Servicios Compose:
+
+- `nginx` (`herramientasya-nginx`): publica `${APP_PORT:-8080}` -> `80`. Monta `./backend:/var/www/html:ro`.
+- `backend` (`herramientasya-backend`): PHP-FPM en `9000`, sin puerto publicado. Monta `./backend:/var/www/html`.
+- `db` (`herramientasya-db`): PostgreSQL 17, sin puerto publicado, volumen `herramientasya-postgres-data`, healthcheck `pg_isready`.
+- Red bridge `herramientasya`. Solo Nginx publica puerto.
+- Producción local: `http://localhost:8080`. Admin: `http://localhost:8080/admin`.
+
+## Estado funcional actual
+
+### Infraestructura
+
+- `docker compose up -d --build` levanta todo.
+- Entrypoint: crea directorios, instala Composer si falta `vendor/autoload.php`, ajusta permisos `www-data` (`775`/`664`, nunca `777`), crea `public/storage` con `storage:link`, ejecuta migraciones si `RUN_MIGRATIONS=true` y arranca `php-fpm`.
+- Nginx sirve estáticos y envía solo `/index.php` a `backend:9000`; otras rutas `.php` devuelven `404`.
+- Assets Filament publicados en `backend/public/{css,js,fonts}/filament`, ignorados por Git; regenerar con `php artisan filament:assets`.
+- Backups con `./scripts/backup-db.sh` hacia `database/backups/` (ignorado por Git salvo `.gitkeep`).
+
+### Dominio
+
+Tablas:
+
+- `users`: campos Laravel + `is_admin` boolean (`false` por defecto). Admin se crea/actualiza con `AdminUserSeeder` usando `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+- `categories`: `name`, `slug` único, `description`, `icon`, `sort_order`, `is_active`, `meta_title`, `meta_description`.
+- `tools`: `category_id` (restrict), `name`, `slug` único, `short_description`, `description`, `how_to_use`, `component_key`, `status` (`draft|published`), `is_featured`, `sort_order`, `published_at`, `search_keywords`, `meta_title`, `meta_description`.
+- `tool_images`: `tool_id` (cascade), `path`, `alt_text`, `is_cover`, `sort_order`. Una sola portada por herramienta, garantizada en `ToolImage::booted()`; archivos en disco `public`, carpeta `tools`, y se borran al eliminar imagen/herramienta.
+- `contact_messages`: `name`, `email`, `subject` nullable, `message`, `is_read`, `read_at`. `markAsRead()` disponible.
+
+Reglas relevantes:
+
+- `Tool::scopeVisible()`: publicada, `published_at` no nulo y categoría activa.
+- `Tool::scopeSearch()`: `whereLike` case-insensitive sobre `name`, `short_description`, `search_keywords`. Sin Scout/Meilisearch.
+- `Tool::booted()`: al guardar como publicada asigna `published_at` si está vacío; al borrar elimina imágenes.
+- `CategoryPolicy::delete()`: bloquea borrar categoría con herramientas.
+- `Tool::renderedDescription()` y `renderedHowToUse()` usan `RichContentRenderer::make(...)->toHtml()` (sanitiza HTML). Nunca renderizar `{!! $tool->description !!}` sin sanitizar.
+- `User::canAccessPanel()` exige `is_admin`. Policies autorizan solo a admin. No se instaló Spatie; migrar cuando existan editor/redactor u otros roles.
+
+Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (5 categorías), `ToolSeeder` (5 herramientas publicadas, 3 destacadas). El seed es idempotente por slug.
+
+### Registro de herramientas
+
+`config/herramientasya.php` define `tools` y `App\Support\ToolRegistry` expone opciones/componentes. Claves actuales:
+
+- `percentage-calculator` -> `App\Livewire\Tools\PercentageCalculator`
+- `unit-converter` -> `App\Livewire\Tools\UnitConverter`
+- `word-counter` -> `App\Livewire\Tools\WordCounter`
+- `password-generator` -> `App\Livewire\Tools\PasswordGenerator`
+- `slug-generator` -> `App\Livewire\Tools\SlugGenerator`
+
+El admin elige una clave registrada; no escribe código. Para añadir una herramienta: crear componente Livewire, vista en `resources/views/livewire/tools/`, registrarla en `config/herramientasya.php`, añadir metadatos en seeder/Filament y pruebas.
+
+### Panel Filament (`/admin`)
+
+- `CategoryResource`: CRUD, slug automático, SEO, activa/inactiva, orden manual, conteo de herramientas, borrado bloqueado si tiene herramientas.
+- `ToolResource`: CRUD, categoría, `component_key` desde `ToolRegistry`, estado, destacada, orden, RichEditor para descripción y cómo usarla, SEO, `published_at` automático.
+- `ImagesRelationManager` dentro de `ToolResource`: pestaña Imágenes; FileUpload disco `public`/`tools`, JPG/PNG/WebP hasta 2 MB, `alt_text`, `is_cover`, `sort_order`; acciones crear/editar/borrar/reordenar.
+- `ContactMessageResource`: solo listar/ver (no crear ni editar); filtro leídos/sin leer; acción marcar como leído; badge de no leídos; eliminar.
+- `CatalogStatsOverview`: widget dashboard con herramientas, publicadas, borradores, categorías activas y mensajes sin leer.
+- Navegación: grupo **Catálogo** (Categorías, Herramientas) y grupo **Comunicación** (Mensajes).
+- `AdminPanelProvider` registra `AccountWidget` y `CatalogStatsOverview`.
+
+### Sitio público
+
+Rutas en `backend/routes/web.php`:
+
+- `GET /` -> `HomeController`: hero con buscador, destacadas, categorías y recientes.
+- `GET /herramientas` -> `ToolController@index`: catálogo, búsqueda `?q=`, paginación 9.
+- `GET /categorias/{category:slug}` -> `ToolController@category`: catálogo filtrado; categoría inactiva `404`.
+- `GET /herramientas/{tool:slug}` -> `ToolController@show`: detalle, componente Livewire, descripción sanitizada, cómo usarla, relacionadas.
+- `GET /contacto` -> `ContactController`: página con `<livewire:contact-form />`.
+- `GET /sitemap.xml` -> `SitemapController`: solo contenido visible; declaración XML generada en controlador.
+- `GET /robots.txt` estático.
+- `404` personalizado en `resources/views/errors/404.blade.php`.
+
+Diseño:
+
+- Layout `resources/views/layouts/public.blade.php`; paleta stone + ámbar/naranja; tarjetas redondeadas, gradientes suaves, responsive; menú móvil Alpine.
+- Estilos en `resources/css/app.css` (Tailwind 4, clases de componentes `.site-container`, `.btn-dark`, `.btn-accent`, `.field-input`, `.prose-tool`, etc.).
+- Componentes Blade: `x-brand`, `x-tool-card`, `x-ui.icon`.
+- Importante: usar `<x-ui.icon name="...">`; `<x-icon>` choca con Blade Icons y falla con nombres como `sparkles`.
+- Fuentes Instrument Sans vía plugin de Vite. Si no existe `public/build/manifest.json` ni `public/hot`, el layout omite Vite; para ver estilos compilar con `npm run build`.
+
+Herramientas Livewire:
+
+- Porcentajes: modos `percent_of`, `what_percent`, `change`; validación de números y división por cero.
+- Conversor: longitud, masa, temperatura, volumen; swap de unidades.
+- Contador: palabras (regex Unicode), caracteres, sin espacios, oraciones, párrafos, tiempo de lectura.
+- Contraseñas: longitud 8-64, conjuntos configurables, `random_int`, medidor de entropía, copiar con Alpine; no persiste.
+- Slugs: `Str::slug`, copiar con Alpine; no persiste.
+
+Contacto (`App\Livewire\ContactForm`):
+
+- Campos `name`, `email`, `subject`, `message`, honeypot `website`, estado `sent`.
+- Valida con reglas propias y mensajes en español.
+- Honeypot lleno: simula éxito sin guardar.
+- Rate limit: 5 envíos/minuto por hash de correo + IP.
+- Guarda en `contact_messages`; sin envío de correo real. El admin lo ve en Filament.
+
+SEO:
+
+- Títulos/descripciones con fallback (`Tool::metaTitle()`, `metaDescription()`).
+- Canonical, Open Graph, Twitter card, JSON-LD (`WebSite` en inicio; `WebApplication` + `BreadcrumbList` en detalle; `ContactPage` en contacto).
+- Búsquedas `?q=` llevan `noindex, follow`.
+- `tools` usa slug como route key (`getRouteKeyName()`), igual que `categories`.
+
+### Imágenes: estado real
+
+- Portada y galería se administran en Filament y se almacenan en `storage/app/public/tools` vía symlink `public/storage`.
+- Hoy la portada solo se refleja en `<meta property="og:image">` del detalle. **No se muestra visualmente** en tarjetas ni en el detalle; la galería aún no tiene render público.
+- El usuario decidió dejar esa integración visual para después. No asumir que las imágenes ya se ven en el front.
+
+## Decisiones y restricciones del MVP
+
+- No marketplace, pagos, cuentas públicas ni registro.
+- Una sola categoría por herramienta; sin tags ni multicategoría.
+- Búsqueda simple en base de datos; sin Redis, Scout, Meilisearch ni microservicios.
+- Sin Apache; Nginx + PHP-FPM.
+- Sin Spatie hasta que haga falta; `is_admin` booleano.
+- Sin despliegues de producción todavía.
+- No usar `chmod 777`.
+- No ejecutar operaciones destructivas (`migrate:fresh`, `down -v`, borrar volumen/backups) sin confirmación explícita.
+- No exponer `5432` ni `9000` al host.
+- No commitear `.env`, `backend/.env`, backups, `vendor`, `node_modules`, `public/build`, `public/hot`, `public/storage`.
+- El contenido de contacto se guarda en DB; no hay envío de email real.
+- Las entradas de las herramientas no se persisten.
+- No implementar Filament Boost ni instalar PHP/Postgres locales; instrucciones antiguas del esqueleto fueron eliminadas.
+
+## Comandos habituales
+
+Todo comando PHP/Composer/Artisan va por Docker:
+
+```bash
+docker compose up -d --build
+docker compose ps
+docker compose logs -f backend
+docker compose exec backend php artisan test
+docker compose exec backend ./vendor/bin/pint --test
+docker compose exec backend composer validate --strict
+docker compose exec backend php artisan migrate
+docker compose exec backend php artisan db:seed --force
+docker compose exec backend php artisan optimize:clear
+docker compose exec backend php artisan tinker
+cd backend && npm run build
+cd backend && npm run dev
+```
+
+Frontend/backend URL: `http://localhost:8080`. Admin: `http://localhost:8080/admin`.
+
+Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_PASSWORD`). No copiarlas a documentación ni a archivos versionados.
+
+## Flujo recomendado antes de terminar un cambio
+
+1. Si se tocó PHP: `php artisan test`, `./vendor/bin/pint --test`, `composer validate --strict`.
+2. Si se tocó frontend/CSS/Blade: `npm run build` y verificar rutas con `curl` o navegador.
+3. Verificar HTTP real de páginas afectadas y revisar logs si hay 500.
+4. Actualizar docs/README si cambió comportamiento.
+5. No commit ni push salvo petición explícita.
+
+## Errores ya resueltos / trampas conocidas
+
+- **Livewire JS 404**: la location de estáticos de Nginx debe usar `try_files $uri /index.php?$query_string;` para que `/livewire-*/livewire.js` llegue a Laravel. No volver a `=404`.
+- **Conflicto `x-icon`**: Blade Icons registra `x-icon`; usar `x-ui.icon`.
+- **Sitemap**: no poner `<?xml ...>` literal en Blade; se antepone en `SitemapController`. El archivo Blade empieza directo en `<urlset>`.
+- **Xdebug no instalado**: no hace falta.
+- **`pdo_sqlite`/`sqlite3`**: ya vienen en la imagen base PHP; no añadirlos al Dockerfile (falla el build).
+- **Tests**: usan SQLite en memoria; producción/local usan PostgreSQL. Cualquier test que visite páginas con BD debe usar `RefreshDatabase`.
+- **Vite**: `public/build` está ignorado; en clon nuevo ejecutar `npm install && npm run build` o `npm run dev`.
+- **Admin local**: `ADMIN_PASSWORD` en `backend/.env` debe existir para `AdminUserSeeder`; si falta, el seeder se omite con aviso.
+
+## Documentación existente
+
+- `README.md`: instalación, operación, comandos, troubleshooting.
+- `docs/arquitectura.md`: decisiones de infraestructura, red, volúmenes, permisos.
+- `docs/modelo-datos.md`: tablas, relaciones, visibilidad, seeders, policies, ToolRegistry.
+- `docs/panel-filament.md`: recursos, imágenes, mensajes, dashboard, pruebas del panel.
+- `docs/sitio-publico.md`: rutas, herramientas, contacto, diseño, SEO, pruebas.
+- `docs/vite.md`, `docs/postgresql.md`.
+
+## Pendientes / backlog sugerido
+
+- Mostrar portada/galería en front público (tarjetas, cabecera de detalle, galería). Aplazado por el usuario.
+- Traducir etiqueta `Crear tool image` del relation manager a español (ej. `Crear imagen`) con `$modelLabel`/`$pluralModelLabel`.
+- Crear ramas `develop` y `stage` cuando el usuario lo pida.
+- Añadir más herramientas siguiendo `ToolRegistry` + componente Livewire + vista + seeder + tests.
+- Roles/permisos (Spatie) si aparecen editores u otros perfiles.
+- Preparar publicación/despliegue cuando el usuario lo indique.
+- Revisar `public/robots.txt` (`Sitemap: http://localhost:8080/sitemap.xml`) antes de publicar en dominio real.
+
+## Estado de validación de referencia
+
+Última validación local: `38 passed` / `172 assertions`, Pint OK, Composer válido, 25 enlaces internos sin errores, assets y Livewire JS `200`, sitemap XML válido, sin secretos en archivos versionados.
