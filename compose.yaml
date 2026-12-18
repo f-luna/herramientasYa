@@ -1,0 +1,64 @@
+name: herramientasya
+
+services:
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: herramientasya-nginx
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ./backend:/var/www/html:ro
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - herramientasya
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: herramientasya-backend
+    restart: unless-stopped
+    working_dir: /var/www/html
+    environment:
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-true}
+    volumes:
+      - ./backend:/var/www/html
+    expose:
+      - "9000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - herramientasya
+
+  db:
+    image: postgres:17-alpine
+    container_name: herramientasya-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-herramientasya}
+      POSTGRES_USER: ${DB_USERNAME:-herramientasya}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el archivo .env de la raíz}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - herramientasya
+
+networks:
+  herramientasya:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    name: herramientasya-postgres-data

@@ -1,0 +1,91 @@
+# Sitio público
+
+Front público de HerramientasYa construido con Blade, Livewire 4, Alpine.js (incluido por Livewire) y Tailwind CSS 4.
+
+## Rutas
+
+- `GET /`: inicio con hero, buscador, herramientas destacadas, categorías y recientes.
+- `GET /herramientas`: catálogo con búsqueda `?q=` y paginación.
+- `GET /categorias/{slug}`: catálogo filtrado por categoría activa.
+- `GET /herramientas/{slug}`: detalle con herramienta funcional, descripción, instrucciones y relacionadas.
+- `GET /contacto`: formulario Livewire de contacto.
+- `GET /sitemap.xml`: sitemap XML de contenido publicado.
+- `GET /robots.txt`: archivo estático con enlace al sitemap.
+- `GET /admin`: panel Filament existente.
+
+Borradores, herramientas sin `published_at`, categorías inactivas y componentes no registrados responden `404` con vista personalizada.
+
+## Controladores
+
+- `backend/app/Http/Controllers/Site/HomeController.php`
+- `backend/app/Http/Controllers/Site/ToolController.php`
+- `backend/app/Http/Controllers/Site/ContactController.php`
+- `backend/app/Http/Controllers/Site/SitemapController.php`
+
+## Herramientas Livewire
+
+| Clave | Componente | Funcionalidad |
+| --- | --- | --- |
+| `percentage-calculator` | `App\Livewire\Tools\PercentageCalculator` | Porcentaje de un valor, qué porcentaje representa una parte y aumento/disminución |
+| `unit-converter` | `App\Livewire\Tools\UnitConverter` | Longitud, masa, temperatura y volumen, con intercambio de unidades |
+| `word-counter` | `App\Livewire\Tools\WordCounter` | Palabras, caracteres, sin espacios, oraciones, párrafos y tiempo de lectura |
+| `password-generator` | `App\Livewire\Tools\PasswordGenerator` | Contraseñas aleatorias con longitud, conjuntos de caracteres y medidor de fuerza |
+| `slug-generator` | `App\Livewire\Tools\SlugGenerator` | Slugs limpios para URLs con minúsculas, sin acentos y con guiones |
+
+Las vistas están en `backend/resources/views/livewire/tools/`.
+
+Las entradas de las herramientas no se guardan en base de datos. La contraseña se genera con `random_int` y no se persiste.
+
+## Detalle de herramienta
+
+- El componente se resuelve con `ToolRegistry` a partir de `tools.component_key`.
+- Descripción e instrucciones se renderizan con `RichContentRenderer::make(...)->toHtml()`, que sanitiza el HTML antes de mostrarlo.
+- Se muestran herramientas relacionadas de la misma categoría.
+- SEO: título y descripción con fallback, canonical, Open Graph, JSON-LD `WebApplication` y `BreadcrumbList`.
+
+## Búsqueda y visibilidad
+
+`Tool::scopeVisible()` exige herramienta publicada, `published_at` y categoría activa.
+
+`Tool::scopeSearch()` busca con `ILIKE`/`LIKE` insensible a mayúsculas en `name`, `short_description` y `search_keywords`. Las páginas con `q` llevan `noindex, follow`.
+
+## Contacto
+
+- Componente: `backend/app/Livewire/ContactForm.php`.
+- Vista: `backend/resources/views/livewire/contact-form.blade.php`.
+- Valida nombre, correo, asunto opcional y mensaje.
+- Honeypot oculto `website`; si se completa, simula éxito sin guardar.
+- Rate limit: 5 envíos por minuto por correo + IP.
+- Guarda en `contact_messages`; el administrador lo ve en Filament.
+
+## Diseño
+
+- Paleta stone + ámbar/naranja; gradientes suaves, tarjetas redondeadas y sombras ligeras.
+- Instrument Sans mediante Vite fonts.
+- Layout responsive con menú móvil Alpine.
+- Iconos SVG propios en `resources/views/components/ui/icon.blade.php`; se usa `<x-ui.icon>` para evitar conflicto con el componente `x-icon` de Blade Icons.
+- Estilos y utilidades en `backend/resources/css/app.css`.
+
+## Tests
+
+- `backend/tests/Feature/PublicSiteTest.php`
+- `backend/tests/Feature/ToolComponentsTest.php`
+- `backend/tests/Feature/ContactFormTest.php`
+
+```bash
+docker compose exec backend php artisan test
+```
+
+## Assets
+
+```bash
+cd backend
+npm run build
+```
+
+Los assets se generan en `backend/public/build/` y los sirve Nginx. En desarrollo:
+
+```bash
+cd backend
+npm run dev
+```

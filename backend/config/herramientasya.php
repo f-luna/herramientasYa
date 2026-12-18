@@ -1,0 +1,38 @@
+<?php
+
+use App\Livewire\Tools\PasswordGenerator;
+use App\Livewire\Tools\PercentageCalculator;
+use App\Livewire\Tools\SlugGenerator;
+use App\Livewire\Tools\UnitConverter;
+use App\Livewire\Tools\WordCounter;
+
+return [
+    'admin' => [
+        'name' => env('ADMIN_NAME', 'Administrador'),
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
+    'tools' => [
+        'percentage-calculator' => [
+            'label' => 'Calculadora de porcentajes',
+            'component' => PercentageCalculator::class,
+        ],
+        'unit-converter' => [
+            'label' => 'Conversor de unidades',
+            'component' => UnitConverter::class,
+        ],
+        'word-counter' => [
+            'label' => 'Contador de palabras y caracteres',
+            'component' => WordCounter::class,
+        ],
+        'password-generator' => [
+            'label' => 'Generador de contraseñas seguras',
+            'component' => PasswordGenerator::class,
+        ],
+        'slug-generator' => [
+            'label' => 'Generador de slugs para URLs',
+            'component' => SlugGenerator::class,
+        ],
+    ],
+];

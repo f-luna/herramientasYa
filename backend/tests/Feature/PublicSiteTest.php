@@ -1,0 +1,128 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\ToolStatus;
+use App\Models\Category;
+use App\Models\Tool;
+use Database\Seeders\CategorySeeder;
+use Database\Seeders\ToolSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PublicSiteTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed([CategorySeeder::class, ToolSeeder::class]);
+    }
+
+    public function test_home_page_renders_featured_tools_and_categories(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Herramientas destacadas')
+            ->assertSee('Calculadora de porcentajes')
+            ->assertSee('Matemáticas')
+            ->assertSee('Encuentra lo que necesitas');
+    }
+
+    public function test_catalog_lists_only_visible_tools(): void
+    {
+        $draft = Tool::factory()->create([
+            'name' => 'Herramienta secreta',
+            'slug' => 'herramienta-secreta',
+        ]);
+
+        $this->get('/herramientas')
+            ->assertOk()
+            ->assertSee('Calculadora de porcentajes')
+            ->assertDontSee($draft->name);
+    }
+
+    public function test_catalog_search_matches_name_description_and_keywords(): void
+    {
+        $this->get('/herramientas?q=porcentaje')
+            ->assertOk()
+            ->assertSee('Calculadora de porcentajes')
+            ->assertDontSee('Conversor de unidades');
+
+        $this->get('/herramientas?q=descuento')
+            ->assertOk()
+            ->assertSee('Calculadora de porcentajes');
+    }
+
+    public function test_category_page_filters_tools_and_inactive_categories_return_not_found(): void
+    {
+        $this->get('/categorias/matematicas')
+            ->assertOk()
+            ->assertSee('Calculadora de porcentajes')
+            ->assertDontSee('Conversor de unidades');
+
+        $inactive = Category::factory()->inactive()->create(['name' => 'Categoría oculta']);
+
+        $this->get('/categorias/'.$inactive->slug)->assertNotFound();
+    }
+
+    public function test_all_published_tool_pages_render(): void
+    {
+        foreach (Tool::query()->visible()->get() as $tool) {
+            $this->get('/herramientas/'.$tool->slug)
+                ->assertOk()
+                ->assertSee($tool->name);
+        }
+    }
+
+    public function test_draft_tools_return_not_found(): void
+    {
+        $draft = Tool::factory()->create([
+            'name' => 'Herramienta en borrador',
+            'slug' => 'herramienta-en-borrador',
+            'status' => ToolStatus::Draft,
+        ]);
+
+        $this->get('/herramientas/'.$draft->slug)->assertNotFound();
+    }
+
+    public function test_tool_detail_has_seo_metadata_structured_data_and_sanitized_content(): void
+    {
+        $tool = Tool::query()->where('slug', 'calculadora-de-porcentajes')->firstOrFail();
+        $tool->update([
+            'description' => '<p>Descripción segura</p><script>alert("xss")</script>',
+        ]);
+
+        $this->get('/herramientas/'.$tool->slug)
+            ->assertOk()
+            ->assertSee('Descripción segura')
+            ->assertDontSee('alert("xss")', false)
+            ->assertSee('application/ld+json', false)
+            ->assertSee('WebApplication', false)
+            ->assertSee('BreadcrumbList', false);
+    }
+
+    public function test_sitemap_lists_published_content_only(): void
+    {
+        $draft = Tool::factory()->create(['slug' => 'borrador-sitemap']);
+
+        $response = $this->get('/sitemap.xml');
+
+        $response->assertOk()
+            ->assertHeader('content-type', 'application/xml; charset=UTF-8')
+            ->assertSee(route('home'), false)
+            ->assertSee(route('tools.show', 'calculadora-de-porcentajes'), false)
+            ->assertSee(route('categories.show', 'matematicas'), false)
+            ->assertDontSee($draft->slug, false);
+    }
+
+    public function test_contact_page_renders(): void
+    {
+        $this->get('/contacto')
+            ->assertOk()
+            ->assertSee('Envíanos un mensaje')
+            ->assertSee('Sugiere una herramienta');
+    }
+}

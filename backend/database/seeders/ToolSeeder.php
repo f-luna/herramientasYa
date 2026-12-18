@@ -1,0 +1,115 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Enums\ToolStatus;
+use App\Models\Category;
+use App\Models\Tool;
+use Illuminate\Database\Seeder;
+
+class ToolSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $categoryIds = Category::query()->pluck('id', 'slug');
+
+        $tools = [
+            [
+                'category' => 'matematicas',
+                'name' => 'Calculadora de porcentajes',
+                'slug' => 'calculadora-de-porcentajes',
+                'short_description' => 'Calcula porcentajes, descuentos, aumentos y variaciones de forma rápida.',
+                'description' => '<p>Calcula el porcentaje de un número, qué porcentaje representa una cantidad sobre otra y cuánto aumenta o disminuye un valor con un descuento o incremento.</p><p>Ideal para estudiantes, compras, finanzas personales y tareas cotidianas.</p>',
+                'how_to_use' => '<p>Elige el tipo de cálculo, introduce los valores solicitados y consulta el resultado al instante. La operación se realiza en tu navegador.</p>',
+                'component_key' => 'percentage-calculator',
+                'is_featured' => true,
+                'sort_order' => 1,
+                'search_keywords' => 'porcentaje, porcentajes, tanto por ciento, descuento, aumento, variación, calcular porcentaje',
+                'meta_title' => 'Calculadora de porcentajes online y gratuita',
+                'meta_description' => 'Calcula porcentajes, descuentos y aumentos online. Herramienta gratuita, rápida y sin registro.',
+            ],
+            [
+                'category' => 'conversores',
+                'name' => 'Conversor de unidades',
+                'slug' => 'conversor-de-unidades',
+                'short_description' => 'Convierte unidades de longitud, peso, temperatura y más en segundos.',
+                'description' => '<p>Convierte valores entre diferentes unidades de medida con resultados inmediatos y precisos.</p><p>Una utilidad práctica para estudio, cocina, trabajo y proyectos técnicos.</p>',
+                'how_to_use' => '<p>Selecciona las unidades de origen y destino, escribe el valor y obtén la conversión automáticamente.</p>',
+                'component_key' => 'unit-converter',
+                'is_featured' => true,
+                'sort_order' => 2,
+                'search_keywords' => 'conversor, unidades, medida, longitud, peso, temperatura, convertir unidades',
+                'meta_title' => 'Conversor de unidades online gratuito',
+                'meta_description' => 'Convierte unidades de longitud, peso y temperatura online. Gratis, rápido y sin registro.',
+            ],
+            [
+                'category' => 'texto',
+                'name' => 'Contador de palabras y caracteres',
+                'slug' => 'contador-de-palabras-y-caracteres',
+                'short_description' => 'Cuenta palabras, caracteres, oraciones y párrafos mientras escribes.',
+                'description' => '<p>Analiza cualquier texto y consulta al instante cuántas palabras, caracteres, oraciones y párrafos contiene.</p><p>Útil para redactar trabajos académicos, publicaciones en redes sociales y contenidos con límite de extensión.</p>',
+                'how_to_use' => '<p>Escribe o pega tu texto en el área de edición. Los contadores se actualizan automáticamente mientras escribes.</p>',
+                'component_key' => 'word-counter',
+                'is_featured' => true,
+                'sort_order' => 3,
+                'search_keywords' => 'contador, palabras, caracteres, texto, oraciones, párrafos, contar palabras',
+                'meta_title' => 'Contador de palabras y caracteres online',
+                'meta_description' => 'Cuenta palabras, caracteres, oraciones y párrafos online. Herramienta gratuita para escribir mejor.',
+            ],
+            [
+                'category' => 'seguridad',
+                'name' => 'Generador de contraseñas seguras',
+                'slug' => 'generador-de-contrasenas-seguras',
+                'short_description' => 'Genera contraseñas aleatorias y seguras con opciones personalizables.',
+                'description' => '<p>Crea contraseñas robustas combinando mayúsculas, minúsculas, números y símbolos.</p><p>La contraseña se genera de forma aleatoria y segura. No se guarda ni se envía a ningún otro sitio.</p>',
+                'how_to_use' => '<p>Elige la longitud y los tipos de caracteres, pulsa generar y copia la contraseña que prefieras.</p>',
+                'component_key' => 'password-generator',
+                'is_featured' => false,
+                'sort_order' => 4,
+                'search_keywords' => 'contraseña, contraseñas, password, generador, seguro, aleatorio, clave',
+                'meta_title' => 'Generador de contraseñas seguras online',
+                'meta_description' => 'Genera contraseñas seguras y aleatorias con opciones personalizables. Gratis y sin registro.',
+            ],
+            [
+                'category' => 'desarrollo',
+                'name' => 'Generador de slugs para URLs',
+                'slug' => 'generador-de-slugs-para-urls',
+                'short_description' => 'Convierte títulos y frases en slugs limpios para URLs y SEO.',
+                'description' => '<p>Transforma cualquier título en un slug amigable para buscadores: minúsculas, sin acentos, con guiones y sin caracteres especiales.</p><p>Ideal para bloggers, desarrolladores y gestores de contenido.</p>',
+                'how_to_use' => '<p>Escribe el título o frase original y copia el slug generado para usarlo en la URL de tu página.</p>',
+                'component_key' => 'slug-generator',
+                'is_featured' => false,
+                'sort_order' => 5,
+                'search_keywords' => 'slug, url, seo, generador, enlace, permalink, texto',
+                'meta_title' => 'Generador de slugs para URLs online',
+                'meta_description' => 'Convierte títulos en slugs amigables para URLs y SEO. Herramienta gratuita y online.',
+            ],
+        ];
+
+        foreach ($tools as $data) {
+            $tool = Tool::firstOrNew(['slug' => $data['slug']]);
+
+            $tool->fill([
+                'category_id' => $categoryIds[$data['category']],
+                'name' => $data['name'],
+                'slug' => $data['slug'],
+                'short_description' => $data['short_description'],
+                'description' => $data['description'],
+                'how_to_use' => $data['how_to_use'],
+                'component_key' => $data['component_key'],
+                'status' => ToolStatus::Published,
+                'is_featured' => $data['is_featured'],
+                'sort_order' => $data['sort_order'],
+                'search_keywords' => $data['search_keywords'],
+                'meta_title' => $data['meta_title'],
+                'meta_description' => $data['meta_description'],
+            ]);
+
+            if ($tool->published_at === null) {
+                $tool->published_at = now();
+            }
+
+            $tool->save();
+        }
+    }
+}
