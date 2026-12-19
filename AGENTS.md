@@ -26,7 +26,7 @@ HerramientasYa es una plataforma de **herramientas digitales gratuitas y online*
 - GitHub público: `https://github.com/f-luna/herramientasYa`
 - Rama actual: `main`, sincronizada con `origin/main`.
 - Estrategia futura de ramas: `develop` (desarrollo), `stage` (preproducción), `main` (producción).
-- No crear ramas automáticamente. No hay despliegues implementados.
+- No crear ramas automáticamente. Hay preparación de producción y despliegue por IP; no hay dominio/TLS configurado todavía.
 - No hacer commit ni push sin que el usuario lo pida explícitamente.
 - No reescribir historial ni forzar push.
 
@@ -54,7 +54,7 @@ HerramientasYa es una plataforma de **herramientas digitales gratuitas y online*
 │   ├── backend.env.production.example
 │   ├── compose.env.production.example
 │   ├── deploy.sh
-│   └── nginx/herramientasya.conf.example
+│   └── nginx/herramientasya-ip.conf, herramientasya.conf.example
 ├── database/backups/
 ├── docs/
 ├── scripts/backup-db.sh
@@ -76,7 +76,8 @@ Servicios Compose:
 
 - `docker compose up -d --build` levanta todo.
 - Entrypoint: crea directorios, instala Composer si falta `vendor/autoload.php` (con `--no-dev` si `COMPOSER_NO_DEV=1`), ajusta permisos `www-data` (`775`/`664`, nunca `777`), crea `public/storage` con `storage:link`, ejecuta migraciones si `RUN_MIGRATIONS=true` y arranca `php-fpm`.
-- `compose.prod.yaml` (usar con `-f compose.yaml -f compose.prod.yaml`): fuerza `APP_ENV=production`, `APP_DEBUG=false`, `RUN_MIGRATIONS=false` por defecto, `COMPOSER_NO_DEV=1` y logs rotados. En producción el Nginx del host (TLS/Certbot) hace proxy a `127.0.0.1:8080`; `deploy/deploy.sh` automatiza el despliegue.
+- `compose.prod.yaml` (usar con `-f compose.yaml -f compose.prod.yaml`): fuerza `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`/`SESSION_SECURE_COOKIE` desde entorno/`.env`, `RUN_MIGRATIONS=false` por defecto, `COMPOSER_NO_DEV=1` y logs rotados. En producción el Nginx del host hace proxy a `127.0.0.1:8080`.
+- `deploy/deploy.sh` automatiza el despliegue: detecta IP pública de EC2, exporta `APP_URL=http://IP` y `SESSION_SECURE_COOKIE=false`, compila assets, levanta contenedores, migra y configura `/etc/nginx/sites-available/herramientasya` con `deploy/nginx/herramientasya-ip.conf` si aún no existe (sudo no interactivo). Con dominio se cambia a `herramientasya.conf.example` + Certbot y se define `APP_URL=https://...`/`SESSION_SECURE_COOKIE=true` en `.env` raíz.
 - `config/trustedproxy.php` lee `TRUSTED_PROXIES` para que Laravel reconozca HTTPS/IP real detrás de los Nginx. En local va vacío; en producción `127.0.0.1,::1,172.16.0.0/12`.
 - Nginx sirve estáticos y envía solo `/index.php` a `backend:9000`; otras rutas `.php` devuelven `404`.
 - Assets Filament publicados en `backend/public/{css,js,fonts}/filament`, ignorados por Git; regenerar con `php artisan filament:assets`.
@@ -184,7 +185,7 @@ SEO:
 - Búsqueda simple en base de datos; sin Redis, Scout, Meilisearch ni microservicios.
 - Sin Apache; Nginx + PHP-FPM.
 - Sin Spatie hasta que haga falta; `is_admin` booleano.
-- Preparación de producción lista (EC2 Ubuntu 24.04 LTS, `compose.prod.yaml`, Nginx host + Certbot, `deploy/deploy.sh`, plantillas de entorno), pero **no hay servidor ni despliegue ejecutado todavía**. Guía en `docs/despliegue-ec2.md`.
+- Producción preparada para EC2 Ubuntu 24.04 LTS: `compose.prod.yaml`, `deploy.sh` con detección de IP y Nginx host automático, plantillas de entorno; dominio/TLS quedan opcionales para después. El usuario ya tiene una instancia EC2 y clonó el repo; no asumir dominio propio. Guía en `docs/despliegue-ec2.md`.
 - No usar `chmod 777`.
 - No ejecutar operaciones destructivas (`migrate:fresh`, `down -v`, borrar volumen/backups) sin confirmación explícita.
 - No exponer `5432` ni `9000` al host.
@@ -256,7 +257,7 @@ Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_
 - Crear ramas `develop` y `stage` cuando el usuario lo pida.
 - Añadir más herramientas siguiendo `ToolRegistry` + componente Livewire + vista + seeder + tests.
 - Roles/permisos (Spatie) si aparecen editores u otros perfiles.
-- Provisionar EC2 Ubuntu, dominio, TLS y ejecutar el primer `deploy/deploy.sh` cuando el usuario lo indique (preparación ya lista).
+- Configurar dominio y TLS con Certbot cuando el usuario lo tenga; mientras tanto producción usa IP pública por HTTP y `SESSION_SECURE_COOKIE=false`.
 - Revisar `public/robots.txt` (`Sitemap: http://localhost:8080/sitemap.xml`) antes de publicar en dominio real.
 
 ## Estado de validación de referencia

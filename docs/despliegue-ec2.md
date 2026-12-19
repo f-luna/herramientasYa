@@ -25,13 +25,19 @@ PostgreSQL 17 -> volumen herramientasya-postgres-data
 - PostgreSQL y PHP-FPM nunca se publican al host ni a Internet.
 - El código Laravel sigue entrando por bind mount desde `/opt/herramientasya/backend`; los cambios se despliegan actualizando el repo y reconstruyendo.
 
+Dos ambientes:
+
+- **Local**: `compose.yaml` + `.env` local + `backend/.env` local; `docker compose up -d --build`; Nginx en `127.0.0.1:8080`.
+- **Producción**: `compose.yaml` + `compose.prod.yaml`; `./deploy/deploy.sh`; Nginx del host en `80/443` hacia `127.0.0.1:8080`; por defecto funciona con IP pública y HTTP, con dominio/TLS opcional después.
+
 Archivos de producción en el repo:
 
-- `compose.prod.yaml`: overrides de producción (modo producción, logs rotados, `RUN_MIGRATIONS=false`, Composer sin dev).
+- `compose.prod.yaml`: overrides de producción (`APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` y `SESSION_SECURE_COOKIE` desde entorno/`.env`, logs rotados, `RUN_MIGRATIONS=false`, Composer sin dev).
 - `deploy/compose.env.production.example`: plantilla para `.env` raíz.
 - `deploy/backend.env.production.example`: plantilla para `backend/.env`.
-- `deploy/nginx/herramientasya.conf.example`: Nginx del host (HTTP; Certbot agrega TLS).
-- `deploy/deploy.sh`: despliegue/actualización asistida.
+- `deploy/nginx/herramientasya-ip.conf`: Nginx del host para acceso por IP pública (HTTP).
+- `deploy/nginx/herramientasya.conf.example`: Nginx del host para dominio (Certbot agrega TLS).
+- `deploy/deploy.sh`: detección de IP, compilación, despliegue, migraciones y configuración inicial del Nginx del host.
 
 ## 1. Elegir instancia EC2
 
@@ -47,8 +53,8 @@ Recomendación:
 Security Group (entrada):
 
 - `22` (SSH): solo desde tu IP.
-- `80` (HTTP): `0.0.0.0/0` y `::/0` (necesario para Let's Encrypt y redirección a HTTPS).
-- `443` (HTTPS): `0.0.0.0/0` y `::/0`.
+- `80` (HTTP): abierto para acceso por IP; si aún no hay TLS, restríngelo a tu IP. También es necesario para Let's Encrypt cuando uses dominio.
+- `443` (HTTPS): `0.0.0.0/0` y `::/0` cuando configures dominio y TLS.
 - No abras `5432`, `9000` ni `8080`.
 
 ## 2. Preparar Ubuntu
@@ -121,7 +127,6 @@ nano backend/.env
 Reglas:
 
 - `DB_PASSWORD` debe ser la misma en `.env` y `backend/.env`, larga y aleatoria.
-- `APP_URL=https://TU_DOMINIO` sin barra final.
 - `ADMIN_EMAIL` y `ADMIN_PASSWORD`: credenciales reales del administrador.
 - `APP_KEY`: genera una clave nueva para producción:
 
@@ -131,59 +136,66 @@ echo "base64:$(openssl rand -base64 32)"
 
 Pega el resultado en `backend/.env` como `APP_KEY=...`.
 
-- Mantén `APP_BIND_IP=127.0.0.1`, `RUN_MIGRATIONS=false` y `SESSION_SECURE_COOKIE=true`.
+- `APP_URL` y `SESSION_SECURE_COOKIE`: `deploy/deploy.sh` los calcula automáticamente para la IP pública (`APP_URL=http://IP_PUBLICA`, cookies no seguras). No hace falta editar `backend/.env` para eso; `compose.prod.yaml` los pasa al contenedor.
+- Si quieres fijar un dominio en el futuro, define `APP_URL=https://TU_DOMINIO` y `SESSION_SECURE_COOKIE=true` en el `.env` raíz (o expórtalos al ejecutar `deploy.sh`).
+- Mantén `APP_BIND_IP=127.0.0.1`, `APP_PORT=8080` y `RUN_MIGRATIONS=false`.
 - `TRUSTED_PROXIES=127.0.0.1,::1,172.16.0.0/12` permite que Laravel reconozca HTTPS y la IP real detrás de los Nginx.
 - No subas `.env` ni `backend/.env` a Git.
 - El entrypoint ajusta `backend/.env` a grupo `www-data` y permisos `640` para que PHP-FPM pueda leerlo en Linux sin exponerlo a todos los usuarios.
 
-## 4. Configurar Nginx del host y TLS
+## 4. Nginx del host: modo IP automático
+
+Para producción por IP pública ya no hay que editar Nginx a mano. `deploy/deploy.sh`:
+
+- Detecta la IP pública desde los metadatos de EC2 (o usa `PUBLIC_IP` si lo defines).
+- Exporta `APP_URL=http://IP_PUBLICA` y `SESSION_SECURE_COOKIE=false` para Compose.
+- Si `/etc/nginx/sites-available/herramientasya` no existe, instala `deploy/nginx/herramientasya-ip.conf`, elimina el sitio `default`, valida y recarga Nginx.
+- Si el sitio ya existe configurado (por ejemplo con dominio y TLS), no lo modifica.
+
+Solo debes asegurarte de que el Security Group permita `80/tcp` (idealmente restringido a tu IP mientras no haya TLS). El puerto `8080` sigue cerrado al público.
+
+### Dominio y HTTPS más adelante
+
+Cuando tengas dominio:
 
 ```bash
+cd /opt/herramientasya
 sudo cp deploy/nginx/herramientasya.conf.example /etc/nginx/sites-available/herramientasya
 sudo nano /etc/nginx/sites-available/herramientasya
 ```
 
-Reemplaza `TU_DOMINIO` por tu dominio real. Si usas `www`, agrégalo en `server_name`.
+Reemplaza `TU_DOMINIO` por el dominio real, agrega `www` si aplica y recarga:
 
 ```bash
 sudo ln -sf /etc/nginx/sites-available/herramientasya /etc/nginx/sites-enabled/herramientasya
-sudo rm -f /etc/nginx/sites-enabled/default
-sudo nginx -t
-sudo systemctl reload nginx
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d TU_DOMINIO
 ```
 
-Con el DNS ya apuntando a la Elastic IP, emite el certificado:
+Agrega en el `.env` raíz:
 
-```bash
-sudo certbot --nginx -d TU_DOMINIO -d www.TU_DOMINIO
+```dotenv
+APP_URL=https://TU_DOMINIO
+SESSION_SECURE_COOKIE=true
 ```
 
-Si no usas `www`, ejecuta solo `-d TU_DOMINIO`. Certbot modifica la configuración para escuchar en `443` y redirigir HTTP a HTTPS. Verifica la renovación automática:
-
-```bash
-systemctl list-timers | grep certbot
-sudo certbot renew --dry-run
-```
-
-Cuando HTTPS funcione, puedes añadir HSTS dentro del bloque `server` de `443`:
-
-```nginx
-add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
-```
+Y vuelve a desplegar con `./deploy/deploy.sh`. Certbot instala y renueva el certificado; el script no sobrescribe el Nginx existente.
 
 ## 5. Primer despliegue
 
 El script `deploy/deploy.sh`:
 
-1. Ejecuta `git pull --ff-only`.
-2. Compila assets con `node:24-alpine` (`npm ci && npm run build`).
-3. Ejecuta `docker compose -f compose.yaml -f compose.prod.yaml up -d --build`.
-4. Espera a que backend responda.
-5. Instala dependencias Composer de producción (`--no-dev`).
-6. Publica assets de Filament (`filament:assets`).
-7. Ejecuta migraciones (`migrate --force`).
-8. Opcionalmente ejecuta seeders si `SEED_ON_DEPLOY=1`.
-9. Limpia cachés.
+1. Detecta la IP pública y calcula `APP_URL`/`SESSION_SECURE_COOKIE`.
+2. Ejecuta `git pull --ff-only`.
+3. Compila assets con `node:24-alpine` (`npm ci && npm run build`).
+4. Ejecuta `docker compose -f compose.yaml -f compose.prod.yaml up -d --build`.
+5. Espera a que backend responda.
+6. Instala dependencias Composer de producción (`--no-dev`).
+7. Publica assets de Filament (`filament:assets`).
+8. Ejecuta migraciones (`migrate --force`).
+9. Opcionalmente ejecuta seeders si `SEED_ON_DEPLOY=1`.
+10. Limpia cachés.
+11. Configura el Nginx del host para IP si aún no existe.
 
 Primer despliegue con seeders (crea admin, categorías y herramientas):
 
@@ -195,10 +207,17 @@ SEED_ON_DEPLOY=1 ./deploy/deploy.sh
 Despliegues posteriores:
 
 ```bash
+cd /opt/herramientasya
 ./deploy/deploy.sh
 ```
 
 `SEED_ON_DEPLOY=1` reejecuta `AdminUserSeeder` y actualiza el admin con `ADMIN_EMAIL`/`ADMIN_PASSWORD` del `.env`; úsalo solo cuando quieras sembrar o actualizar catálogo inicial.
+
+Si la detección automática falla, fuerza la IP:
+
+```bash
+PUBLIC_IP=TU_IP_PUBLICA ./deploy/deploy.sh
+```
 
 Validaciones:
 
@@ -206,19 +225,21 @@ Validaciones:
 cd /opt/herramientasya
 docker compose -f compose.yaml -f compose.prod.yaml ps
 curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/up
-curl -sSI https://TU_DOMINIO/ | head
+curl -sS -o /dev/null -w '%{http_code}\n' http://TU_IP_PUBLICA/up
 docker compose -f compose.yaml -f compose.prod.yaml logs --tail=100 backend
 ```
 
-Luego abre `https://TU_DOMINIO` y `https://TU_DOMINIO/admin`.
+Luego abre `http://TU_IP_PUBLICA` y `http://TU_IP_PUBLICA/admin/login`.
 
-Si aún no tienes dominio, puedes probar por túnel SSH sin abrir `8080`:
+Advertencia: el modo IP usa HTTP sin cifrar; la contraseña del admin viaja sin TLS. Restringe el puerto `80` a tu IP en el Security Group mientras pruebes. Cuando tengas dominio, pasa a HTTPS con Certbot y `SESSION_SECURE_COOKIE=true`.
+
+Alternativa sin abrir el puerto 80: túnel SSH.
 
 ```bash
 ssh -L 8080:127.0.0.1:8080 ubuntu@IP_PUBLICA
 ```
 
-Y abrir `http://localhost:8080` en tu Mac. Para producción real necesitas dominio y TLS.
+Y abrir `http://localhost:8080` en tu Mac.
 
 ## 6. Operación diaria
 

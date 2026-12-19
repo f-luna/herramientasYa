@@ -13,6 +13,8 @@ services:
     environment:
       APP_ENV: production
       APP_DEBUG: "false"
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-false}
       RUN_MIGRATIONS: ${RUN_MIGRATIONS:-false}
       COMPOSER_NO_DEV: "1"
 

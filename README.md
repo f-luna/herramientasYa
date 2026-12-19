@@ -412,16 +412,22 @@ npm run build
 
 ## Despliegue en producción
 
-Incluye preparación para EC2 Ubuntu Server 24.04 LTS con Docker Engine, Nginx del host, TLS con Let's Encrypt y PostgreSQL persistente.
+Dos ambientes:
 
-- `compose.prod.yaml`: overrides de producción (`APP_ENV=production`, `APP_DEBUG=false`, Composer sin dev, logs rotados, migraciones automáticas desactivadas).
+- **Local**: `compose.yaml` + `.env` y `backend/.env` locales; `docker compose up -d --build`.
+- **Producción**: `compose.yaml` + `compose.prod.yaml`; `./deploy/deploy.sh`; EC2 Ubuntu 24.04 con Docker Engine, Nginx del host y PostgreSQL persistente.
+
+Producción funciona primero por **IP pública + HTTP** sin editar Nginx a mano: `deploy.sh` detecta la IP de EC2, configura `APP_URL=http://IP`, cookies no seguras y instala `deploy/nginx/herramientasya-ip.conf` en el Nginx del host. Con dominio después se cambia a HTTPS con Certbot y `deploy/nginx/herramientasya.conf.example`.
+
+- `compose.prod.yaml`: overrides de producción (`APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`/`SESSION_SECURE_COOKIE` desde entorno, Composer sin dev, logs rotados, migraciones automáticas desactivadas).
 - `deploy/compose.env.production.example`: plantilla de `.env` raíz.
 - `deploy/backend.env.production.example`: plantilla de `backend/.env` de producción.
-- `deploy/nginx/herramientasya.conf.example`: Nginx del host como proxy TLS.
-- `deploy/deploy.sh`: compila assets, reconstruye contenedores, publica Filament, migra y limpia cachés.
+- `deploy/nginx/herramientasya-ip.conf`: Nginx del host para acceso por IP pública (HTTP).
+- `deploy/nginx/herramientasya.conf.example`: Nginx del host para dominio con TLS.
+- `deploy/deploy.sh`: detecta IP, compila assets, reconstruye contenedores, publica Filament, migra, limpia cachés y configura Nginx del host si falta.
 - `deploy/` no contiene secretos reales.
 
-El contenedor Nginx publica por defecto en `127.0.0.1:${APP_PORT:-8080}`. En producción solo el Nginx del host queda expuesto en `80/443`.
+El contenedor Nginx publica por defecto en `127.0.0.1:${APP_PORT:-8080}`. En producción solo el Nginx del host queda expuesto en `80` (y `443` cuando uses dominio).
 
 Guía completa paso a paso en [docs/despliegue-ec2.md](docs/despliegue-ec2.md).
 
