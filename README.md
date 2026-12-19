@@ -410,6 +410,21 @@ npm run build
 
 `docker compose down` conserva el volumen. Solo `docker compose down -v` lo elimina.
 
+## Despliegue en producción
+
+Incluye preparación para EC2 Ubuntu Server 24.04 LTS con Docker Engine, Nginx del host, TLS con Let's Encrypt y PostgreSQL persistente.
+
+- `compose.prod.yaml`: overrides de producción (`APP_ENV=production`, `APP_DEBUG=false`, Composer sin dev, logs rotados, migraciones automáticas desactivadas).
+- `deploy/compose.env.production.example`: plantilla de `.env` raíz.
+- `deploy/backend.env.production.example`: plantilla de `backend/.env` de producción.
+- `deploy/nginx/herramientasya.conf.example`: Nginx del host como proxy TLS.
+- `deploy/deploy.sh`: compila assets, reconstruye contenedores, publica Filament, migra y limpia cachés.
+- `deploy/` no contiene secretos reales.
+
+El contenedor Nginx publica por defecto en `127.0.0.1:${APP_PORT:-8080}`. En producción solo el Nginx del host queda expuesto en `80/443`.
+
+Guía completa paso a paso en [docs/despliegue-ec2.md](docs/despliegue-ec2.md).
+
 ## Solución de errores comunes
 
 ### El puerto 8080 está ocupado
@@ -521,5 +536,6 @@ Abre Docker Desktop y espera a que el motor esté activo. Verifica con `docker i
 - [docs/modelo-datos.md](docs/modelo-datos.md): tablas, relaciones, visibilidad, seeders y políticas.
 - [docs/panel-filament.md](docs/panel-filament.md): recursos, imágenes, mensajes, dashboard y pruebas del panel.
 - [docs/sitio-publico.md](docs/sitio-publico.md): rutas, herramientas Livewire, contacto, diseño, SEO y pruebas del front.
+- [docs/despliegue-ec2.md](docs/despliegue-ec2.md): guía de despliegue en EC2 Ubuntu con Docker Compose, Nginx, TLS y respaldos.
 - [docs/vite.md](docs/vite.md): evaluación de Node/Vite y flujo de trabajo frontend.
 - [docs/postgresql.md](docs/postgresql.md): acceso, respaldo, restauración y persistencia.

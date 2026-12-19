@@ -1,0 +1,20 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  nginx:
+    logging: *default-logging
+
+  backend:
+    logging: *default-logging
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-false}
+      COMPOSER_NO_DEV: "1"
+
+  db:
+    logging: *default-logging

@@ -50,16 +50,21 @@ HerramientasYa es una plataforma de **herramientas digitales gratuitas y online*
 │   ├── routes/web.php
 │   ├── Dockerfile, .dockerignore, .env, .env.example
 ├── nginx/Dockerfile y nginx/conf.d/default.conf
+├── deploy/
+│   ├── backend.env.production.example
+│   ├── compose.env.production.example
+│   ├── deploy.sh
+│   └── nginx/herramientasya.conf.example
 ├── database/backups/
 ├── docs/
 ├── scripts/backup-db.sh
-├── compose.yaml
+├── compose.yaml, compose.prod.yaml
 ├── .env, .env.example, .gitignore, README.md
 ```
 
 Servicios Compose:
 
-- `nginx` (`herramientasya-nginx`): publica `${APP_PORT:-8080}` -> `80`. Monta `./backend:/var/www/html:ro`.
+- `nginx` (`herramientasya-nginx`): publica `${APP_BIND_IP:-127.0.0.1}:${APP_PORT:-8080}` -> `80`. Monta `./backend:/var/www/html:ro`.
 - `backend` (`herramientasya-backend`): PHP-FPM en `9000`, sin puerto publicado. Monta `./backend:/var/www/html`.
 - `db` (`herramientasya-db`): PostgreSQL 17, sin puerto publicado, volumen `herramientasya-postgres-data`, healthcheck `pg_isready`.
 - Red bridge `herramientasya`. Solo Nginx publica puerto.
@@ -70,7 +75,9 @@ Servicios Compose:
 ### Infraestructura
 
 - `docker compose up -d --build` levanta todo.
-- Entrypoint: crea directorios, instala Composer si falta `vendor/autoload.php`, ajusta permisos `www-data` (`775`/`664`, nunca `777`), crea `public/storage` con `storage:link`, ejecuta migraciones si `RUN_MIGRATIONS=true` y arranca `php-fpm`.
+- Entrypoint: crea directorios, instala Composer si falta `vendor/autoload.php` (con `--no-dev` si `COMPOSER_NO_DEV=1`), ajusta permisos `www-data` (`775`/`664`, nunca `777`), crea `public/storage` con `storage:link`, ejecuta migraciones si `RUN_MIGRATIONS=true` y arranca `php-fpm`.
+- `compose.prod.yaml` (usar con `-f compose.yaml -f compose.prod.yaml`): fuerza `APP_ENV=production`, `APP_DEBUG=false`, `RUN_MIGRATIONS=false` por defecto, `COMPOSER_NO_DEV=1` y logs rotados. En producción el Nginx del host (TLS/Certbot) hace proxy a `127.0.0.1:8080`; `deploy/deploy.sh` automatiza el despliegue.
+- `config/trustedproxy.php` lee `TRUSTED_PROXIES` para que Laravel reconozca HTTPS/IP real detrás de los Nginx. En local va vacío; en producción `127.0.0.1,::1,172.16.0.0/12`.
 - Nginx sirve estáticos y envía solo `/index.php` a `backend:9000`; otras rutas `.php` devuelven `404`.
 - Assets Filament publicados en `backend/public/{css,js,fonts}/filament`, ignorados por Git; regenerar con `php artisan filament:assets`.
 - Backups con `./scripts/backup-db.sh` hacia `database/backups/` (ignorado por Git salvo `.gitkeep`).
@@ -177,7 +184,7 @@ SEO:
 - Búsqueda simple en base de datos; sin Redis, Scout, Meilisearch ni microservicios.
 - Sin Apache; Nginx + PHP-FPM.
 - Sin Spatie hasta que haga falta; `is_admin` booleano.
-- Sin despliegues de producción todavía.
+- Preparación de producción lista (EC2 Ubuntu 24.04 LTS, `compose.prod.yaml`, Nginx host + Certbot, `deploy/deploy.sh`, plantillas de entorno), pero **no hay servidor ni despliegue ejecutado todavía**. Guía en `docs/despliegue-ec2.md`.
 - No usar `chmod 777`.
 - No ejecutar operaciones destructivas (`migrate:fresh`, `down -v`, borrar volumen/backups) sin confirmación explícita.
 - No exponer `5432` ni `9000` al host.
@@ -227,6 +234,8 @@ Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_
 - **Tests**: usan SQLite en memoria; producción/local usan PostgreSQL. Cualquier test que visite páginas con BD debe usar `RefreshDatabase`.
 - **Vite**: `public/build` está ignorado; en clon nuevo ejecutar `npm install && npm run build` o `npm run dev`.
 - **Admin local**: `ADMIN_PASSWORD` en `backend/.env` debe existir para `AdminUserSeeder`; si falta, el seeder se omite con aviso.
+- **Proxies confiables**: no llamar `config()` dentro de `withMiddleware()` en `bootstrap/app.php` (se ejecuta antes de cargar configuración y rompe Artisan). La configuración vive en `config/trustedproxy.php` y la lee `TrustProxies` en tiempo de petición.
+- **Nginx loopback**: el puerto del contenedor Nginx se publica en `127.0.0.1` por defecto; no cambiarlo a `0.0.0.0` en producción.
 
 ## Documentación existente
 
@@ -236,6 +245,8 @@ Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_
 - `docs/panel-filament.md`: recursos, imágenes, mensajes, dashboard, pruebas del panel.
 - `docs/sitio-publico.md`: rutas, herramientas, contacto, diseño, SEO, pruebas.
 - `docs/vite.md`, `docs/postgresql.md`.
+- `docs/despliegue-ec2.md`: guía de despliegue en EC2 Ubuntu, TLS, backups y operación.
+- `deploy/`: plantillas de entorno de producción, Nginx del host y `deploy.sh`.
 
 ## Pendientes / backlog sugerido
 
@@ -244,7 +255,7 @@ Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_
 - Crear ramas `develop` y `stage` cuando el usuario lo pida.
 - Añadir más herramientas siguiendo `ToolRegistry` + componente Livewire + vista + seeder + tests.
 - Roles/permisos (Spatie) si aparecen editores u otros perfiles.
-- Preparar publicación/despliegue cuando el usuario lo indique.
+- Provisionar EC2 Ubuntu, dominio, TLS y ejecutar el primer `deploy/deploy.sh` cuando el usuario lo indique (preparación ya lista).
 - Revisar `public/robots.txt` (`Sitemap: http://localhost:8080/sitemap.xml`) antes de publicar en dominio real.
 
 ## Estado de validación de referencia

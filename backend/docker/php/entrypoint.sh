@@ -13,7 +13,11 @@ mkdir -p \
 
 if [ ! -f vendor/autoload.php ]; then
     echo "[entrypoint] Installing Composer dependencies..."
-    composer install --no-interaction --prefer-dist --no-progress
+    if [ "${COMPOSER_NO_DEV:-0}" = "1" ] || [ "${COMPOSER_NO_DEV:-0}" = "true" ]; then
+        composer install --no-interaction --prefer-dist --no-progress --no-dev --optimize-autoloader
+    else
+        composer install --no-interaction --prefer-dist --no-progress
+    fi
 fi
 
 chown -R www-data:www-data storage bootstrap/cache
