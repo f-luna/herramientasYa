@@ -234,6 +234,7 @@ Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_
 - **Tests**: usan SQLite en memoria; producción/local usan PostgreSQL. Cualquier test que visite páginas con BD debe usar `RefreshDatabase`.
 - **Vite**: `public/build` está ignorado; en clon nuevo ejecutar `npm install && npm run build` o `npm run dev`.
 - **Admin local**: `ADMIN_PASSWORD` en `backend/.env` debe existir para `AdminUserSeeder`; si falta, el seeder se omite con aviso.
+- **`.env` en Linux**: debe ser legible por PHP-FPM. El entrypoint ejecuta `chgrp www-data .env` y `chmod 640 .env`; no dejarlo en `600` en EC2.
 - **Proxies confiables**: no llamar `config()` dentro de `withMiddleware()` en `bootstrap/app.php` (se ejecuta antes de cargar configuración y rompe Artisan). La configuración vive en `config/trustedproxy.php` y la lee `TrustProxies` en tiempo de petición.
 - **Nginx loopback**: el puerto del contenedor Nginx se publica en `127.0.0.1` por defecto; no cambiarlo a `0.0.0.0` en producción.
 

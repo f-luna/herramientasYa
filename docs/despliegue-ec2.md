@@ -134,6 +134,7 @@ Pega el resultado en `backend/.env` como `APP_KEY=...`.
 - Mantén `APP_BIND_IP=127.0.0.1`, `RUN_MIGRATIONS=false` y `SESSION_SECURE_COOKIE=true`.
 - `TRUSTED_PROXIES=127.0.0.1,::1,172.16.0.0/12` permite que Laravel reconozca HTTPS y la IP real detrás de los Nginx.
 - No subas `.env` ni `backend/.env` a Git.
+- El entrypoint ajusta `backend/.env` a grupo `www-data` y permisos `640` para que PHP-FPM pueda leerlo en Linux sin exponerlo a todos los usuarios.
 
 ## 4. Configurar Nginx del host y TLS
 

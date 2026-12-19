@@ -24,6 +24,11 @@ chown -R www-data:www-data storage bootstrap/cache
 find storage bootstrap/cache -type d -exec chmod 775 {} +
 find storage bootstrap/cache -type f -exec chmod 664 {} +
 
+if [ -f .env ]; then
+    chgrp www-data .env 2>/dev/null || true
+    chmod 640 .env 2>/dev/null || true
+fi
+
 if [ -f artisan ] && [ ! -L public/storage ]; then
     php artisan storage:link --no-interaction || true
 fi
