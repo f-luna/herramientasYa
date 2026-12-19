@@ -1,8 +1,10 @@
 <?php
 
+use App\Livewire\Tools\BasicCalculator;
 use App\Livewire\Tools\JsonFormatter;
 use App\Livewire\Tools\PasswordGenerator;
 use App\Livewire\Tools\PercentageCalculator;
+use App\Livewire\Tools\ScientificCalculator;
 use App\Livewire\Tools\SlugGenerator;
 use App\Livewire\Tools\UnitConverter;
 use App\Livewire\Tools\WordCounter;
@@ -38,6 +40,14 @@ return [
         'json-formatter' => [
             'label' => 'Formateador JSON',
             'component' => JsonFormatter::class,
+        ],
+        'basic-calculator' => [
+            'label' => 'Calculadora',
+            'component' => BasicCalculator::class,
+        ],
+        'scientific-calculator' => [
+            'label' => 'Calculadora científica',
+            'component' => ScientificCalculator::class,
         ],
     ],
 ];

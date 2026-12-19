@@ -58,6 +58,11 @@ class PublicSiteTest extends TestCase
         $this->get('/herramientas?q=json')
             ->assertOk()
             ->assertSee('Formateador JSON');
+
+        $this->get('/herramientas?q=calculadora')
+            ->assertOk()
+            ->assertSee('Calculadora científica')
+            ->assertSee('Calculadora');
     }
 
     public function test_category_page_filters_tools_and_inactive_categories_return_not_found(): void

@@ -109,6 +109,26 @@
         @apply my-4 border-l-4 border-amber-300 pl-4 italic text-stone-600;
     }
 
+    .calc-key {
+        @apply flex min-h-[3.1rem] select-none items-center justify-center rounded-2xl border border-stone-200 bg-white text-lg font-semibold text-stone-900 shadow-sm transition duration-150 hover:border-stone-300 hover:bg-stone-50 active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-100 sm:min-h-[3.4rem];
+    }
+
+    .calc-key-function {
+        @apply bg-stone-100 text-sm font-semibold text-stone-700 hover:bg-stone-200/70;
+    }
+
+    .calc-key-operator {
+        @apply border-amber-200 bg-amber-50 text-xl text-amber-700 hover:border-amber-300 hover:bg-amber-100;
+    }
+
+    .calc-key-equals {
+        @apply border-stone-950 bg-stone-950 text-xl text-white hover:border-stone-800 hover:bg-stone-800;
+    }
+
+    .calc-key-danger {
+        @apply bg-rose-50 text-base text-rose-600 hover:border-rose-200 hover:bg-rose-100;
+    }
+
     .no-scrollbar {
         -ms-overflow-style: none;
         scrollbar-width: none;

@@ -32,8 +32,12 @@ Borradores, herramientas sin `published_at`, categorías inactivas y componentes
 | `password-generator` | `App\Livewire\Tools\PasswordGenerator` | Contraseñas aleatorias con longitud, conjuntos de caracteres y medidor de fuerza |
 | `slug-generator` | `App\Livewire\Tools\SlugGenerator` | Slugs limpios para URLs con minúsculas, sin acentos y con guiones |
 | `json-formatter` | `App\Livewire\Tools\JsonFormatter` | Formatea, valida y minifica JSON con sangría de 2/4 espacios o tabulador |
+| `basic-calculator` | `App\Livewire\Tools\BasicCalculator` | Calculadora básica con operaciones, porcentaje, ± y teclado; cálculo instantáneo en navegador |
+| `scientific-calculator` | `App\Livewire\Tools\ScientificCalculator` | Calculadora científica con trigonometría DEG/RAD, logaritmos, potencias, raíces y factoriales |
 
 Las vistas están en `backend/resources/views/livewire/tools/`.
+
+Las calculadoras ejecutan la lógica en el navegador con Alpine y un parser matemático propio sin `eval` (`resources/js/calculator.js` y `calculator-ui.js`). Sus pruebas están en `backend/tests/js/calculator.test.mjs` y se ejecutan con `npm test`.
 
 Las entradas de las herramientas no se guardan en base de datos. La contraseña se genera con `random_int` y no se persiste.
 
@@ -72,9 +76,11 @@ Las entradas de las herramientas no se guardan en base de datos. La contraseña 
 - `backend/tests/Feature/PublicSiteTest.php`
 - `backend/tests/Feature/ToolComponentsTest.php`
 - `backend/tests/Feature/ContactFormTest.php`
+- `backend/tests/js/calculator.test.mjs` (motor de calculadoras)
 
 ```bash
 docker compose exec backend php artisan test
+cd backend && npm test
 ```
 
 ## Assets

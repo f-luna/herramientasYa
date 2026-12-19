@@ -59,6 +59,8 @@ Claves iniciales:
 - `password-generator`
 - `slug-generator`
 - `json-formatter`
+- `basic-calculator`
+- `scientific-calculator`
 
 El admin elige una clave registrada; no escribe código. Los componentes Livewire correspondientes se implementan en la fase del sitio público.
 

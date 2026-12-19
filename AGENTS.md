@@ -102,7 +102,7 @@ Reglas relevantes:
 - `Tool::renderedDescription()` y `renderedHowToUse()` usan `RichContentRenderer::make(...)->toHtml()` (sanitiza HTML). Nunca renderizar `{!! $tool->description !!}` sin sanitizar.
 - `User::canAccessPanel()` exige `is_admin`. Policies autorizan solo a admin. No se instaló Spatie; migrar cuando existan editor/redactor u otros roles.
 
-Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (5 categorías), `ToolSeeder` (6 herramientas publicadas, 3 destacadas). El seed es idempotente por slug.
+Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (5 categorías), `ToolSeeder` (8 herramientas publicadas, 3 destacadas). El seed es idempotente por slug.
 
 ### Registro de herramientas
 
@@ -114,6 +114,8 @@ Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (5 categorías),
 - `password-generator` -> `App\Livewire\Tools\PasswordGenerator`
 - `slug-generator` -> `App\Livewire\Tools\SlugGenerator`
 - `json-formatter` -> `App\Livewire\Tools\JsonFormatter`
+- `basic-calculator` -> `App\Livewire\Tools\BasicCalculator`
+- `scientific-calculator` -> `App\Livewire\Tools\ScientificCalculator`
 
 El admin elige una clave registrada; no escribe código. Para añadir una herramienta: crear componente Livewire, vista en `resources/views/livewire/tools/`, registrarla en `config/herramientasya.php`, añadir metadatos en seeder/Filament y pruebas.
 
@@ -156,6 +158,9 @@ Herramientas Livewire:
 - Contraseñas: longitud 8-64, conjuntos configurables, `random_int`, medidor de entropía, copiar con Alpine; no persiste.
 - Slugs: `Str::slug`, copiar con Alpine; no persiste.
 - JSON: formatea/minifica con `json_decode`/`json_encode`, `JSON_THROW_ON_ERROR`, conserva Unicode/slashes, sangría 2/4/tab, límite 100.000 caracteres, errores de sintaxis y copiar con Alpine; no persiste.
+- Calculadora básica: cálculo 100% en navegador con Alpine + parser JS seguro (`resources/js/calculator.js`, `calculator-ui.js`), sin `eval`; operadores, decimales, porcentaje, ±, teclado y resultado en vivo.
+- Calculadora científica: mismo motor JS; trigonometría DEG/RAD, ln/log, raíces, potencias, 1/x, factorial, π/e, paréntesis y multiplicación implícita.
+- Las calculadoras usan componentes Livewire solo como contenedor de vista; los botones no hacen peticiones al servidor. Pruebas JS con `npm test` (Node test runner).
 
 Contacto (`App\Livewire\ContactForm`):
 
@@ -210,6 +215,7 @@ docker compose exec backend php artisan db:seed --force
 docker compose exec backend php artisan optimize:clear
 docker compose exec backend php artisan tinker
 cd backend && npm run build
+cd backend && npm test
 cd backend && npm run dev
 ```
 
@@ -234,6 +240,7 @@ Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_
 - **`pdo_sqlite`/`sqlite3`**: ya vienen en la imagen base PHP; no añadirlos al Dockerfile (falla el build).
 - **Tests**: usan SQLite en memoria; producción/local usan PostgreSQL. Cualquier test que visite páginas con BD debe usar `RefreshDatabase`.
 - **Vite**: `public/build` está ignorado; en clon nuevo ejecutar `npm install && npm run build` o `npm run dev`.
+- **`node_modules` en Mac**: si ejecutas `npm ci` dentro de un contenedor Linux montando `backend/`, `node_modules` queda con binarios Linux; vuelve a ejecutar `npm ci` en el host antes de `npm run build` local.
 - **Admin local**: `ADMIN_PASSWORD` en `backend/.env` debe existir para `AdminUserSeeder`; si falta, el seeder se omite con aviso.
 - **`.env` en Linux**: debe ser legible por PHP-FPM. El entrypoint ejecuta `chgrp www-data .env` y `chmod 640 .env`; no dejarlo en `600` en EC2.
 - **Proxies confiables**: no llamar `config()` dentro de `withMiddleware()` en `bootstrap/app.php` (se ejecuta antes de cargar configuración y rompe Artisan). La configuración vive en `config/trustedproxy.php` y la lee `TrustProxies` en tiempo de petición.
@@ -262,4 +269,4 @@ Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_
 
 ## Estado de validación de referencia
 
-Última validación local: `41 passed` / `195 assertions`, Pint OK, Composer válido, enlaces internos sin errores, assets y Livewire JS `200`, sitemap XML válido, sin secretos en archivos versionados.
+Última validación local: `42 passed` / `213 assertions` en PHPUnit, `7 passed` en `npm test` (motor de calculadoras), Pint OK, Composer válido, enlaces internos sin errores, assets y Livewire JS `200`, sitemap XML válido, sin secretos en archivos versionados.

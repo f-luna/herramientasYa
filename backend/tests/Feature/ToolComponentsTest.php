@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Tools\BasicCalculator;
 use App\Livewire\Tools\JsonFormatter;
 use App\Livewire\Tools\PasswordGenerator;
 use App\Livewire\Tools\PercentageCalculator;
+use App\Livewire\Tools\ScientificCalculator;
 use App\Livewire\Tools\SlugGenerator;
 use App\Livewire\Tools\UnitConverter;
 use App\Livewire\Tools\WordCounter;
@@ -168,5 +170,21 @@ class ToolComponentsTest extends TestCase
             ->assertSet('input', '')
             ->assertSet('output', '')
             ->assertSet('error', null);
+    }
+
+    public function test_basic_and_scientific_calculator_views_render(): void
+    {
+        Livewire::test(BasicCalculator::class)
+            ->assertSee('Calculadora básica')
+            ->assertSee('basicCalculator()', false)
+            ->assertSee('AC')
+            ->assertSee('=');
+
+        Livewire::test(ScientificCalculator::class)
+            ->assertSee('Calculadora científica')
+            ->assertSee('scientificCalculator()', false)
+            ->assertSee('DEG')
+            ->assertSee('sin')
+            ->assertSee('log');
     }
 }
