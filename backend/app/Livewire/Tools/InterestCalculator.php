@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Tools;
 
+use App\Support\NumberInput;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
 
@@ -127,13 +128,7 @@ class InterestCalculator extends Component
 
     private function parseNumber(string $raw): ?float
     {
-        $normalized = str_replace([' ', ','], ['', '.'], trim($raw));
-
-        if ($normalized === '' || ! is_numeric($normalized)) {
-            return null;
-        }
-
-        return (float) $normalized;
+        return NumberInput::parse($raw);
     }
 
     private function hasInvalidNumber(string $raw, ?float $parsed): bool

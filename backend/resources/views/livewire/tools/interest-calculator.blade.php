@@ -8,7 +8,7 @@
 <div>
     <div>
         <h2 class="text-lg font-semibold tracking-tight text-stone-950">Calcula interés simple y compuesto</h2>
-        <p class="mt-1 text-sm text-stone-500">Introduce el capital, la tasa anual y el plazo.</p>
+        <p class="mt-1 text-sm text-stone-500">Introduce el capital, la tasa anual y el plazo. Puedes usar puntos para miles: 2.000.000.</p>
     </div>
 
     <div class="mt-5 grid gap-2 rounded-2xl bg-stone-100 p-1.5 sm:grid-cols-2">
@@ -27,7 +27,7 @@
         <div>
             <label for="ic-principal" class="field-label">Monto inicial</label>
             <div class="relative">
-                <input id="ic-principal" type="text" inputmode="decimal" wire:model.live.debounce.300ms="principal" placeholder="Ej. 1000" class="field-input pl-8" autocomplete="off">
+                <input id="ic-principal" type="text" inputmode="decimal" wire:model.live.debounce.300ms="principal" placeholder="Ej. 2.000.000" class="field-input pl-8" autocomplete="off">
                 <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-sm font-semibold text-stone-400">$</span>
             </div>
         </div>

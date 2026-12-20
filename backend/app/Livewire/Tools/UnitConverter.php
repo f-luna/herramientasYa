@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Tools;
 
+use App\Support\NumberInput;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
 
@@ -143,9 +144,7 @@ class UnitConverter extends Component
      */
     private function calculate(): array
     {
-        $raw = str_replace([' ', ','], ['', '.'], trim($this->value));
-
-        if ($raw === '') {
+        if (trim($this->value) === '') {
             return [
                 'value' => null,
                 'description' => 'Escribe un valor para convertirlo.',
@@ -153,7 +152,9 @@ class UnitConverter extends Component
             ];
         }
 
-        if (! is_numeric($raw)) {
+        $value = NumberInput::parse($this->value);
+
+        if ($value === null) {
             return [
                 'value' => null,
                 'description' => '',
@@ -161,7 +162,6 @@ class UnitConverter extends Component
             ];
         }
 
-        $value = (float) $raw;
         $result = $this->convert($value, $this->from, $this->to);
 
         if ($result === null) {

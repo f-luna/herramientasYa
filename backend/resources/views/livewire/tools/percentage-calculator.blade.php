@@ -9,7 +9,7 @@
 <div>
     <div>
         <h2 class="text-lg font-semibold tracking-tight text-stone-950">Calcula porcentajes al instante</h2>
-        <p class="mt-1 text-sm text-stone-500">Elige el tipo de cálculo e introduce los valores.</p>
+        <p class="mt-1 text-sm text-stone-500">Elige el tipo de cálculo e introduce los valores. Puedes usar puntos para miles: 2.000.000.</p>
     </div>
 
     <div class="mt-5 grid gap-2 rounded-2xl bg-stone-100 p-1.5 sm:grid-cols-3">
@@ -35,7 +35,7 @@
             </div>
             <div>
                 <label for="pc-value" class="field-label">Valor total</label>
-                <input id="pc-value" type="text" inputmode="decimal" wire:model.live.debounce.300ms="value" placeholder="Ej. 200" class="field-input" autocomplete="off">
+                <input id="pc-value" type="text" inputmode="decimal" wire:model.live.debounce.300ms="value" placeholder="Ej. 2.000" class="field-input" autocomplete="off">
             </div>
         @elseif ($mode === 'what_percent')
             <div>
@@ -63,7 +63,7 @@
             </div>
             <div>
                 <label for="pc-change-value" class="field-label">Valor inicial</label>
-                <input id="pc-change-value" type="text" inputmode="decimal" wire:model.live.debounce.300ms="value" placeholder="Ej. 120" class="field-input" autocomplete="off">
+                <input id="pc-change-value" type="text" inputmode="decimal" wire:model.live.debounce.300ms="value" placeholder="Ej. 1.200" class="field-input" autocomplete="off">
             </div>
         @endif
     </div>
