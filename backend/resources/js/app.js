@@ -1,4 +1,43 @@
 import { basicCalculator, scientificCalculator } from './calculator-ui.js';
+import { formatNumberInput } from './number-input.js';
+
+document.addEventListener('input', (event) => {
+    const input = event.target;
+
+    if (!(input instanceof HTMLInputElement) || !input.matches('[data-number-format]')) {
+        return;
+    }
+
+    const oldValue = input.value;
+    const oldCaret = input.selectionStart ?? oldValue.length;
+    const formatted = formatNumberInput(oldValue);
+
+    if (formatted === oldValue) {
+        return;
+    }
+
+    input.value = formatted;
+
+    if (document.activeElement === input) {
+        const significantBefore = oldValue.slice(0, oldCaret).replace(/[^\d,-]/g, '').length;
+        let position = 0;
+        let seen = 0;
+
+        while (position < formatted.length && seen < significantBefore) {
+            if (/[-\d,]/.test(formatted[position])) {
+                seen++;
+            }
+
+            position++;
+        }
+
+        try {
+            input.setSelectionRange(position, position);
+        } catch {
+            // Input types that don't support selection (e.g. number/email) are not used here.
+        }
+    }
+}, true);
 
 document.addEventListener('alpine:init', () => {
     if (!window.Alpine || window.Alpine._herramientasyaCalculatorsRegistered) {

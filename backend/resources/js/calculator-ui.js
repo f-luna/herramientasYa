@@ -1,4 +1,5 @@
 import { evaluateExpression, formatNumber } from './calculator.js';
+import { formatDisplayNumber } from './number-input.js';
 
 const endsWithValue = (expression) => /(?:\d|\)|π|e|\.|!|%)$/.test(expression);
 
@@ -257,6 +258,14 @@ export function basicCalculator() {
             return preview(this, 'DEG');
         },
 
+        get displayResult() {
+            return formatDisplayNumber(this.result);
+        },
+
+        get displayPreview() {
+            return formatDisplayNumber(this.preview);
+        },
+
         reset() {
             reset(this);
         },
@@ -329,6 +338,14 @@ export function scientificCalculator() {
 
         get preview() {
             return preview(this, this.angleMode);
+        },
+
+        get displayResult() {
+            return formatDisplayNumber(this.result);
+        },
+
+        get displayPreview() {
+            return formatDisplayNumber(this.preview);
         },
 
         reset() {

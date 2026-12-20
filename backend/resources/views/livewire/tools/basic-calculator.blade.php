@@ -10,8 +10,8 @@
             <div class="relative flex min-h-[5.5rem] flex-col items-end justify-end text-right" aria-live="polite">
                 <p class="w-full break-all text-2xl font-semibold tracking-tight sm:text-3xl" x-text="displayExpression"></p>
                 <p class="mt-1 w-full break-all text-sm font-medium text-rose-300" x-show="error" x-cloak x-text="error"></p>
-                <p class="mt-1 w-full break-all text-xl font-semibold text-amber-300" x-show="! error && justEvaluated" x-cloak x-text="'= ' + result"></p>
-                <p class="mt-1 w-full break-all text-sm text-stone-400" x-show="! error && ! justEvaluated && preview !== ''" x-cloak x-text="'= ' + preview"></p>
+                <p class="mt-1 w-full break-all text-xl font-semibold text-amber-300" x-show="! error && justEvaluated" x-cloak x-text="'= ' + displayResult"></p>
+                <p class="mt-1 w-full break-all text-sm text-stone-400" x-show="! error && ! justEvaluated && preview !== ''" x-cloak x-text="'= ' + displayPreview"></p>
             </div>
         </div>
 

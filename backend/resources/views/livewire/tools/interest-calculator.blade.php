@@ -8,7 +8,7 @@
 <div>
     <div>
         <h2 class="text-lg font-semibold tracking-tight text-stone-950">Calcula interés simple y compuesto</h2>
-        <p class="mt-1 text-sm text-stone-500">Introduce el capital, la tasa anual y el plazo. Puedes usar puntos para miles: 2.000.000.</p>
+        <p class="mt-1 text-sm text-stone-500">Introduce el capital, la tasa anual y el plazo. Puntos para miles y coma para decimales: 2.000.000,50.</p>
     </div>
 
     <div class="mt-5 grid gap-2 rounded-2xl bg-stone-100 p-1.5 sm:grid-cols-2">
@@ -27,20 +27,20 @@
         <div>
             <label for="ic-principal" class="field-label">Monto inicial</label>
             <div class="relative">
-                <input id="ic-principal" type="text" inputmode="decimal" wire:model.live.debounce.300ms="principal" placeholder="Ej. 2.000.000" class="field-input pl-8" autocomplete="off">
+                <input id="ic-principal" type="text" inputmode="decimal" data-number-format wire:model.live.debounce.300ms="principal" placeholder="Ej. 2.000.000" class="field-input pl-8" autocomplete="off">
                 <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-sm font-semibold text-stone-400">$</span>
             </div>
         </div>
         <div>
             <label for="ic-rate" class="field-label">Tasa anual</label>
             <div class="relative">
-                <input id="ic-rate" type="text" inputmode="decimal" wire:model.live.debounce.300ms="rate" placeholder="Ej. 5" class="field-input pr-10" autocomplete="off">
+                <input id="ic-rate" type="text" inputmode="decimal" data-number-format wire:model.live.debounce.300ms="rate" placeholder="Ej. 5" class="field-input pr-10" autocomplete="off">
                 <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-sm font-semibold text-stone-400">%</span>
             </div>
         </div>
         <div>
             <label for="ic-time" class="field-label">Plazo</label>
-            <input id="ic-time" type="text" inputmode="decimal" wire:model.live.debounce.300ms="time" placeholder="Ej. 2" class="field-input" autocomplete="off">
+            <input id="ic-time" type="text" inputmode="decimal" data-number-format wire:model.live.debounce.300ms="time" placeholder="Ej. 2" class="field-input" autocomplete="off">
         </div>
         <div>
             <label for="ic-time-unit" class="field-label">Unidad</label>

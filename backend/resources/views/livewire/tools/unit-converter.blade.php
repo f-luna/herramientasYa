@@ -48,8 +48,8 @@
 
     <div class="mt-5">
         <label for="unit-value" class="field-label">Valor</label>
-        <input id="unit-value" type="text" inputmode="decimal" wire:model.live.debounce.300ms="value" placeholder="Ej. 1.500" class="field-input" autocomplete="off">
-        <p class="mt-1.5 text-xs text-stone-500">Puedes usar puntos para miles: 2.000.000.</p>
+        <input id="unit-value" type="text" inputmode="decimal" data-number-format wire:model.live.debounce.300ms="value" placeholder="Ej. 1.500" class="field-input" autocomplete="off">
+        <p class="mt-1.5 text-xs text-stone-500">Puntos para miles y coma para decimales: 2.000.000,50.</p>
     </div>
 
     <div class="relative mt-6 overflow-hidden rounded-2xl bg-linear-to-br from-stone-950 via-stone-900 to-stone-800 p-6 text-white shadow-lg">

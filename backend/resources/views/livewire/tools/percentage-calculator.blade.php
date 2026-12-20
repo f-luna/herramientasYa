@@ -9,7 +9,7 @@
 <div>
     <div>
         <h2 class="text-lg font-semibold tracking-tight text-stone-950">Calcula porcentajes al instante</h2>
-        <p class="mt-1 text-sm text-stone-500">Elige el tipo de cálculo e introduce los valores. Puedes usar puntos para miles: 2.000.000.</p>
+        <p class="mt-1 text-sm text-stone-500">Elige el tipo de cálculo e introduce los valores. Puntos para miles y coma para decimales: 2.000.000,50.</p>
     </div>
 
     <div class="mt-5 grid gap-2 rounded-2xl bg-stone-100 p-1.5 sm:grid-cols-3">
@@ -29,22 +29,22 @@
             <div>
                 <label for="pc-percentage" class="field-label">Porcentaje</label>
                 <div class="relative">
-                    <input id="pc-percentage" type="text" inputmode="decimal" wire:model.live.debounce.300ms="percentage" placeholder="Ej. 25" class="field-input pr-10" autocomplete="off">
+                    <input id="pc-percentage" type="text" inputmode="decimal" data-number-format wire:model.live.debounce.300ms="percentage" placeholder="Ej. 25" class="field-input pr-10" autocomplete="off">
                     <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-sm font-semibold text-stone-400">%</span>
                 </div>
             </div>
             <div>
                 <label for="pc-value" class="field-label">Valor total</label>
-                <input id="pc-value" type="text" inputmode="decimal" wire:model.live.debounce.300ms="value" placeholder="Ej. 2.000" class="field-input" autocomplete="off">
+                <input id="pc-value" type="text" inputmode="decimal" data-number-format wire:model.live.debounce.300ms="value" placeholder="Ej. 2.000" class="field-input" autocomplete="off">
             </div>
         @elseif ($mode === 'what_percent')
             <div>
                 <label for="pc-part" class="field-label">Parte</label>
-                <input id="pc-part" type="text" inputmode="decimal" wire:model.live.debounce.300ms="part" placeholder="Ej. 50" class="field-input" autocomplete="off">
+                <input id="pc-part" type="text" inputmode="decimal" data-number-format wire:model.live.debounce.300ms="part" placeholder="Ej. 50" class="field-input" autocomplete="off">
             </div>
             <div>
                 <label for="pc-total" class="field-label">Total</label>
-                <input id="pc-total" type="text" inputmode="decimal" wire:model.live.debounce.300ms="total" placeholder="Ej. 200" class="field-input" autocomplete="off">
+                <input id="pc-total" type="text" inputmode="decimal" data-number-format wire:model.live.debounce.300ms="total" placeholder="Ej. 200" class="field-input" autocomplete="off">
             </div>
         @else
             <div>
@@ -57,13 +57,13 @@
             <div>
                 <label for="pc-change-percentage" class="field-label">Porcentaje</label>
                 <div class="relative">
-                    <input id="pc-change-percentage" type="text" inputmode="decimal" wire:model.live.debounce.300ms="percentage" placeholder="Ej. 15" class="field-input pr-10" autocomplete="off">
+                    <input id="pc-change-percentage" type="text" inputmode="decimal" data-number-format wire:model.live.debounce.300ms="percentage" placeholder="Ej. 15" class="field-input pr-10" autocomplete="off">
                     <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-sm font-semibold text-stone-400">%</span>
                 </div>
             </div>
             <div>
                 <label for="pc-change-value" class="field-label">Valor inicial</label>
-                <input id="pc-change-value" type="text" inputmode="decimal" wire:model.live.debounce.300ms="value" placeholder="Ej. 1.200" class="field-input" autocomplete="off">
+                <input id="pc-change-value" type="text" inputmode="decimal" data-number-format wire:model.live.debounce.300ms="value" placeholder="Ej. 1.200" class="field-input" autocomplete="off">
             </div>
         @endif
     </div>
