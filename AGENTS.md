@@ -139,7 +139,7 @@ Rutas en `backend/routes/web.php`:
 - `GET /herramientas/{tool:slug}` -> `ToolController@show`: detalle, componente Livewire, descripción sanitizada, cómo usarla, relacionadas.
 - `GET /contacto` -> `ContactController`: página con `<livewire:contact-form />`.
 - `GET /sitemap.xml` -> `SitemapController`: solo contenido visible; declaración XML generada en controlador.
-- `GET /robots.txt` estático.
+- `GET /robots.txt` dinámico con enlace al sitemap según `APP_URL`.
 - `404` personalizado en `resources/views/errors/404.blade.php`.
 
 Diseño:
@@ -265,7 +265,6 @@ Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_
 - Añadir más herramientas siguiendo `ToolRegistry` + componente Livewire + vista + seeder + tests.
 - Roles/permisos (Spatie) si aparecen editores u otros perfiles.
 - Configurar dominio y TLS con Certbot cuando el usuario lo tenga; mientras tanto producción usa IP pública por HTTP y `SESSION_SECURE_COOKIE=false`.
-- Revisar `public/robots.txt` (`Sitemap: http://localhost:8080/sitemap.xml`) antes de publicar en dominio real.
 
 ## Estado de validación de referencia
 

@@ -10,7 +10,7 @@ Front público de HerramientasYa construido con Blade, Livewire 4, Alpine.js (in
 - `GET /herramientas/{slug}`: detalle con herramienta funcional, descripción, instrucciones y relacionadas.
 - `GET /contacto`: formulario Livewire de contacto.
 - `GET /sitemap.xml`: sitemap XML de contenido publicado.
-- `GET /robots.txt`: archivo estático con enlace al sitemap.
+- `GET /robots.txt`: ruta dinámica con enlace al sitemap usando la URL de la app.
 - `GET /admin`: panel Filament existente.
 
 Borradores, herramientas sin `published_at`, categorías inactivas y componentes no registrados responden `404` con vista personalizada.
