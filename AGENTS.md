@@ -26,7 +26,7 @@ HerramientasYa es una plataforma de **herramientas digitales gratuitas y online*
 - GitHub público: `https://github.com/f-luna/herramientasYa`
 - Rama actual: `main`, sincronizada con `origin/main`.
 - Estrategia futura de ramas: `develop` (desarrollo), `stage` (preproducción), `main` (producción).
-- No crear ramas automáticamente. Hay preparación de producción y despliegue por IP; no hay dominio/TLS configurado todavía.
+- No crear ramas automáticamente. Producción activa en `https://herramientasya.online` (y `www`) con TLS de Let's Encrypt/Certbot, instancia EC2 `3.141.93.20`, repo en `/opt/herramientasya/herramientasYa`.
 - No hacer commit ni push sin que el usuario lo pida explícitamente.
 - No reescribir historial ni forzar push.
 
@@ -190,7 +190,7 @@ SEO:
 - Búsqueda simple en base de datos; sin Redis, Scout, Meilisearch ni microservicios.
 - Sin Apache; Nginx + PHP-FPM.
 - Sin Spatie hasta que haga falta; `is_admin` booleano.
-- Producción preparada para EC2 Ubuntu 24.04 LTS: `compose.prod.yaml`, `deploy.sh` con detección de IP y Nginx host automático, plantillas de entorno; dominio/TLS quedan opcionales para después. El usuario ya tiene una instancia EC2 y clonó el repo; no asumir dominio propio. Guía en `docs/despliegue-ec2.md`.
+- Producción en EC2 Ubuntu 24.04 LTS: `compose.prod.yaml`, `deploy.sh` y Nginx host. Dominio `herramientasya.online` con DNS en Hostinger (`A @` y CNAME `www` a la Elastic IP `3.141.93.20`), TLS activo con Certbot y `APP_URL=https://herramientasya.online`/`SESSION_SECURE_COOKIE=true` en el `.env` raíz de EC2. Guía en `docs/despliegue-ec2.md`.
 - No usar `chmod 777`.
 - No ejecutar operaciones destructivas (`migrate:fresh`, `down -v`, borrar volumen/backups) sin confirmación explícita.
 - No exponer `5432` ni `9000` al host.
@@ -264,7 +264,9 @@ Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_
 - Crear ramas `develop` y `stage` cuando el usuario lo pida.
 - Añadir más herramientas siguiendo `ToolRegistry` + componente Livewire + vista + seeder + tests.
 - Roles/permisos (Spatie) si aparecen editores u otros perfiles.
-- Configurar dominio y TLS con Certbot cuando el usuario lo tenga; mientras tanto producción usa IP pública por HTTP y `SESSION_SECURE_COOKIE=false`.
+- Alta del sitio en Google Search Console con `https://herramientasya.online/sitemap.xml`.
+- Configurar cron de backups y snapshot EBS en EC2.
+- Rotar `DB_PASSWORD` de producción (quedó expuesta en chat) y contraseña del admin.
 
 ## Estado de validación de referencia
 
