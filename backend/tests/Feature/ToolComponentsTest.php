@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Livewire\Tools\BasicCalculator;
+use App\Livewire\Tools\InterestCalculator;
 use App\Livewire\Tools\JsonFormatter;
 use App\Livewire\Tools\PasswordGenerator;
 use App\Livewire\Tools\PercentageCalculator;
@@ -170,6 +171,53 @@ class ToolComponentsTest extends TestCase
             ->assertSet('input', '')
             ->assertSet('output', '')
             ->assertSet('error', null);
+    }
+
+    public function test_interest_calculator_calculates_simple_and_compound_interest(): void
+    {
+        Livewire::test(InterestCalculator::class)
+            ->set('mode', 'simple')
+            ->set('principal', '1000')
+            ->set('rate', '5')
+            ->set('time', '2')
+            ->assertSee('$ 1.100,00')
+            ->assertSee('$ 100,00')
+            ->set('mode', 'compound')
+            ->set('rate', '12')
+            ->set('time', '1')
+            ->set('frequency', '12')
+            ->assertSee('$ 1.126,83')
+            ->assertSee('$ 126,83')
+            ->set('time', '6')
+            ->set('timeUnit', 'months')
+            ->assertSee('$ 1.061,52');
+    }
+
+    public function test_interest_calculator_validates_inputs(): void
+    {
+        Livewire::test(InterestCalculator::class)
+            ->set('principal', 'abc')
+            ->set('rate', '5')
+            ->set('time', '1')
+            ->assertSee('Introduce números válidos.');
+
+        Livewire::test(InterestCalculator::class)
+            ->set('principal', '-100')
+            ->set('rate', '5')
+            ->set('time', '1')
+            ->assertSee('El monto inicial no puede ser negativo.');
+
+        Livewire::test(InterestCalculator::class)
+            ->set('principal', '100')
+            ->set('rate', '-5')
+            ->set('time', '1')
+            ->assertSee('La tasa de interés no puede ser negativa.');
+
+        Livewire::test(InterestCalculator::class)
+            ->set('principal', '100')
+            ->set('rate', '5')
+            ->set('time', '-1')
+            ->assertSee('El plazo no puede ser negativo.');
     }
 
     public function test_basic_and_scientific_calculator_views_render(): void

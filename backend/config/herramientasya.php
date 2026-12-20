@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\Tools\BasicCalculator;
+use App\Livewire\Tools\InterestCalculator;
 use App\Livewire\Tools\JsonFormatter;
 use App\Livewire\Tools\PasswordGenerator;
 use App\Livewire\Tools\PercentageCalculator;
@@ -48,6 +49,10 @@ return [
         'scientific-calculator' => [
             'label' => 'Calculadora científica',
             'component' => ScientificCalculator::class,
+        ],
+        'interest-calculator' => [
+            'label' => 'Calculadora de interés',
+            'component' => InterestCalculator::class,
         ],
     ],
 ];

@@ -55,6 +55,15 @@ class CategorySeeder extends Seeder
                 'meta_title' => 'Herramientas para desarrolladores',
                 'meta_description' => 'Utilidades online gratuitas para desarrollo web, URLs y tareas técnicas.',
             ],
+            [
+                'slug' => 'finanzas',
+                'name' => 'Finanzas',
+                'description' => 'Calculadoras y utilidades para planificar ahorros, inversiones y préstamos.',
+                'icon' => 'banknotes',
+                'sort_order' => 6,
+                'meta_title' => 'Herramientas financieras online gratuitas',
+                'meta_description' => 'Calculadoras financieras online y gratuitas para interés, ahorro e inversiones.',
+            ],
         ];
 
         foreach ($categories as $category) {

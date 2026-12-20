@@ -102,7 +102,7 @@ Reglas relevantes:
 - `Tool::renderedDescription()` y `renderedHowToUse()` usan `RichContentRenderer::make(...)->toHtml()` (sanitiza HTML). Nunca renderizar `{!! $tool->description !!}` sin sanitizar.
 - `User::canAccessPanel()` exige `is_admin`. Policies autorizan solo a admin. No se instaló Spatie; migrar cuando existan editor/redactor u otros roles.
 
-Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (5 categorías), `ToolSeeder` (8 herramientas publicadas, 3 destacadas). El seed es idempotente por slug.
+Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (6 categorías), `ToolSeeder` (9 herramientas publicadas, 3 destacadas). El seed es idempotente por slug.
 
 ### Registro de herramientas
 
@@ -116,6 +116,7 @@ Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (5 categorías),
 - `json-formatter` -> `App\Livewire\Tools\JsonFormatter`
 - `basic-calculator` -> `App\Livewire\Tools\BasicCalculator`
 - `scientific-calculator` -> `App\Livewire\Tools\ScientificCalculator`
+- `interest-calculator` -> `App\Livewire\Tools\InterestCalculator`
 
 El admin elige una clave registrada; no escribe código. Para añadir una herramienta: crear componente Livewire, vista en `resources/views/livewire/tools/`, registrarla en `config/herramientasya.php`, añadir metadatos en seeder/Filament y pruebas.
 
@@ -160,6 +161,7 @@ Herramientas Livewire:
 - JSON: formatea/minifica con `json_decode`/`json_encode`, `JSON_THROW_ON_ERROR`, conserva Unicode/slashes, sangría 2/4/tab, límite 100.000 caracteres, errores de sintaxis y copiar con Alpine; no persiste.
 - Calculadora básica: cálculo 100% en navegador con Alpine + parser JS seguro (`resources/js/calculator.js`, `calculator-ui.js`), sin `eval`; operadores, decimales, porcentaje, ±, teclado y resultado en vivo.
 - Calculadora científica: mismo motor JS; trigonometría DEG/RAD, ln/log, raíces, potencias, 1/x, factorial, π/e, paréntesis y multiplicación implícita.
+- Interés: modos `simple` y `compound`; monto inicial, tasa anual, plazo en años o meses, capitalización anual/semestral/trimestral/mensual/diaria; validación de negativos y desbordamiento; no persiste.
 - Las calculadoras usan componentes Livewire solo como contenedor de vista; los botones no hacen peticiones al servidor. Pruebas JS con `npm test` (Node test runner).
 
 Contacto (`App\Livewire\ContactForm`):

@@ -34,6 +34,7 @@ Borradores, herramientas sin `published_at`, categorías inactivas y componentes
 | `json-formatter` | `App\Livewire\Tools\JsonFormatter` | Formatea, valida y minifica JSON con sangría de 2/4 espacios o tabulador |
 | `basic-calculator` | `App\Livewire\Tools\BasicCalculator` | Calculadora básica con operaciones, porcentaje, ± y teclado; cálculo instantáneo en navegador |
 | `scientific-calculator` | `App\Livewire\Tools\ScientificCalculator` | Calculadora científica con trigonometría DEG/RAD, logaritmos, potencias, raíces y factoriales |
+| `interest-calculator` | `App\Livewire\Tools\InterestCalculator` | Interés simple y compuesto con monto inicial, tasa anual, plazo y frecuencia de capitalización |
 
 Las vistas están en `backend/resources/views/livewire/tools/`.
 

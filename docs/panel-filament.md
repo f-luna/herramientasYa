@@ -61,6 +61,7 @@ Claves iniciales:
 - `json-formatter`
 - `basic-calculator`
 - `scientific-calculator`
+- `interest-calculator`
 
 El admin elige una clave registrada; no escribe código. Los componentes Livewire correspondientes se implementan en la fase del sitio público.
 

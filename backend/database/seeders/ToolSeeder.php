@@ -126,6 +126,20 @@ class ToolSeeder extends Seeder
                 'meta_title' => 'Calculadora científica online gratis',
                 'meta_description' => 'Calculadora científica online con funciones trigonométricas, logaritmos, potencias y raíces. Gratis y sin registro.',
             ],
+            [
+                'category' => 'finanzas',
+                'name' => 'Calculadora de interés',
+                'slug' => 'calculadora-de-interes',
+                'short_description' => 'Calcula el interés simple y compuesto de un capital según la tasa, el plazo y la capitalización.',
+                'description' => '<p>Calcula cuánto dinero generará un capital con interés simple o interés compuesto.</p><p>Indica el monto inicial, la tasa anual, el plazo y, si eliges interés compuesto, la frecuencia de capitalización. Obtén el monto final y el interés ganado al instante.</p>',
+                'how_to_use' => '<p>Elige interés simple o compuesto, escribe el monto inicial, la tasa anual y el plazo. En interés compuesto selecciona la capitalización y consulta el monto final y el interés ganado.</p>',
+                'component_key' => 'interest-calculator',
+                'is_featured' => false,
+                'sort_order' => 9,
+                'search_keywords' => 'interes, interes simple, interes compuesto, calculadora de interes, tasa de interes, capitalizacion, ahorro, inversion, prestamo, financiero',
+                'meta_title' => 'Calculadora de interés simple y compuesto online',
+                'meta_description' => 'Calcula el interés simple y compuesto de tu dinero según la tasa, el plazo y la capitalización. Gratis, rápida y sin registro.',
+            ],
         ];
 
         foreach ($tools as $data) {

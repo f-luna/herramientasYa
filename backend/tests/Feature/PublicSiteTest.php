@@ -113,6 +113,23 @@ class PublicSiteTest extends TestCase
             ->assertSee('BreadcrumbList', false);
     }
 
+    public function test_interest_calculator_page_has_seo_metadata_and_breadcrumbs(): void
+    {
+        $this->get('/herramientas/calculadora-de-interes')
+            ->assertOk()
+            ->assertSee('Calculadora de interés')
+            ->assertSee('Finanzas')
+            ->assertSee('Calculadora de interés simple y compuesto online')
+            ->assertSee(route('tools.show', 'calculadora-de-interes'), false)
+            ->assertSee('application/ld+json', false)
+            ->assertSee('WebApplication', false)
+            ->assertSee('BreadcrumbList', false);
+
+        $this->get('/herramientas?q=interes')
+            ->assertOk()
+            ->assertSee('Calculadora de interés');
+    }
+
     public function test_sitemap_lists_published_content_only(): void
     {
         $draft = Tool::factory()->create(['slug' => 'borrador-sitemap']);
