@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'google' => [
+        'analytics_id' => env('GA_MEASUREMENT_ID'),
+        'tag_manager_id' => env('GTM_CONTAINER_ID'),
+    ],
+
 ];
