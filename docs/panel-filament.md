@@ -62,6 +62,11 @@ Claves iniciales:
 - `basic-calculator`
 - `scientific-calculator`
 - `interest-calculator`
+- `image-compressor`
+- `image-resizer`
+- `image-converter`
+- `image-cropper`
+- `favicon-generator`
 
 El admin elige una clave registrada; no escribe código. Los componentes Livewire correspondientes se implementan en la fase del sitio público.
 

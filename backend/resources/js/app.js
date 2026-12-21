@@ -1,4 +1,5 @@
 import { basicCalculator, scientificCalculator } from './calculator-ui.js';
+import { faviconGenerator, imageCompressor, imageConverter, imageCropper, imageResizer } from './image-tools.js';
 import { formatNumberInput } from './number-input.js';
 
 document.addEventListener('input', (event) => {
@@ -47,4 +48,9 @@ document.addEventListener('alpine:init', () => {
     window.Alpine._herramientasyaCalculatorsRegistered = true;
     window.Alpine.data('basicCalculator', basicCalculator);
     window.Alpine.data('scientificCalculator', scientificCalculator);
+    window.Alpine.data('imageCompressor', imageCompressor);
+    window.Alpine.data('imageResizer', imageResizer);
+    window.Alpine.data('imageConverter', imageConverter);
+    window.Alpine.data('imageCropper', imageCropper);
+    window.Alpine.data('faviconGenerator', faviconGenerator);
 });

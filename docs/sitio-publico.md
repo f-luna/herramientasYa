@@ -35,6 +35,11 @@ Borradores, herramientas sin `published_at`, categorías inactivas y componentes
 | `basic-calculator` | `App\Livewire\Tools\BasicCalculator` | Calculadora básica con operaciones, porcentaje, ± y teclado; cálculo instantáneo en navegador |
 | `scientific-calculator` | `App\Livewire\Tools\ScientificCalculator` | Calculadora científica con trigonometría DEG/RAD, logaritmos, potencias, raíces y factoriales |
 | `interest-calculator` | `App\Livewire\Tools\InterestCalculator` | Interés simple y compuesto con monto inicial, tasa anual, plazo y frecuencia de capitalización |
+| `image-compressor` | `App\Livewire\Tools\ImageCompressor` | Comprime JPG, PNG y WebP en el navegador con calidad ajustable |
+| `image-resizer` | `App\Livewire\Tools\ImageResizer` | Cambia ancho y alto en píxeles manteniendo la proporción |
+| `image-converter` | `App\Livewire\Tools\ImageConverter` | Convierte entre JPG, PNG y WebP |
+| `image-cropper` | `App\Livewire\Tools\ImageCropper` | Selecciona una zona arrastrando y descarga el recorte |
+| `favicon-generator` | `App\Livewire\Tools\FaviconGenerator` | Genera favicon.ico e iconos PNG de 16 a 512 px |
 
 Las vistas están en `backend/resources/views/livewire/tools/`.
 

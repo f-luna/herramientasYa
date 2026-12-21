@@ -1,6 +1,11 @@
 <?php
 
 use App\Livewire\Tools\BasicCalculator;
+use App\Livewire\Tools\FaviconGenerator;
+use App\Livewire\Tools\ImageCompressor;
+use App\Livewire\Tools\ImageConverter;
+use App\Livewire\Tools\ImageCropper;
+use App\Livewire\Tools\ImageResizer;
 use App\Livewire\Tools\InterestCalculator;
 use App\Livewire\Tools\JsonFormatter;
 use App\Livewire\Tools\PasswordGenerator;
@@ -53,6 +58,26 @@ return [
         'interest-calculator' => [
             'label' => 'Calculadora de interés',
             'component' => InterestCalculator::class,
+        ],
+        'image-compressor' => [
+            'label' => 'Compresor de imágenes',
+            'component' => ImageCompressor::class,
+        ],
+        'image-resizer' => [
+            'label' => 'Redimensionador de imágenes',
+            'component' => ImageResizer::class,
+        ],
+        'image-converter' => [
+            'label' => 'Convertidor de imágenes',
+            'component' => ImageConverter::class,
+        ],
+        'image-cropper' => [
+            'label' => 'Recortador de imágenes',
+            'component' => ImageCropper::class,
+        ],
+        'favicon-generator' => [
+            'label' => 'Generador de favicon',
+            'component' => FaviconGenerator::class,
         ],
     ],
 ];

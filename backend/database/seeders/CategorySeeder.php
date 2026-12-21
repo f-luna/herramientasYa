@@ -64,6 +64,15 @@ class CategorySeeder extends Seeder
                 'meta_title' => 'Herramientas financieras online gratuitas',
                 'meta_description' => 'Calculadoras financieras online y gratuitas para interés, ahorro e inversiones.',
             ],
+            [
+                'slug' => 'imagen',
+                'name' => 'Imagen',
+                'description' => 'Herramientas para comprimir, redimensionar, convertir y recortar imágenes.',
+                'icon' => 'photo',
+                'sort_order' => 7,
+                'meta_title' => 'Herramientas de imagen online gratuitas',
+                'meta_description' => 'Comprime, redimensiona, convierte y recorta imágenes online. Gratis, rápido y sin registro.',
+            ],
         ];
 
         foreach ($categories as $category) {

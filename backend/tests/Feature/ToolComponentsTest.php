@@ -3,6 +3,11 @@
 namespace Tests\Feature;
 
 use App\Livewire\Tools\BasicCalculator;
+use App\Livewire\Tools\FaviconGenerator;
+use App\Livewire\Tools\ImageCompressor;
+use App\Livewire\Tools\ImageConverter;
+use App\Livewire\Tools\ImageCropper;
+use App\Livewire\Tools\ImageResizer;
 use App\Livewire\Tools\InterestCalculator;
 use App\Livewire\Tools\JsonFormatter;
 use App\Livewire\Tools\PasswordGenerator;
@@ -231,6 +236,34 @@ class ToolComponentsTest extends TestCase
             ->set('rate', '5')
             ->set('time', '-1')
             ->assertSee('El plazo no puede ser negativo.');
+    }
+
+    public function test_image_tool_views_render(): void
+    {
+        Livewire::test(ImageCompressor::class)
+            ->assertSee('Comprime imágenes')
+            ->assertSee('imageCompressor()', false)
+            ->assertSee('no se sube a ningún servidor');
+
+        Livewire::test(ImageResizer::class)
+            ->assertSee('Redimensiona imágenes')
+            ->assertSee('imageResizer()', false)
+            ->assertSee('Mantener proporción');
+
+        Livewire::test(ImageConverter::class)
+            ->assertSee('Convierte imágenes')
+            ->assertSee('imageConverter()', false)
+            ->assertSee('WebP');
+
+        Livewire::test(ImageCropper::class)
+            ->assertSee('Recorta imágenes')
+            ->assertSee('imageCropper()', false)
+            ->assertSee('Arrastra sobre la imagen');
+
+        Livewire::test(FaviconGenerator::class)
+            ->assertSee('Genera tu favicon')
+            ->assertSee('faviconGenerator()', false)
+            ->assertSee('favicon.ico', false);
     }
 
     public function test_basic_and_scientific_calculator_views_render(): void

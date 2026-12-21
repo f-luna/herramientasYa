@@ -2,7 +2,7 @@
 
 Monorepo de desarrollo local para HerramientasYa. La aplicación Laravel 13 vive en `backend/`, la configuración de Nginx vive en `nginx/` y `compose.yaml` coordina los servicios desde la raíz.
 
-La infraestructura usa PHP 8.4-FPM, Nginx, PostgreSQL 17, Livewire 4, Filament 5, Blade, Tailwind CSS 4, Vite 8 y Docker Compose. Incluye panel Filament, sitio público, 9 herramientas funcionales, catálogo, búsqueda, contacto, SEO y despliegue local/producción en EC2.
+La infraestructura usa PHP 8.4-FPM, Nginx, PostgreSQL 17, Livewire 4, Filament 5, Blade, Tailwind CSS 4, Vite 8 y Docker Compose. Incluye panel Filament, sitio público, 14 herramientas funcionales, catálogo, búsqueda, contacto, SEO y despliegue local/producción en EC2.
 
 ## Estructura
 
@@ -308,7 +308,7 @@ docker compose exec backend php artisan migrate
 docker compose exec backend php artisan db:seed --force
 ```
 
-El seed crea 6 categorías y 9 herramientas publicadas con sus componentes funcionales.
+El seed crea 7 categorías y 14 herramientas publicadas con sus componentes funcionales.
 
 ## Sitio público
 
@@ -332,6 +332,11 @@ Herramientas funcionales implementadas:
 - Calculadora (`basic-calculator`): operaciones básicas, porcentajes y teclado, con cálculo instantáneo en el navegador.
 - Calculadora científica (`scientific-calculator`): trigonometría DEG/RAD, logaritmos, potencias, raíces, factoriales y paréntesis.
 - Calculadora de interés (`interest-calculator`): interés simple y compuesto con tasa anual, plazo y frecuencia de capitalización.
+- Compresor de imágenes (`image-compressor`): reduce el peso de JPG, PNG y WebP en el navegador.
+- Redimensionador de imágenes (`image-resizer`): cambia ancho y alto manteniendo la proporción.
+- Convertidor de imágenes (`image-converter`): convierte entre JPG, PNG y WebP.
+- Recortador de imágenes (`image-cropper`): selecciona una zona y descarga el recorte.
+- Generador de favicon (`favicon-generator`): genera `favicon.ico` e iconos PNG de 16 a 512 px.
 
 El detalle técnico está en [docs/sitio-publico.md](docs/sitio-publico.md).
 
@@ -352,7 +357,7 @@ Recursos disponibles:
 - **Mensajes**: bandeja de solo lectura, filtro leídos/sin leer, marcar como leído y eliminar. No permite crear mensajes.
 - **Dashboard**: estadísticas de herramientas, categorías y mensajes sin leer.
 
-El registro de componentes vive en `backend/config/herramientasya.php` y `backend/app/Support/ToolRegistry.php`. Las claves actuales son `percentage-calculator`, `unit-converter`, `word-counter`, `password-generator`, `slug-generator`, `json-formatter`, `basic-calculator`, `scientific-calculator` e `interest-calculator`.
+El registro de componentes vive en `backend/config/herramientasya.php` y `backend/app/Support/ToolRegistry.php`. Las claves actuales son `percentage-calculator`, `unit-converter`, `word-counter`, `password-generator`, `slug-generator`, `json-formatter`, `basic-calculator`, `scientific-calculator`, `interest-calculator`, `image-compressor`, `image-resizer`, `image-converter`, `image-cropper` y `favicon-generator`.
 
 Las imágenes se guardan en el disco `public`, carpeta `tools`, en JPG/PNG/WebP hasta 2 MB. El entrypoint crea el enlace `public/storage` si falta.
 
@@ -531,7 +536,7 @@ Abre Docker Desktop y espera a que el motor esté activo. Verifica con `docker i
 
 ## Alcance
 
-- MVP funcional: panel Filament, catálogo público, 9 herramientas, contacto y SEO.
+- MVP funcional: panel Filament, catálogo público, 14 herramientas, contacto y SEO.
 - Sin Redis.
 - Sin Apache.
 - Sin PHP ni PostgreSQL instalados en macOS.
