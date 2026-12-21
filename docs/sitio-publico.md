@@ -40,6 +40,10 @@ Borradores, herramientas sin `published_at`, categorías inactivas y componentes
 | `image-converter` | `App\Livewire\Tools\ImageConverter` | Convierte entre JPG, PNG y WebP |
 | `image-cropper` | `App\Livewire\Tools\ImageCropper` | Selecciona una zona arrastrando y descarga el recorte |
 | `favicon-generator` | `App\Livewire\Tools\FaviconGenerator` | Genera favicon.ico e iconos PNG de 16 a 512 px |
+| `text-comparator` | `App\Livewire\Tools\TextComparator` | Compara dos textos por líneas y resalta añadidas y eliminadas |
+| `html-validator` | `App\Livewire\Tools\HtmlValidator` | Valida HTML: etiquetas, cierres, ids duplicados, `img` sin `alt` |
+| `rule-of-three` | `App\Livewire\Tools\RuleOfThreeCalculator` | Regla de tres directa e inversa con explicación y fórmula |
+| `qr-generator` | `App\Livewire\Tools\QrGenerator` | Genera códigos QR PNG en el navegador desde texto o enlace |
 
 Las vistas están en `backend/resources/views/livewire/tools/`.
 

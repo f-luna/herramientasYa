@@ -2,6 +2,7 @@
 
 use App\Livewire\Tools\BasicCalculator;
 use App\Livewire\Tools\FaviconGenerator;
+use App\Livewire\Tools\HtmlValidator;
 use App\Livewire\Tools\ImageCompressor;
 use App\Livewire\Tools\ImageConverter;
 use App\Livewire\Tools\ImageCropper;
@@ -10,8 +11,11 @@ use App\Livewire\Tools\InterestCalculator;
 use App\Livewire\Tools\JsonFormatter;
 use App\Livewire\Tools\PasswordGenerator;
 use App\Livewire\Tools\PercentageCalculator;
+use App\Livewire\Tools\QrGenerator;
+use App\Livewire\Tools\RuleOfThreeCalculator;
 use App\Livewire\Tools\ScientificCalculator;
 use App\Livewire\Tools\SlugGenerator;
+use App\Livewire\Tools\TextComparator;
 use App\Livewire\Tools\UnitConverter;
 use App\Livewire\Tools\WordCounter;
 
@@ -78,6 +82,22 @@ return [
         'favicon-generator' => [
             'label' => 'Generador de favicon',
             'component' => FaviconGenerator::class,
+        ],
+        'text-comparator' => [
+            'label' => 'Comparador de textos',
+            'component' => TextComparator::class,
+        ],
+        'html-validator' => [
+            'label' => 'Validador HTML',
+            'component' => HtmlValidator::class,
+        ],
+        'rule-of-three' => [
+            'label' => 'Regla de tres',
+            'component' => RuleOfThreeCalculator::class,
+        ],
+        'qr-generator' => [
+            'label' => 'Generador de códigos QR',
+            'component' => QrGenerator::class,
         ],
     ],
 ];

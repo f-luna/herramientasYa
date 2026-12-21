@@ -102,7 +102,7 @@ Reglas relevantes:
 - `Tool::renderedDescription()` y `renderedHowToUse()` usan `RichContentRenderer::make(...)->toHtml()` (sanitiza HTML). Nunca renderizar `{!! $tool->description !!}` sin sanitizar.
 - `User::canAccessPanel()` exige `is_admin`. Policies autorizan solo a admin. No se instaló Spatie; migrar cuando existan editor/redactor u otros roles.
 
-Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (7 categorías), `ToolSeeder` (14 herramientas publicadas, 3 destacadas). El seed es idempotente por slug.
+Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (7 categorías), `ToolSeeder` (18 herramientas publicadas, 3 destacadas). El seed es idempotente por slug.
 
 ### Registro de herramientas
 
@@ -122,6 +122,10 @@ Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (7 categorías),
 - `image-converter` -> `App\Livewire\Tools\ImageConverter`
 - `image-cropper` -> `App\Livewire\Tools\ImageCropper`
 - `favicon-generator` -> `App\Livewire\Tools\FaviconGenerator`
+- `text-comparator` -> `App\Livewire\Tools\TextComparator`
+- `html-validator` -> `App\Livewire\Tools\HtmlValidator`
+- `rule-of-three` -> `App\Livewire\Tools\RuleOfThreeCalculator`
+- `qr-generator` -> `App\Livewire\Tools\QrGenerator`
 
 El admin elige una clave registrada; no escribe código. Para añadir una herramienta: crear componente Livewire, vista en `resources/views/livewire/tools/`, registrarla en `config/herramientasya.php`, añadir metadatos en seeder/Filament y pruebas.
 
@@ -168,6 +172,10 @@ Herramientas Livewire:
 - Calculadora científica: mismo motor JS; trigonometría DEG/RAD, ln/log, raíces, potencias, 1/x, factorial, π/e, paréntesis y multiplicación implícita.
 - Interés: modos `simple` y `compound`; monto inicial, tasa anual, plazo en años o meses, capitalización anual/semestral/trimestral/mensual/diaria; validación de negativos y desbordamiento; no persiste.
 - Herramientas de imagen (`resources/js/image-tools.js`): compresor, redimensionador, convertidor, recortador y generador de favicon; todo el procesamiento es en navegador con Canvas, sin subir archivos ni persistir. Favicon genera PNG 16/32/48/64/180/192/512 e `favicon.ico`.
+- Comparador de textos: diff por líneas con LCS (`App\Support\TextComparer`), resalta añadido/eliminado, máximo 400 líneas y 100.000 caracteres; no persiste.
+- Validador HTML: revisa etiquetas sin cerrar, cierres incorrectos, etiquetas vacías mal cerradas, ids duplicados, `img` sin `alt`, comentarios y etiquetas sin cerrar (`App\Support\HtmlInspector`); no persiste.
+- Regla de tres: modos directo e inverso, validación de ceros/negativos y explicación de fórmulas; no persiste.
+- Generador QR (`resources/js/qr-generator.js`, paquete `qrcode`): genera PNG en navegador con tamaño y corrección de errores configurables; hasta 1000 caracteres; no persiste.
 - Las calculadoras usan componentes Livewire solo como contenedor de vista; los botones no hacen peticiones al servidor. Pruebas JS con `npm test` (Node test runner).
 
 Contacto (`App\Livewire\ContactForm`):

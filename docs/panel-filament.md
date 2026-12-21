@@ -67,6 +67,10 @@ Claves iniciales:
 - `image-converter`
 - `image-cropper`
 - `favicon-generator`
+- `text-comparator`
+- `html-validator`
+- `rule-of-three`
+- `qr-generator`
 
 El admin elige una clave registrada; no escribe código. Los componentes Livewire correspondientes se implementan en la fase del sitio público.
 

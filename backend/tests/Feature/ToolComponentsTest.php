@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Livewire\Tools\BasicCalculator;
 use App\Livewire\Tools\FaviconGenerator;
+use App\Livewire\Tools\HtmlValidator;
 use App\Livewire\Tools\ImageCompressor;
 use App\Livewire\Tools\ImageConverter;
 use App\Livewire\Tools\ImageCropper;
@@ -12,8 +13,11 @@ use App\Livewire\Tools\InterestCalculator;
 use App\Livewire\Tools\JsonFormatter;
 use App\Livewire\Tools\PasswordGenerator;
 use App\Livewire\Tools\PercentageCalculator;
+use App\Livewire\Tools\QrGenerator;
+use App\Livewire\Tools\RuleOfThreeCalculator;
 use App\Livewire\Tools\ScientificCalculator;
 use App\Livewire\Tools\SlugGenerator;
+use App\Livewire\Tools\TextComparator;
 use App\Livewire\Tools\UnitConverter;
 use App\Livewire\Tools\WordCounter;
 use Livewire\Livewire;
@@ -264,6 +268,84 @@ class ToolComponentsTest extends TestCase
             ->assertSee('Genera tu favicon')
             ->assertSee('faviconGenerator()', false)
             ->assertSee('favicon.ico', false);
+    }
+
+    public function test_text_comparator_highlights_differences_and_escapes_html(): void
+    {
+        Livewire::test(TextComparator::class)
+            ->set('textA', "Hola\nPrecio: 100")
+            ->set('textB', "Hola\n<script>alert(1)</script>\nNueva")
+            ->assertSee('añadidas')
+            ->assertSee('eliminadas')
+            ->assertSee('Precio: 100')
+            ->assertSee('Nueva')
+            ->assertSee('alert(1)')
+            ->assertDontSee('<script>alert(1)</script>', false)
+            ->call('swap')
+            ->assertSet('textA', "Hola\n<script>alert(1)</script>\nNueva")
+            ->call('clear')
+            ->assertSet('textA', '')
+            ->assertSet('textB', '');
+    }
+
+    public function test_html_validator_reports_issues_and_accepts_valid_markup(): void
+    {
+        Livewire::test(HtmlValidator::class)
+            ->set('html', '<div><img src="x.png"></div>')
+            ->call('validateHtml')
+            ->assertSee('error encontrado')
+            ->assertSee('<img> necesita un atributo alt')
+            ->assertSee('Línea 1')
+            ->call('loadExample')
+            ->assertSee('HTML válido')
+            ->call('clear')
+            ->assertSet('html', '')
+            ->assertSet('issues', null);
+    }
+
+    public function test_rule_of_three_solves_direct_and_inverse_proportions(): void
+    {
+        Livewire::test(RuleOfThreeCalculator::class)
+            ->set('mode', 'direct')
+            ->set('a', '2')
+            ->set('b', '6')
+            ->set('c', '5')
+            ->assertSee('15')
+            ->assertSee('X = (B × C) ÷ A')
+            ->set('mode', 'inverse')
+            ->set('a', '4')
+            ->set('b', '6')
+            ->set('c', '8')
+            ->assertSee('3')
+            ->assertSee('X = (A × B) ÷ C');
+
+        Livewire::test(RuleOfThreeCalculator::class)
+            ->set('a', '0')
+            ->set('b', '6')
+            ->set('c', '5')
+            ->assertSee('El primer valor no puede ser cero.');
+
+        Livewire::test(RuleOfThreeCalculator::class)
+            ->set('mode', 'inverse')
+            ->set('a', '4')
+            ->set('b', '6')
+            ->set('c', '0')
+            ->assertSee('El tercer valor no puede ser cero.');
+
+        Livewire::test(RuleOfThreeCalculator::class)
+            ->set('a', '-2')
+            ->set('b', '6')
+            ->set('c', '5')
+            ->assertSee('Los valores no pueden ser negativos.');
+    }
+
+    public function test_qr_generator_view_renders(): void
+    {
+        Livewire::test(QrGenerator::class)
+            ->assertSee('Genera un código QR')
+            ->assertSee('qrGenerator()', false)
+            ->assertSee('Descargar PNG')
+            ->assertSee('no se envía a ningún servidor');
     }
 
     public function test_basic_and_scientific_calculator_views_render(): void

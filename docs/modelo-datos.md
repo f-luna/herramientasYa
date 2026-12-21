@@ -74,7 +74,7 @@ Borradores y herramientas de categorías inactivas quedan fuera de catálogo, de
 
 - `AdminUserSeeder`: administrador desde variables `ADMIN_*`.
 - `CategorySeeder`: 7 categorías iniciales.
-- `ToolSeeder`: 14 herramientas publicadas con metadatos y SEO inicial.
+- `ToolSeeder`: 18 herramientas publicadas con metadatos y SEO inicial.
 
 ```bash
 docker compose exec backend php artisan db:seed --force

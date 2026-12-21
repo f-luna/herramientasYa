@@ -1,6 +1,7 @@
 import { basicCalculator, scientificCalculator } from './calculator-ui.js';
 import { faviconGenerator, imageCompressor, imageConverter, imageCropper, imageResizer } from './image-tools.js';
 import { formatNumberInput } from './number-input.js';
+import { qrGenerator } from './qr-generator.js';
 
 document.addEventListener('input', (event) => {
     const input = event.target;
@@ -53,4 +54,5 @@ document.addEventListener('alpine:init', () => {
     window.Alpine.data('imageConverter', imageConverter);
     window.Alpine.data('imageCropper', imageCropper);
     window.Alpine.data('faviconGenerator', faviconGenerator);
+    window.Alpine.data('qrGenerator', qrGenerator);
 });
