@@ -1,6 +1,15 @@
 import { basicCalculator, scientificCalculator } from './calculator-ui.js';
 import { faviconGenerator, imageCompressor, imageConverter, imageCropper, imageResizer } from './image-tools.js';
 import { formatNumberInput } from './number-input.js';
+import {
+    extractPdfPages,
+    imagesToPdf,
+    mergePdf,
+    pdfToImages,
+    removePdfPages,
+    rotatePdf,
+    splitPdf,
+} from './pdf-tools.js';
 import { qrGenerator } from './qr-generator.js';
 
 document.addEventListener('input', (event) => {
@@ -55,4 +64,11 @@ document.addEventListener('alpine:init', () => {
     window.Alpine.data('imageCropper', imageCropper);
     window.Alpine.data('faviconGenerator', faviconGenerator);
     window.Alpine.data('qrGenerator', qrGenerator);
+    window.Alpine.data('mergePdf', mergePdf);
+    window.Alpine.data('splitPdf', splitPdf);
+    window.Alpine.data('pdfToImages', pdfToImages);
+    window.Alpine.data('imagesToPdf', imagesToPdf);
+    window.Alpine.data('rotatePdf', rotatePdf);
+    window.Alpine.data('removePdfPages', removePdfPages);
+    window.Alpine.data('extractPdfPages', extractPdfPages);
 });

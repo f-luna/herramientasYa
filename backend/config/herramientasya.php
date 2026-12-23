@@ -1,20 +1,27 @@
 <?php
 
 use App\Livewire\Tools\BasicCalculator;
+use App\Livewire\Tools\ExtractPdfPages;
 use App\Livewire\Tools\FaviconGenerator;
 use App\Livewire\Tools\HtmlValidator;
 use App\Livewire\Tools\ImageCompressor;
 use App\Livewire\Tools\ImageConverter;
 use App\Livewire\Tools\ImageCropper;
 use App\Livewire\Tools\ImageResizer;
+use App\Livewire\Tools\ImagesToPdf;
 use App\Livewire\Tools\InterestCalculator;
 use App\Livewire\Tools\JsonFormatter;
+use App\Livewire\Tools\MergePdf;
 use App\Livewire\Tools\PasswordGenerator;
+use App\Livewire\Tools\PdfToImages;
 use App\Livewire\Tools\PercentageCalculator;
 use App\Livewire\Tools\QrGenerator;
+use App\Livewire\Tools\RemovePdfPages;
+use App\Livewire\Tools\RotatePdf;
 use App\Livewire\Tools\RuleOfThreeCalculator;
 use App\Livewire\Tools\ScientificCalculator;
 use App\Livewire\Tools\SlugGenerator;
+use App\Livewire\Tools\SplitPdf;
 use App\Livewire\Tools\TextComparator;
 use App\Livewire\Tools\UnitConverter;
 use App\Livewire\Tools\WordCounter;
@@ -98,6 +105,34 @@ return [
         'qr-generator' => [
             'label' => 'Generador de códigos QR',
             'component' => QrGenerator::class,
+        ],
+        'merge-pdf' => [
+            'label' => 'Unir PDF',
+            'component' => MergePdf::class,
+        ],
+        'split-pdf' => [
+            'label' => 'Dividir PDF',
+            'component' => SplitPdf::class,
+        ],
+        'pdf-to-images' => [
+            'label' => 'PDF a imágenes',
+            'component' => PdfToImages::class,
+        ],
+        'images-to-pdf' => [
+            'label' => 'Imágenes a PDF',
+            'component' => ImagesToPdf::class,
+        ],
+        'rotate-pdf' => [
+            'label' => 'Rotar PDF',
+            'component' => RotatePdf::class,
+        ],
+        'remove-pdf-pages' => [
+            'label' => 'Eliminar páginas PDF',
+            'component' => RemovePdfPages::class,
+        ],
+        'extract-pdf-pages' => [
+            'label' => 'Extraer páginas PDF',
+            'component' => ExtractPdfPages::class,
         ],
     ],
 ];

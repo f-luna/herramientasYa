@@ -2,7 +2,7 @@
 
 Monorepo de desarrollo local para HerramientasYa. La aplicación Laravel 13 vive en `backend/`, la configuración de Nginx vive en `nginx/` y `compose.yaml` coordina los servicios desde la raíz.
 
-La infraestructura usa PHP 8.4-FPM, Nginx, PostgreSQL 17, Livewire 4, Filament 5, Blade, Tailwind CSS 4, Vite 8 y Docker Compose. Incluye panel Filament, sitio público, 18 herramientas funcionales, catálogo, búsqueda, contacto, SEO y despliegue local/producción en EC2.
+La infraestructura usa PHP 8.4-FPM, Nginx, PostgreSQL 17, Livewire 4, Filament 5, Blade, Tailwind CSS 4, Vite 8 y Docker Compose. Incluye panel Filament, sitio público, 25 herramientas funcionales, catálogo, búsqueda, contacto, SEO y despliegue local/producción en EC2.
 
 ## Estructura
 
@@ -308,7 +308,7 @@ docker compose exec backend php artisan migrate
 docker compose exec backend php artisan db:seed --force
 ```
 
-El seed crea 7 categorías y 18 herramientas publicadas con sus componentes funcionales.
+El seed crea 8 categorías y 25 herramientas publicadas con sus componentes funcionales.
 
 ## Sitio público
 
@@ -341,6 +341,13 @@ Herramientas funcionales implementadas:
 - Validador HTML (`html-validator`): detecta etiquetas sin cerrar, cierres incorrectos, ids duplicados e imágenes sin alt.
 - Regla de tres (`rule-of-three`): calcula proporciones directas e inversas con explicación y fórmula.
 - Generador de códigos QR (`qr-generator`): crea QR PNG desde textos o enlaces en el navegador.
+- Unir PDF (`merge-pdf`): combina varios PDF en uno y permite ordenar los archivos.
+- Dividir PDF (`split-pdf`): separa páginas en archivos individuales o bloques y descarga un ZIP.
+- PDF a imágenes (`pdf-to-images`): convierte páginas a JPG o PNG con resolución configurable.
+- Imágenes a PDF (`images-to-pdf`): crea un PDF desde imágenes JPG, PNG o WebP.
+- Rotar PDF (`rotate-pdf`): gira todas las páginas o un rango seleccionado.
+- Eliminar páginas PDF (`remove-pdf-pages`): quita páginas concretas del documento.
+- Extraer páginas PDF (`extract-pdf-pages`): crea un PDF nuevo con las páginas elegidas.
 
 El detalle técnico está en [docs/sitio-publico.md](docs/sitio-publico.md).
 
@@ -361,7 +368,7 @@ Recursos disponibles:
 - **Mensajes**: bandeja de solo lectura, filtro leídos/sin leer, marcar como leído y eliminar. No permite crear mensajes.
 - **Dashboard**: estadísticas de herramientas, categorías y mensajes sin leer.
 
-El registro de componentes vive en `backend/config/herramientasya.php` y `backend/app/Support/ToolRegistry.php`. Las claves actuales son `percentage-calculator`, `unit-converter`, `word-counter`, `password-generator`, `slug-generator`, `json-formatter`, `basic-calculator`, `scientific-calculator`, `interest-calculator`, `image-compressor`, `image-resizer`, `image-converter`, `image-cropper`, `favicon-generator`, `text-comparator`, `html-validator`, `rule-of-three` y `qr-generator`.
+El registro de componentes vive en `backend/config/herramientasya.php` y `backend/app/Support/ToolRegistry.php`. Las claves actuales son `percentage-calculator`, `unit-converter`, `word-counter`, `password-generator`, `slug-generator`, `json-formatter`, `basic-calculator`, `scientific-calculator`, `interest-calculator`, `image-compressor`, `image-resizer`, `image-converter`, `image-cropper`, `favicon-generator`, `text-comparator`, `html-validator`, `rule-of-three`, `qr-generator`, `merge-pdf`, `split-pdf`, `pdf-to-images`, `images-to-pdf`, `rotate-pdf`, `remove-pdf-pages` y `extract-pdf-pages`.
 
 Las imágenes se guardan en el disco `public`, carpeta `tools`, en JPG/PNG/WebP hasta 2 MB. El entrypoint crea el enlace `public/storage` si falta.
 
@@ -540,7 +547,7 @@ Abre Docker Desktop y espera a que el motor esté activo. Verifica con `docker i
 
 ## Alcance
 
-- MVP funcional: panel Filament, catálogo público, 18 herramientas, contacto y SEO.
+- MVP funcional: panel Filament, catálogo público, 25 herramientas, contacto y SEO.
 - Sin Redis.
 - Sin Apache.
 - Sin PHP ni PostgreSQL instalados en macOS.

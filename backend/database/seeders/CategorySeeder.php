@@ -73,6 +73,15 @@ class CategorySeeder extends Seeder
                 'meta_title' => 'Herramientas de imagen online gratuitas',
                 'meta_description' => 'Comprime, redimensiona, convierte y recorta imágenes online. Gratis, rápido y sin registro.',
             ],
+            [
+                'slug' => 'pdf',
+                'name' => 'PDF',
+                'description' => 'Herramientas para unir, dividir, rotar, extraer páginas y convertir documentos PDF.',
+                'icon' => 'document-text',
+                'sort_order' => 8,
+                'meta_title' => 'Herramientas PDF online gratuitas',
+                'meta_description' => 'Une, divide, rota, extrae páginas y convierte PDF a imágenes o imágenes a PDF online. Gratis y sin registro.',
+            ],
         ];
 
         foreach ($categories as $category) {

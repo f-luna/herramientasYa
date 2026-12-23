@@ -18,6 +18,9 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
+        "jszip": "^3.10.2",
+        "pdf-lib": "^1.17.1",
+        "pdfjs-dist": "^6.5.438",
         "qrcode": "^1.5.4"
     }
 }

@@ -102,7 +102,7 @@ Reglas relevantes:
 - `Tool::renderedDescription()` y `renderedHowToUse()` usan `RichContentRenderer::make(...)->toHtml()` (sanitiza HTML). Nunca renderizar `{!! $tool->description !!}` sin sanitizar.
 - `User::canAccessPanel()` exige `is_admin`. Policies autorizan solo a admin. No se instaló Spatie; migrar cuando existan editor/redactor u otros roles.
 
-Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (7 categorías), `ToolSeeder` (18 herramientas publicadas, 3 destacadas). El seed es idempotente por slug.
+Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (8 categorías), `ToolSeeder` (25 herramientas publicadas, 4 destacadas). El seed es idempotente por slug.
 
 ### Registro de herramientas
 
@@ -126,6 +126,13 @@ Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (7 categorías),
 - `html-validator` -> `App\Livewire\Tools\HtmlValidator`
 - `rule-of-three` -> `App\Livewire\Tools\RuleOfThreeCalculator`
 - `qr-generator` -> `App\Livewire\Tools\QrGenerator`
+- `merge-pdf` -> `App\Livewire\Tools\MergePdf`
+- `split-pdf` -> `App\Livewire\Tools\SplitPdf`
+- `pdf-to-images` -> `App\Livewire\Tools\PdfToImages`
+- `images-to-pdf` -> `App\Livewire\Tools\ImagesToPdf`
+- `rotate-pdf` -> `App\Livewire\Tools\RotatePdf`
+- `remove-pdf-pages` -> `App\Livewire\Tools\RemovePdfPages`
+- `extract-pdf-pages` -> `App\Livewire\Tools\ExtractPdfPages`
 
 El admin elige una clave registrada; no escribe código. Para añadir una herramienta: crear componente Livewire, vista en `resources/views/livewire/tools/`, registrarla en `config/herramientasya.php`, añadir metadatos en seeder/Filament y pruebas.
 
@@ -176,6 +183,7 @@ Herramientas Livewire:
 - Validador HTML: revisa etiquetas sin cerrar, cierres incorrectos, etiquetas vacías mal cerradas, ids duplicados, `img` sin `alt`, comentarios y etiquetas sin cerrar (`App\Support\HtmlInspector`); no persiste.
 - Regla de tres: modos directo e inverso, validación de ceros/negativos y explicación de fórmulas; no persiste.
 - Generador QR (`resources/js/qr-generator.js`, paquete `qrcode`): genera PNG en navegador con tamaño y corrección de errores configurables; hasta 1000 caracteres; no persiste.
+- Herramientas PDF (`resources/js/pdf-tools.js` y `pdf-utils.js`; paquetes `pdf-lib`, `pdfjs-dist`, `jszip`): unir, dividir, PDF a imágenes, imágenes a PDF, rotar, eliminar páginas y extraer páginas; todo en navegador con carga diferida de librerías; sin subir archivos ni persistir. Comprimir, proteger y desbloquear PDF quedaron pendientes (requieren `qpdf`/Ghostscript o WASM).
 - Las calculadoras usan componentes Livewire solo como contenedor de vista; los botones no hacen peticiones al servidor. Pruebas JS con `npm test` (Node test runner).
 
 Contacto (`App\Livewire\ContactForm`):

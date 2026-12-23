@@ -15,7 +15,7 @@ class HomeController
             ->featured()
             ->with('category')
             ->ordered()
-            ->limit(3)
+            ->limit(4)
             ->get();
 
         $recentTools = Tool::query()

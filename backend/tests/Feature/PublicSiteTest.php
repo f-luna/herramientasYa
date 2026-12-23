@@ -27,6 +27,7 @@ class PublicSiteTest extends TestCase
             ->assertOk()
             ->assertSee('Herramientas destacadas')
             ->assertSee('Calculadora de porcentajes')
+            ->assertSee('Unir PDF')
             ->assertSee('Matemáticas')
             ->assertSee('Encuentra lo que necesitas');
     }

@@ -3,20 +3,27 @@
 namespace Tests\Feature;
 
 use App\Livewire\Tools\BasicCalculator;
+use App\Livewire\Tools\ExtractPdfPages;
 use App\Livewire\Tools\FaviconGenerator;
 use App\Livewire\Tools\HtmlValidator;
 use App\Livewire\Tools\ImageCompressor;
 use App\Livewire\Tools\ImageConverter;
 use App\Livewire\Tools\ImageCropper;
 use App\Livewire\Tools\ImageResizer;
+use App\Livewire\Tools\ImagesToPdf;
 use App\Livewire\Tools\InterestCalculator;
 use App\Livewire\Tools\JsonFormatter;
+use App\Livewire\Tools\MergePdf;
 use App\Livewire\Tools\PasswordGenerator;
+use App\Livewire\Tools\PdfToImages;
 use App\Livewire\Tools\PercentageCalculator;
 use App\Livewire\Tools\QrGenerator;
+use App\Livewire\Tools\RemovePdfPages;
+use App\Livewire\Tools\RotatePdf;
 use App\Livewire\Tools\RuleOfThreeCalculator;
 use App\Livewire\Tools\ScientificCalculator;
 use App\Livewire\Tools\SlugGenerator;
+use App\Livewire\Tools\SplitPdf;
 use App\Livewire\Tools\TextComparator;
 use App\Livewire\Tools\UnitConverter;
 use App\Livewire\Tools\WordCounter;
@@ -362,5 +369,43 @@ class ToolComponentsTest extends TestCase
             ->assertSee('DEG')
             ->assertSee('sin')
             ->assertSee('log');
+    }
+
+    public function test_pdf_tool_views_render(): void
+    {
+        Livewire::test(MergePdf::class)
+            ->assertSee('Une varios PDF')
+            ->assertSee('mergePdf()', false)
+            ->assertSee('no se suben a ningún servidor');
+
+        Livewire::test(SplitPdf::class)
+            ->assertSee('Divide un PDF')
+            ->assertSee('splitPdf()', false)
+            ->assertSee('Un archivo por página');
+
+        Livewire::test(PdfToImages::class)
+            ->assertSee('Convierte un PDF en imágenes')
+            ->assertSee('pdfToImages()', false)
+            ->assertSee('Descargar ZIP');
+
+        Livewire::test(ImagesToPdf::class)
+            ->assertSee('Crea un PDF con imágenes')
+            ->assertSee('imagesToPdf()', false)
+            ->assertSee('Ajustar a la imagen');
+
+        Livewire::test(RotatePdf::class)
+            ->assertSee('Rota las páginas de un PDF')
+            ->assertSee('rotatePdf()', false)
+            ->assertSee('90° a la derecha');
+
+        Livewire::test(RemovePdfPages::class)
+            ->assertSee('Elimina páginas de un PDF')
+            ->assertSee('removePdfPages()', false)
+            ->assertSee('Páginas a eliminar');
+
+        Livewire::test(ExtractPdfPages::class)
+            ->assertSee('Extrae páginas de un PDF')
+            ->assertSee('extractPdfPages()', false)
+            ->assertSee('Páginas a extraer');
     }
 }

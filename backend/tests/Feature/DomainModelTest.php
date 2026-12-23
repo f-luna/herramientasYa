@@ -24,15 +24,15 @@ class DomainModelTest extends TestCase
     {
         $this->seed([CategorySeeder::class, ToolSeeder::class]);
 
-        $this->assertDatabaseCount('categories', 7);
-        $this->assertDatabaseCount('tools', 18);
+        $this->assertDatabaseCount('categories', 8);
+        $this->assertDatabaseCount('tools', 25);
         $this->assertDatabaseHas('tools', [
             'slug' => 'calculadora-de-porcentajes',
             'component_key' => 'percentage-calculator',
             'status' => 'published',
         ]);
-        $this->assertSame(18, Tool::query()->visible()->count());
-        $this->assertSame(3, Tool::query()->visible()->featured()->count());
+        $this->assertSame(25, Tool::query()->visible()->count());
+        $this->assertSame(4, Tool::query()->visible()->featured()->count());
 
         $registry = app(ToolRegistry::class);
 

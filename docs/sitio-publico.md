@@ -44,8 +44,17 @@ Borradores, herramientas sin `published_at`, categorías inactivas y componentes
 | `html-validator` | `App\Livewire\Tools\HtmlValidator` | Valida HTML: etiquetas, cierres, ids duplicados, `img` sin `alt` |
 | `rule-of-three` | `App\Livewire\Tools\RuleOfThreeCalculator` | Regla de tres directa e inversa con explicación y fórmula |
 | `qr-generator` | `App\Livewire\Tools\QrGenerator` | Genera códigos QR PNG en el navegador desde texto o enlace |
+| `merge-pdf` | `App\Livewire\Tools\MergePdf` | Une varios PDF en uno con orden configurable |
+| `split-pdf` | `App\Livewire\Tools\SplitPdf` | Divide por página o en bloques y descarga ZIP |
+| `pdf-to-images` | `App\Livewire\Tools\PdfToImages` | Convierte páginas PDF a JPG o PNG con DPI y rango configurables |
+| `images-to-pdf` | `App\Livewire\Tools\ImagesToPdf` | Crea un PDF desde JPG, PNG o WebP con tamaño, orientación y margen |
+| `rotate-pdf` | `App\Livewire\Tools\RotatePdf` | Rota todas las páginas o un rango 90°, 180° o 270° |
+| `remove-pdf-pages` | `App\Livewire\Tools\RemovePdfPages` | Elimina páginas o rangos y conserva el resto |
+| `extract-pdf-pages` | `App\Livewire\Tools\ExtractPdfPages` | Extrae páginas o rangos en un PDF nuevo respetando el orden |
 
 Las vistas están en `backend/resources/views/livewire/tools/`.
+
+Las herramientas PDF procesan todo en el navegador con `pdf-lib`, `pdf.js` y `JSZip` (`resources/js/pdf-tools.js` y `pdf-utils.js`). No suben archivos, no persisten datos y las librerías pesadas se cargan de forma diferida. Límites: 100 MB por PDF, 30 archivos al unir, 20 MB y hasta 30 imágenes al crear PDF.
 
 Las calculadoras ejecutan la lógica en el navegador con Alpine y un parser matemático propio sin `eval` (`resources/js/calculator.js` y `calculator-ui.js`). Sus pruebas están en `backend/tests/js/calculator.test.mjs` y se ejecutan con `npm test`.
 
@@ -87,6 +96,7 @@ Las entradas de las herramientas no se guardan en base de datos. La contraseña 
 - `backend/tests/Feature/ToolComponentsTest.php`
 - `backend/tests/Feature/ContactFormTest.php`
 - `backend/tests/js/calculator.test.mjs` (motor de calculadoras)
+- `backend/tests/js/pdf-utils.test.mjs` (rangos, unión, división, extracción, eliminación y rotación PDF)
 
 ```bash
 docker compose exec backend php artisan test
