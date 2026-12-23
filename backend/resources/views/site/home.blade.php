@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'HerramientasYa — Herramientas digitales gratuitas online')
-@section('meta_description', 'Calculadoras, conversores, generadores y utilidades online gratuitas para estudiantes, profesionales y desarrolladores. Sin registro y al instante.')
+@section('meta_description', 'Calculadoras, conversores, fechas, productividad, PDF e imágenes online gratuitas para estudiantes, profesionales y desarrolladores. Sin registro y al instante.')
 @section('canonical', route('home'))
 
 @push('meta')
@@ -11,7 +11,7 @@
             '@type' => 'WebSite',
             'name' => 'HerramientasYa',
             'url' => route('home'),
-            'description' => 'Herramientas digitales gratuitas y online para estudiantes, profesionales y desarrolladores.',
+            'description' => 'Calculadoras, conversores, fechas, productividad, PDF e imágenes gratuitas y online para estudiantes, profesionales y desarrolladores.',
             'inLanguage' => 'es',
             'potentialAction' => [
                 '@type' => 'SearchAction',
@@ -40,7 +40,7 @@
                 </h1>
 
                 <p class="animate-fade-up mx-auto mt-6 max-w-2xl text-pretty text-base leading-7 text-stone-600 sm:text-lg" style="animation-delay: 140ms">
-                    Calculadoras, conversores, contadores y generadores para estudiantes, profesionales y desarrolladores. Entra, usa y listo.
+                    Calculadoras, fechas, productividad, PDF e imágenes para estudiantes, profesionales y desarrolladores. Entra, usa y listo.
                 </p>
 
                 <form action="{{ route('tools.index') }}" method="GET" role="search" class="animate-fade-up mx-auto mt-9 max-w-2xl" style="animation-delay: 200ms">
@@ -51,7 +51,7 @@
                             id="hero-search"
                             name="q"
                             type="search"
-                            placeholder="Busca porcentajes, conversores, contraseñas..."
+                            placeholder="Busca fechas, pomodoro, PDF, imágenes..."
                             class="min-w-0 flex-1 bg-transparent px-2 py-2.5 text-sm text-stone-950 outline-none placeholder:text-stone-400 sm:px-3 sm:text-base"
                             autocomplete="off"
                         >
@@ -63,7 +63,7 @@
 
                 <div class="animate-fade-up mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-stone-500" style="animation-delay: 260ms">
                     <span class="font-medium text-stone-400">Populares:</span>
-                    @foreach (['porcentaje', 'convertir unidades', 'contar palabras', 'contraseña', 'slug'] as $term)
+                    @foreach (['calculadora de fechas', 'pomodoro', 'cronómetro', 'unir pdf', 'comprimir imagen', 'contador regresivo'] as $term)
                         <a href="{{ route('tools.index', ['q' => $term]) }}" class="rounded-full border border-stone-200 bg-white/75 px-3 py-1 font-medium text-stone-600 transition hover:border-amber-300 hover:bg-white hover:text-amber-700">
                             {{ $term }}
                         </a>
@@ -145,6 +145,7 @@
                             'texto' => 'from-emerald-400 to-teal-500',
                             'seguridad' => 'from-rose-400 to-red-500',
                             'desarrollo' => 'from-violet-400 to-purple-500',
+                            'productividad' => 'from-teal-400 to-cyan-500',
                             default => 'from-stone-400 to-stone-500',
                         };
                     @endphp
