@@ -2,7 +2,7 @@
     <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
             <h2 class="text-lg font-semibold tracking-tight text-stone-950">Compara dos textos</h2>
-            <p class="mt-1 text-sm text-stone-500">Pega dos versiones y resalta al instante las líneas añadidas y eliminadas.</p>
+            <p class="mt-1 text-sm text-stone-500">Pega dos versiones y resalta las líneas, palabras, espacios o caracteres exactos que cambian.</p>
         </div>
         <div class="flex shrink-0 flex-wrap gap-2">
             <button type="button" wire:click="swap" class="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-700 shadow-sm transition hover:border-amber-300 hover:text-amber-700">
@@ -69,7 +69,21 @@
                     @foreach ($rows as $row)
                         <div wire:key="diff-row-{{ $loop->index }}" class="flex gap-3 border-l-2 px-3 py-1 font-mono text-xs leading-5 {{ $row['type'] === 'added' ? 'border-emerald-400 bg-emerald-400/10 text-emerald-100' : ($row['type'] === 'removed' ? 'border-rose-400 bg-rose-400/10 text-rose-100' : 'border-transparent text-stone-300') }}">
                             <span class="w-4 shrink-0 select-none font-semibold {{ $row['type'] === 'added' ? 'text-emerald-300' : ($row['type'] === 'removed' ? 'text-rose-300' : 'text-stone-600') }}">{{ $row['prefix'] }}</span>
-                            <span class="whitespace-pre-wrap break-words">{{ $row['text'] !== '' ? $row['text'] : ' ' }}</span>
+                            <span class="whitespace-pre-wrap break-words">
+                                @if ($row['text'] === '')
+                                    {{ ' ' }}
+                                @else
+                                    @foreach ($row['segments'] as $segment)
+                                        @if ($segment['type'] === 'added')
+                                            <span title="Añadido" class="box-decoration-clone rounded-[3px] bg-emerald-400/35 text-white underline decoration-emerald-300 decoration-2 underline-offset-2">{{ $segment['text'] }}</span>
+                                        @elseif ($segment['type'] === 'removed')
+                                            <span title="Eliminado" class="box-decoration-clone rounded-[3px] bg-rose-400/35 text-white line-through decoration-rose-300 decoration-2">{{ $segment['text'] }}</span>
+                                        @else
+                                            {{ $segment['text'] }}
+                                        @endif
+                                    @endforeach
+                                @endif
+                            </span>
                         </div>
                     @endforeach
                 </div>

@@ -131,6 +131,24 @@ class PublicSiteTest extends TestCase
             ->assertSee('Calculadora de interés');
     }
 
+    public function test_productivity_category_and_tools_are_available(): void
+    {
+        $this->get('/categorias/productividad')
+            ->assertOk()
+            ->assertSee('Cronómetro')
+            ->assertSee('Temporizador Pomodoro')
+            ->assertSee('Calculadora de horas trabajadas');
+
+        $this->get('/herramientas?q=pomodoro')
+            ->assertOk()
+            ->assertSee('Temporizador Pomodoro');
+
+        $this->get('/herramientas/calculadora-de-fechas')
+            ->assertOk()
+            ->assertSee('Calculadora de fechas')
+            ->assertSee('dateCalculator()', false);
+    }
+
     public function test_sitemap_lists_published_content_only(): void
     {
         $draft = Tool::factory()->create(['slug' => 'borrador-sitemap']);

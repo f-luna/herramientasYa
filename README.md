@@ -2,7 +2,7 @@
 
 Monorepo de desarrollo local para HerramientasYa. La aplicación Laravel 13 vive en `backend/`, la configuración de Nginx vive en `nginx/` y `compose.yaml` coordina los servicios desde la raíz.
 
-La infraestructura usa PHP 8.4-FPM, Nginx, PostgreSQL 17, Livewire 4, Filament 5, Blade, Tailwind CSS 4, Vite 8 y Docker Compose. Incluye panel Filament, sitio público, 25 herramientas funcionales, catálogo, búsqueda, contacto, SEO y despliegue local/producción en EC2.
+La infraestructura usa PHP 8.4-FPM, Nginx, PostgreSQL 17, Livewire 4, Filament 5, Blade, Tailwind CSS 4, Vite 8 y Docker Compose. Incluye panel Filament, sitio público, 34 herramientas funcionales, catálogo, búsqueda, contacto, SEO y despliegue local/producción en EC2.
 
 ## Estructura
 
@@ -308,7 +308,7 @@ docker compose exec backend php artisan migrate
 docker compose exec backend php artisan db:seed --force
 ```
 
-El seed crea 8 categorías y 25 herramientas publicadas con sus componentes funcionales.
+El seed crea 9 categorías y 34 herramientas publicadas con sus componentes funcionales.
 
 ## Sitio público
 
@@ -337,7 +337,7 @@ Herramientas funcionales implementadas:
 - Convertidor de imágenes (`image-converter`): convierte entre JPG, PNG y WebP.
 - Recortador de imágenes (`image-cropper`): selecciona una zona y descarga el recorte.
 - Generador de favicon (`favicon-generator`): genera `favicon.ico` e iconos PNG de 16 a 512 px.
-- Comparador de textos (`text-comparator`): compara dos textos línea por línea y resalta diferencias.
+- Comparador de textos (`text-comparator`): compara línea por línea y resalta palabras, espacios y caracteres exactos que cambian.
 - Validador HTML (`html-validator`): detecta etiquetas sin cerrar, cierres incorrectos, ids duplicados e imágenes sin alt.
 - Regla de tres (`rule-of-three`): calcula proporciones directas e inversas con explicación y fórmula.
 - Generador de códigos QR (`qr-generator`): crea QR PNG desde textos o enlaces en el navegador.
@@ -348,6 +348,15 @@ Herramientas funcionales implementadas:
 - Rotar PDF (`rotate-pdf`): gira todas las páginas o un rango seleccionado.
 - Eliminar páginas PDF (`remove-pdf-pages`): quita páginas concretas del documento.
 - Extraer páginas PDF (`extract-pdf-pages`): crea un PDF nuevo con las páginas elegidas.
+- Cronómetro (`stopwatch`): mide tiempos con centésimas, pausa y vueltas.
+- Temporizador (`timer`): cuenta regresiva con preajustes, pausa y aviso al terminar.
+- Temporizador Pomodoro (`pomodoro-timer`): sesiones de trabajo con descansos cortos y largos configurables.
+- Calculadora de fechas (`date-calculator`): días entre dos fechas con desglose semanal y opción de incluir el día final.
+- Sumar días a una fecha (`add-days-to-date`): obtiene la fecha futura a partir de una fecha y días.
+- Restar días a una fecha (`subtract-days-from-date`): obtiene la fecha anterior a partir de una fecha y días.
+- Generador de calendarios (`calendar-generator`): calendario mensual con navegación y semana iniciando en lunes o domingo.
+- Contador regresivo (`countdown`): cuenta regresiva para eventos en días, horas, minutos y segundos.
+- Calculadora de horas trabajadas (`work-hours-calculator`): suma jornadas, descuenta descansos y detecta cruces de medianoche.
 
 El detalle técnico está en [docs/sitio-publico.md](docs/sitio-publico.md).
 
@@ -547,7 +556,7 @@ Abre Docker Desktop y espera a que el motor esté activo. Verifica con `docker i
 
 ## Alcance
 
-- MVP funcional: panel Filament, catálogo público, 25 herramientas, contacto y SEO.
+- MVP funcional: panel Filament, catálogo público, 34 herramientas, contacto y SEO.
 - Sin Redis.
 - Sin Apache.
 - Sin PHP ni PostgreSQL instalados en macOS.

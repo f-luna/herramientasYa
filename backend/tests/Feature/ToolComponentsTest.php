@@ -2,7 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Tools\AddDaysToDate;
 use App\Livewire\Tools\BasicCalculator;
+use App\Livewire\Tools\CalendarGenerator;
+use App\Livewire\Tools\Countdown;
+use App\Livewire\Tools\DateCalculator;
 use App\Livewire\Tools\ExtractPdfPages;
 use App\Livewire\Tools\FaviconGenerator;
 use App\Livewire\Tools\HtmlValidator;
@@ -17,6 +21,7 @@ use App\Livewire\Tools\MergePdf;
 use App\Livewire\Tools\PasswordGenerator;
 use App\Livewire\Tools\PdfToImages;
 use App\Livewire\Tools\PercentageCalculator;
+use App\Livewire\Tools\PomodoroTimer;
 use App\Livewire\Tools\QrGenerator;
 use App\Livewire\Tools\RemovePdfPages;
 use App\Livewire\Tools\RotatePdf;
@@ -24,9 +29,13 @@ use App\Livewire\Tools\RuleOfThreeCalculator;
 use App\Livewire\Tools\ScientificCalculator;
 use App\Livewire\Tools\SlugGenerator;
 use App\Livewire\Tools\SplitPdf;
+use App\Livewire\Tools\Stopwatch;
+use App\Livewire\Tools\SubtractDaysFromDate;
 use App\Livewire\Tools\TextComparator;
+use App\Livewire\Tools\Timer;
 use App\Livewire\Tools\UnitConverter;
 use App\Livewire\Tools\WordCounter;
+use App\Livewire\Tools\WorkHoursCalculator;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -281,15 +290,17 @@ class ToolComponentsTest extends TestCase
     {
         Livewire::test(TextComparator::class)
             ->set('textA', "Hola\nPrecio: 100")
-            ->set('textB', "Hola\n<script>alert(1)</script>\nNueva")
+            ->set('textB', "Hola\nPrecio: 120\n<script>alert(1)</script>\nNueva")
             ->assertSee('añadidas')
             ->assertSee('eliminadas')
-            ->assertSee('Precio: 100')
+            ->assertSee('Precio: 1')
             ->assertSee('Nueva')
             ->assertSee('alert(1)')
+            ->assertSee('bg-rose-400/35', false)
+            ->assertSee('bg-emerald-400/35', false)
             ->assertDontSee('<script>alert(1)</script>', false)
             ->call('swap')
-            ->assertSet('textA', "Hola\n<script>alert(1)</script>\nNueva")
+            ->assertSet('textA', "Hola\nPrecio: 120\n<script>alert(1)</script>\nNueva")
             ->call('clear')
             ->assertSet('textA', '')
             ->assertSet('textB', '');
@@ -407,5 +418,55 @@ class ToolComponentsTest extends TestCase
             ->assertSee('Extrae páginas de un PDF')
             ->assertSee('extractPdfPages()', false)
             ->assertSee('Páginas a extraer');
+    }
+
+    public function test_productivity_tool_views_render(): void
+    {
+        Livewire::test(Stopwatch::class)
+            ->assertSee('Cronómetro')
+            ->assertSee('stopwatch()', false)
+            ->assertSee('Vuelta');
+
+        Livewire::test(Timer::class)
+            ->assertSee('Crea cuentas regresivas')
+            ->assertSee('timer()', false)
+            ->assertSee('Preajustes');
+
+        Livewire::test(PomodoroTimer::class)
+            ->assertSee('Temporizador Pomodoro')
+            ->assertSee('pomodoroTimer()', false)
+            ->assertSee('Sesiones por ciclo');
+
+        Livewire::test(DateCalculator::class)
+            ->assertSee('Calculadora de fechas')
+            ->assertSee('dateCalculator()', false)
+            ->assertSee('Días entre fechas');
+
+        Livewire::test(AddDaysToDate::class)
+            ->assertSee('Suma días a una fecha')
+            ->assertSee('addDaysToDate()', false)
+            ->assertSee('Días a sumar');
+
+        Livewire::test(SubtractDaysFromDate::class)
+            ->assertSee('Resta días a una fecha')
+            ->assertSee('subtractDaysFromDate()', false)
+            ->assertSee('Días a restar');
+
+        Livewire::test(CalendarGenerator::class)
+            ->assertSee('Generador de calendarios')
+            ->assertSee('calendarGenerator()', false)
+            ->assertSee('Semana empieza en');
+
+        Livewire::test(Countdown::class)
+            ->assertSee('Contador regresivo')
+            ->assertSee('countdown()', false)
+            ->assertSee('Días')
+            ->assertSee('Segundos');
+
+        Livewire::test(WorkHoursCalculator::class)
+            ->assertSee('Calculadora de horas trabajadas')
+            ->assertSee('workHoursCalculator()', false)
+            ->assertSee('Agregar jornada')
+            ->assertSee('Total trabajado');
     }
 }

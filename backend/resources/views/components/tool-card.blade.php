@@ -7,6 +7,7 @@
         'texto' => 'from-emerald-400 to-teal-500',
         'seguridad' => 'from-rose-400 to-red-500',
         'desarrollo' => 'from-violet-400 to-purple-500',
+        'productividad' => 'from-teal-400 to-cyan-500',
         default => 'from-stone-400 to-stone-500',
     };
     $icon = $tool->category?->icon ?: 'squares-2x2';

@@ -10,6 +10,17 @@ import {
     rotatePdf,
     splitPdf,
 } from './pdf-tools.js';
+import {
+    addDaysToDate,
+    calendarGenerator,
+    countdown,
+    dateCalculator,
+    pomodoroTimer,
+    stopwatch,
+    subtractDaysFromDate,
+    timer,
+    workHoursCalculator,
+} from './productivity-tools.js';
 import { qrGenerator } from './qr-generator.js';
 
 document.addEventListener('input', (event) => {
@@ -71,4 +82,13 @@ document.addEventListener('alpine:init', () => {
     window.Alpine.data('rotatePdf', rotatePdf);
     window.Alpine.data('removePdfPages', removePdfPages);
     window.Alpine.data('extractPdfPages', extractPdfPages);
+    window.Alpine.data('stopwatch', stopwatch);
+    window.Alpine.data('timer', timer);
+    window.Alpine.data('pomodoroTimer', pomodoroTimer);
+    window.Alpine.data('dateCalculator', dateCalculator);
+    window.Alpine.data('addDaysToDate', addDaysToDate);
+    window.Alpine.data('subtractDaysFromDate', subtractDaysFromDate);
+    window.Alpine.data('calendarGenerator', calendarGenerator);
+    window.Alpine.data('countdown', countdown);
+    window.Alpine.data('workHoursCalculator', workHoursCalculator);
 });

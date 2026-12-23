@@ -102,7 +102,7 @@ Reglas relevantes:
 - `Tool::renderedDescription()` y `renderedHowToUse()` usan `RichContentRenderer::make(...)->toHtml()` (sanitiza HTML). Nunca renderizar `{!! $tool->description !!}` sin sanitizar.
 - `User::canAccessPanel()` exige `is_admin`. Policies autorizan solo a admin. No se instaló Spatie; migrar cuando existan editor/redactor u otros roles.
 
-Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (8 categorías), `ToolSeeder` (25 herramientas publicadas, 4 destacadas). El seed es idempotente por slug.
+Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (9 categorías), `ToolSeeder` (34 herramientas publicadas, 4 destacadas). El seed es idempotente por slug.
 
 ### Registro de herramientas
 
@@ -133,6 +133,15 @@ Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (8 categorías),
 - `rotate-pdf` -> `App\Livewire\Tools\RotatePdf`
 - `remove-pdf-pages` -> `App\Livewire\Tools\RemovePdfPages`
 - `extract-pdf-pages` -> `App\Livewire\Tools\ExtractPdfPages`
+- `stopwatch` -> `App\Livewire\Tools\Stopwatch`
+- `timer` -> `App\Livewire\Tools\Timer`
+- `pomodoro-timer` -> `App\Livewire\Tools\PomodoroTimer`
+- `date-calculator` -> `App\Livewire\Tools\DateCalculator`
+- `add-days-to-date` -> `App\Livewire\Tools\AddDaysToDate`
+- `subtract-days-from-date` -> `App\Livewire\Tools\SubtractDaysFromDate`
+- `calendar-generator` -> `App\Livewire\Tools\CalendarGenerator`
+- `countdown` -> `App\Livewire\Tools\Countdown`
+- `work-hours-calculator` -> `App\Livewire\Tools\WorkHoursCalculator`
 
 El admin elige una clave registrada; no escribe código. Para añadir una herramienta: crear componente Livewire, vista en `resources/views/livewire/tools/`, registrarla en `config/herramientasya.php`, añadir metadatos en seeder/Filament y pruebas.
 
@@ -179,11 +188,12 @@ Herramientas Livewire:
 - Calculadora científica: mismo motor JS; trigonometría DEG/RAD, ln/log, raíces, potencias, 1/x, factorial, π/e, paréntesis y multiplicación implícita.
 - Interés: modos `simple` y `compound`; monto inicial, tasa anual, plazo en años o meses, capitalización anual/semestral/trimestral/mensual/diaria; validación de negativos y desbordamiento; no persiste.
 - Herramientas de imagen (`resources/js/image-tools.js`): compresor, redimensionador, convertidor, recortador y generador de favicon; todo el procesamiento es en navegador con Canvas, sin subir archivos ni persistir. Favicon genera PNG 16/32/48/64/180/192/512 e `favicon.ico`.
-- Comparador de textos: diff por líneas con LCS (`App\Support\TextComparer`), resalta añadido/eliminado, máximo 400 líneas y 100.000 caracteres; no persiste.
+- Comparador de textos: diff por líneas con LCS y resaltado inline por tokens/caracteres (`App\Support\TextComparer`), marca palabras, espacios y caracteres exactos añadidos/eliminados; máximo 400 líneas y 100.000 caracteres; no persiste.
 - Validador HTML: revisa etiquetas sin cerrar, cierres incorrectos, etiquetas vacías mal cerradas, ids duplicados, `img` sin `alt`, comentarios y etiquetas sin cerrar (`App\Support\HtmlInspector`); no persiste.
 - Regla de tres: modos directo e inverso, validación de ceros/negativos y explicación de fórmulas; no persiste.
 - Generador QR (`resources/js/qr-generator.js`, paquete `qrcode`): genera PNG en navegador con tamaño y corrección de errores configurables; hasta 1000 caracteres; no persiste.
 - Herramientas PDF (`resources/js/pdf-tools.js` y `pdf-utils.js`; paquetes `pdf-lib`, `pdfjs-dist`, `jszip`): unir, dividir, PDF a imágenes, imágenes a PDF, rotar, eliminar páginas y extraer páginas; todo en navegador con carga diferida de librerías; sin subir archivos ni persistir. Comprimir, proteger y desbloquear PDF quedaron pendientes (requieren `qpdf`/Ghostscript o WASM).
+- Herramientas de productividad (`resources/js/productivity-tools.js` y `productivity-utils.js`): cronómetro con centésimas/vueltas, temporizador con preajustes, Pomodoro con descansos configurables, calculadora de días entre fechas, sumar/restar días, generador de calendarios mensuales, contador regresivo y calculadora de horas trabajadas con cruces de medianoche; todo en navegador, sin persistencia. Temporizadores calculan contra reloj real y usan Web Audio para aviso opcional.
 - Las calculadoras usan componentes Livewire solo como contenedor de vista; los botones no hacen peticiones al servidor. Pruebas JS con `npm test` (Node test runner).
 
 Contacto (`App\Livewire\ContactForm`):
@@ -294,4 +304,4 @@ Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_
 
 ## Estado de validación de referencia
 
-Última validación local: `42 passed` / `213 assertions` en PHPUnit, `7 passed` en `npm test` (motor de calculadoras), Pint OK, Composer válido, enlaces internos sin errores, assets y Livewire JS `200`, sitemap XML válido, sin secretos en archivos versionados.
+Última validación local: `85 passed` / `479 assertions` en PHPUnit, `41 passed` en `npm test` (calculadoras, imágenes, QR, PDF y productividad), Pint OK, Composer válido, enlaces internos sin errores, assets y Livewire JS `200`, sitemap XML válido, sin secretos en archivos versionados.

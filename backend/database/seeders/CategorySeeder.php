@@ -82,6 +82,15 @@ class CategorySeeder extends Seeder
                 'meta_title' => 'Herramientas PDF online gratuitas',
                 'meta_description' => 'Une, divide, rota, extrae páginas y convierte PDF a imágenes o imágenes a PDF online. Gratis y sin registro.',
             ],
+            [
+                'slug' => 'productividad',
+                'name' => 'Productividad',
+                'description' => 'Cronómetros, temporizadores, calendarios y calculadoras para organizar tu tiempo.',
+                'icon' => 'clock',
+                'sort_order' => 9,
+                'meta_title' => 'Herramientas de productividad online gratuitas',
+                'meta_description' => 'Cronómetros, temporizadores, Pomodoro, calculadoras de fechas, calendarios y horas trabajadas online. Gratis y sin registro.',
+            ],
         ];
 
         foreach ($categories as $category) {

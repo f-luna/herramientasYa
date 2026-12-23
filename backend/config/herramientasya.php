@@ -1,6 +1,10 @@
 <?php
 
+use App\Livewire\Tools\AddDaysToDate;
 use App\Livewire\Tools\BasicCalculator;
+use App\Livewire\Tools\CalendarGenerator;
+use App\Livewire\Tools\Countdown;
+use App\Livewire\Tools\DateCalculator;
 use App\Livewire\Tools\ExtractPdfPages;
 use App\Livewire\Tools\FaviconGenerator;
 use App\Livewire\Tools\HtmlValidator;
@@ -15,6 +19,7 @@ use App\Livewire\Tools\MergePdf;
 use App\Livewire\Tools\PasswordGenerator;
 use App\Livewire\Tools\PdfToImages;
 use App\Livewire\Tools\PercentageCalculator;
+use App\Livewire\Tools\PomodoroTimer;
 use App\Livewire\Tools\QrGenerator;
 use App\Livewire\Tools\RemovePdfPages;
 use App\Livewire\Tools\RotatePdf;
@@ -22,9 +27,13 @@ use App\Livewire\Tools\RuleOfThreeCalculator;
 use App\Livewire\Tools\ScientificCalculator;
 use App\Livewire\Tools\SlugGenerator;
 use App\Livewire\Tools\SplitPdf;
+use App\Livewire\Tools\Stopwatch;
+use App\Livewire\Tools\SubtractDaysFromDate;
 use App\Livewire\Tools\TextComparator;
+use App\Livewire\Tools\Timer;
 use App\Livewire\Tools\UnitConverter;
 use App\Livewire\Tools\WordCounter;
+use App\Livewire\Tools\WorkHoursCalculator;
 
 return [
     'admin' => [
@@ -133,6 +142,42 @@ return [
         'extract-pdf-pages' => [
             'label' => 'Extraer páginas PDF',
             'component' => ExtractPdfPages::class,
+        ],
+        'stopwatch' => [
+            'label' => 'Cronómetro',
+            'component' => Stopwatch::class,
+        ],
+        'timer' => [
+            'label' => 'Temporizador',
+            'component' => Timer::class,
+        ],
+        'pomodoro-timer' => [
+            'label' => 'Temporizador Pomodoro',
+            'component' => PomodoroTimer::class,
+        ],
+        'date-calculator' => [
+            'label' => 'Calculadora de fechas',
+            'component' => DateCalculator::class,
+        ],
+        'add-days-to-date' => [
+            'label' => 'Sumar días a una fecha',
+            'component' => AddDaysToDate::class,
+        ],
+        'subtract-days-from-date' => [
+            'label' => 'Restar días a una fecha',
+            'component' => SubtractDaysFromDate::class,
+        ],
+        'calendar-generator' => [
+            'label' => 'Generador de calendarios',
+            'component' => CalendarGenerator::class,
+        ],
+        'countdown' => [
+            'label' => 'Contador regresivo',
+            'component' => Countdown::class,
+        ],
+        'work-hours-calculator' => [
+            'label' => 'Calculadora de horas trabajadas',
+            'component' => WorkHoursCalculator::class,
         ],
     ],
 ];
