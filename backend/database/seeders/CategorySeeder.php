@@ -49,20 +49,20 @@ class CategorySeeder extends Seeder
             [
                 'slug' => 'desarrollo',
                 'name' => 'Desarrollo',
-                'description' => 'Utilidades prácticas para desarrolladores y creadores web.',
+                'description' => 'Utilidades prácticas para desarrolladores: regex, SQL, JSON/CSV, CSS, colores, UUID, timestamps y HTML.',
                 'icon' => 'code-bracket',
                 'sort_order' => 5,
                 'meta_title' => 'Herramientas para desarrolladores',
-                'meta_description' => 'Utilidades online gratuitas para desarrollo web, URLs y tareas técnicas.',
+                'meta_description' => 'Utilidades online gratuitas para desarrollo web: regex, SQL, JSON, CSV, CSS, colores, UUID, timestamps y HTML.',
             ],
             [
                 'slug' => 'finanzas',
                 'name' => 'Finanzas',
-                'description' => 'Calculadoras y utilidades para planificar ahorros, inversiones y préstamos.',
+                'description' => 'Calculadoras para préstamos, interés compuesto, salario neto, cuotas, ahorro, rentabilidad, propinas e inflación.',
                 'icon' => 'banknotes',
                 'sort_order' => 6,
                 'meta_title' => 'Herramientas financieras online gratuitas',
-                'meta_description' => 'Calculadoras financieras online y gratuitas para interés, ahorro e inversiones.',
+                'meta_description' => 'Calculadoras financieras online gratis: préstamos, interés compuesto, salario neto, cuotas, ahorro, rentabilidad, propinas e inflación.',
             ],
             [
                 'slug' => 'imagen',
@@ -90,6 +90,15 @@ class CategorySeeder extends Seeder
                 'sort_order' => 9,
                 'meta_title' => 'Herramientas de productividad online gratuitas',
                 'meta_description' => 'Cronómetros, temporizadores, Pomodoro, calculadoras de fechas, calendarios y horas trabajadas online. Gratis y sin registro.',
+            ],
+            [
+                'slug' => 'estudiantes',
+                'name' => 'Estudiantes',
+                'description' => 'Herramientas gratis para estudiantes: notas, promedio ponderado, fichas de estudio, tiempo de lectura, citas APA, tabla periódica, números romanos y notación científica.',
+                'icon' => 'academic-cap',
+                'sort_order' => 10,
+                'meta_title' => 'Herramientas para estudiantes online gratis',
+                'meta_description' => 'Calculadora de notas, promedio ponderado, fichas de estudio, citas APA, tabla periódica, números romanos y más herramientas gratis para estudiantes.',
             ],
         ];
 

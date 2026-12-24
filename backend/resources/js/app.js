@@ -21,6 +21,40 @@ import {
     timer,
     workHoursCalculator,
 } from './productivity-tools.js';
+import {
+    colorPicker,
+    cssBorderGenerator,
+    cssGradientGenerator,
+    cssShadowGenerator,
+    csvToJson,
+    htmlGenerator,
+    jsonDiffViewer,
+    jsonToCsv,
+    regexTester,
+    sqlFormatter,
+    timestampTester,
+    uuidGenerator,
+} from './developer-tools.js';
+import {
+    compoundInterestCalculator,
+    inflationCalculator,
+    installmentCalculator,
+    loanCalculator,
+    netSalaryCalculator,
+    profitabilityCalculator,
+    savingsCalculator,
+    tipCalculator,
+} from './finance-tools.js';
+import {
+    apaCitationGenerator,
+    gradeCalculator,
+    periodicTable,
+    readingTimeCalculator,
+    romanNumeralConverter,
+    scientificNotationCalculator,
+    studyFlashcards,
+    weightedAverageCalculator,
+} from './student-tools.js';
 import { qrGenerator } from './qr-generator.js';
 
 document.addEventListener('input', (event) => {
@@ -91,4 +125,32 @@ document.addEventListener('alpine:init', () => {
     window.Alpine.data('calendarGenerator', calendarGenerator);
     window.Alpine.data('countdown', countdown);
     window.Alpine.data('workHoursCalculator', workHoursCalculator);
+    window.Alpine.data('regexTester', regexTester);
+    window.Alpine.data('sqlFormatter', sqlFormatter);
+    window.Alpine.data('uuidGenerator', uuidGenerator);
+    window.Alpine.data('colorPicker', colorPicker);
+    window.Alpine.data('cssGradientGenerator', cssGradientGenerator);
+    window.Alpine.data('cssShadowGenerator', cssShadowGenerator);
+    window.Alpine.data('cssBorderGenerator', cssBorderGenerator);
+    window.Alpine.data('jsonToCsv', jsonToCsv);
+    window.Alpine.data('csvToJson', csvToJson);
+    window.Alpine.data('timestampTester', timestampTester);
+    window.Alpine.data('htmlGenerator', htmlGenerator);
+    window.Alpine.data('jsonDiffViewer', jsonDiffViewer);
+    window.Alpine.data('loanCalculator', loanCalculator);
+    window.Alpine.data('compoundInterestCalculator', compoundInterestCalculator);
+    window.Alpine.data('netSalaryCalculator', netSalaryCalculator);
+    window.Alpine.data('installmentCalculator', installmentCalculator);
+    window.Alpine.data('profitabilityCalculator', profitabilityCalculator);
+    window.Alpine.data('savingsCalculator', savingsCalculator);
+    window.Alpine.data('tipCalculator', tipCalculator);
+    window.Alpine.data('inflationCalculator', inflationCalculator);
+    window.Alpine.data('gradeCalculator', gradeCalculator);
+    window.Alpine.data('weightedAverageCalculator', weightedAverageCalculator);
+    window.Alpine.data('studyFlashcards', studyFlashcards);
+    window.Alpine.data('readingTimeCalculator', readingTimeCalculator);
+    window.Alpine.data('apaCitationGenerator', apaCitationGenerator);
+    window.Alpine.data('periodicTable', periodicTable);
+    window.Alpine.data('romanNumeralConverter', romanNumeralConverter);
+    window.Alpine.data('scientificNotationCalculator', scientificNotationCalculator);
 });

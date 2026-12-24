@@ -24,10 +24,14 @@ class DomainModelTest extends TestCase
     {
         $this->seed([CategorySeeder::class, ToolSeeder::class]);
 
-        $this->assertDatabaseCount('categories', 9);
-        $this->assertDatabaseCount('tools', 34);
+        $this->assertDatabaseCount('categories', 10);
+        $this->assertDatabaseCount('tools', 62);
         $this->assertDatabaseHas('categories', [
             'slug' => 'productividad',
+            'is_active' => true,
+        ]);
+        $this->assertDatabaseHas('categories', [
+            'slug' => 'estudiantes',
             'is_active' => true,
         ]);
         $this->assertDatabaseHas('tools', [
@@ -35,7 +39,22 @@ class DomainModelTest extends TestCase
             'component_key' => 'percentage-calculator',
             'status' => 'published',
         ]);
-        $this->assertSame(34, Tool::query()->visible()->count());
+        $this->assertDatabaseHas('tools', [
+            'slug' => 'probador-de-expresiones-regex',
+            'component_key' => 'regex-tester',
+            'status' => 'published',
+        ]);
+        $this->assertDatabaseHas('tools', [
+            'slug' => 'calculadora-de-prestamos',
+            'component_key' => 'loan-calculator',
+            'status' => 'published',
+        ]);
+        $this->assertDatabaseHas('tools', [
+            'slug' => 'calculadora-de-notas',
+            'component_key' => 'grade-calculator',
+            'status' => 'published',
+        ]);
+        $this->assertSame(62, Tool::query()->visible()->count());
         $this->assertSame(4, Tool::query()->visible()->featured()->count());
 
         $registry = app(ToolRegistry::class);

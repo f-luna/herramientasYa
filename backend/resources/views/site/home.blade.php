@@ -40,7 +40,7 @@
                 </h1>
 
                 <p class="animate-fade-up mx-auto mt-6 max-w-2xl text-pretty text-base leading-7 text-stone-600 sm:text-lg" style="animation-delay: 140ms">
-                    Calculadoras, fechas, productividad, PDF e imágenes para estudiantes, profesionales y desarrolladores. Entra, usa y listo.
+                    Calculadoras, fechas, productividad, PDF, imágenes y herramientas para estudiantes. Entra, usa y listo.
                 </p>
 
                 <form action="{{ route('tools.index') }}" method="GET" role="search" class="animate-fade-up mx-auto mt-9 max-w-2xl" style="animation-delay: 200ms">
@@ -51,7 +51,7 @@
                             id="hero-search"
                             name="q"
                             type="search"
-                            placeholder="Busca fechas, pomodoro, PDF, imágenes..."
+                            placeholder="Busca notas, tabla periódica, fechas, PDF..."
                             class="min-w-0 flex-1 bg-transparent px-2 py-2.5 text-sm text-stone-950 outline-none placeholder:text-stone-400 sm:px-3 sm:text-base"
                             autocomplete="off"
                         >
@@ -63,7 +63,7 @@
 
                 <div class="animate-fade-up mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-stone-500" style="animation-delay: 260ms">
                     <span class="font-medium text-stone-400">Populares:</span>
-                    @foreach (['calculadora de fechas', 'pomodoro', 'cronómetro', 'unir pdf', 'comprimir imagen', 'contador regresivo'] as $term)
+                    @foreach (['calculadora de notas', 'tabla periódica', 'citas apa', 'calculadora de fechas', 'pomodoro', 'unir pdf'] as $term)
                         <a href="{{ route('tools.index', ['q' => $term]) }}" class="rounded-full border border-stone-200 bg-white/75 px-3 py-1 font-medium text-stone-600 transition hover:border-amber-300 hover:bg-white hover:text-amber-700">
                             {{ $term }}
                         </a>
@@ -146,6 +146,7 @@
                             'seguridad' => 'from-rose-400 to-red-500',
                             'desarrollo' => 'from-violet-400 to-purple-500',
                             'productividad' => 'from-teal-400 to-cyan-500',
+                            'estudiantes' => 'from-blue-400 to-indigo-500',
                             default => 'from-stone-400 to-stone-500',
                         };
                     @endphp

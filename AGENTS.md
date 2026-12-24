@@ -102,7 +102,7 @@ Reglas relevantes:
 - `Tool::renderedDescription()` y `renderedHowToUse()` usan `RichContentRenderer::make(...)->toHtml()` (sanitiza HTML). Nunca renderizar `{!! $tool->description !!}` sin sanitizar.
 - `User::canAccessPanel()` exige `is_admin`. Policies autorizan solo a admin. No se instaló Spatie; migrar cuando existan editor/redactor u otros roles.
 
-Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (9 categorías), `ToolSeeder` (34 herramientas publicadas, 4 destacadas). El seed es idempotente por slug.
+Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (10 categorías), `ToolSeeder` (62 herramientas publicadas, 4 destacadas). El seed es idempotente por slug.
 
 ### Registro de herramientas
 
@@ -142,6 +142,34 @@ Seeders (`DatabaseSeeder`): `AdminUserSeeder`, `CategorySeeder` (9 categorías),
 - `calendar-generator` -> `App\Livewire\Tools\CalendarGenerator`
 - `countdown` -> `App\Livewire\Tools\Countdown`
 - `work-hours-calculator` -> `App\Livewire\Tools\WorkHoursCalculator`
+- `regex-tester` -> `App\Livewire\Tools\RegexTester`
+- `sql-formatter` -> `App\Livewire\Tools\SqlFormatter`
+- `uuid-generator` -> `App\Livewire\Tools\UuidGenerator`
+- `color-picker` -> `App\Livewire\Tools\ColorPicker`
+- `css-gradient-generator` -> `App\Livewire\Tools\CssGradientGenerator`
+- `css-shadow-generator` -> `App\Livewire\Tools\CssShadowGenerator`
+- `css-border-generator` -> `App\Livewire\Tools\CssBorderGenerator`
+- `json-to-csv` -> `App\Livewire\Tools\JsonToCsv`
+- `csv-to-json` -> `App\Livewire\Tools\CsvToJson`
+- `timestamp-tester` -> `App\Livewire\Tools\TimestampTester`
+- `html-generator` -> `App\Livewire\Tools\HtmlGenerator`
+- `json-diff-viewer` -> `App\Livewire\Tools\JsonDiffViewer`
+- `loan-calculator` -> `App\Livewire\Tools\LoanCalculator`
+- `compound-interest-calculator` -> `App\Livewire\Tools\CompoundInterestCalculator`
+- `net-salary-calculator` -> `App\Livewire\Tools\NetSalaryCalculator`
+- `installment-calculator` -> `App\Livewire\Tools\InstallmentCalculator`
+- `profitability-calculator` -> `App\Livewire\Tools\ProfitabilityCalculator`
+- `savings-calculator` -> `App\Livewire\Tools\SavingsCalculator`
+- `tip-calculator` -> `App\Livewire\Tools\TipCalculator`
+- `inflation-calculator` -> `App\Livewire\Tools\InflationCalculator`
+- `grade-calculator` -> `App\Livewire\Tools\GradeCalculator`
+- `weighted-average-calculator` -> `App\Livewire\Tools\WeightedAverageCalculator`
+- `study-flashcards` -> `App\Livewire\Tools\StudyFlashcards`
+- `reading-time-calculator` -> `App\Livewire\Tools\ReadingTimeCalculator`
+- `apa-citation-generator` -> `App\Livewire\Tools\ApaCitationGenerator`
+- `periodic-table` -> `App\Livewire\Tools\PeriodicTable`
+- `roman-numeral-converter` -> `App\Livewire\Tools\RomanNumeralConverter`
+- `scientific-notation-calculator` -> `App\Livewire\Tools\ScientificNotationCalculator`
 
 El admin elige una clave registrada; no escribe código. Para añadir una herramienta: crear componente Livewire, vista en `resources/views/livewire/tools/`, registrarla en `config/herramientasya.php`, añadir metadatos en seeder/Filament y pruebas.
 
@@ -194,6 +222,9 @@ Herramientas Livewire:
 - Generador QR (`resources/js/qr-generator.js`, paquete `qrcode`): genera PNG en navegador con tamaño y corrección de errores configurables; hasta 1000 caracteres; no persiste.
 - Herramientas PDF (`resources/js/pdf-tools.js` y `pdf-utils.js`; paquetes `pdf-lib`, `pdfjs-dist`, `jszip`): unir, dividir, PDF a imágenes, imágenes a PDF, rotar, eliminar páginas y extraer páginas; todo en navegador con carga diferida de librerías; sin subir archivos ni persistir. Comprimir, proteger y desbloquear PDF quedaron pendientes (requieren `qpdf`/Ghostscript o WASM).
 - Herramientas de productividad (`resources/js/productivity-tools.js` y `productivity-utils.js`): cronómetro con centésimas/vueltas, temporizador con preajustes, Pomodoro con descansos configurables, calculadora de días entre fechas, sumar/restar días, generador de calendarios mensuales, contador regresivo y calculadora de horas trabajadas con cruces de medianoche; todo en navegador, sin persistencia. Temporizadores calculan contra reloj real y usan Web Audio para aviso opcional.
+- Herramientas para desarrolladores (`resources/js/developer-tools.js` y `developer-utils.js`): probador Regex con flags/grupos, formateador SQL con dialectos (carga diferida de `sql-formatter`), generador UUID v4, selector HEX/RGB/HSL, generadores de gradientes/sombras/bordes CSS, conversores JSON↔CSV, probador de timestamps, generador de fragmentos HTML con preview en iframe sandbox y visor de diferencias JSON por rutas; todo en navegador y sin persistencia.
+- Calculadoras financieras (`resources/js/finance-tools.js` y `finance-utils.js`): préstamos con amortización francesa, interés compuesto con aportes y capitalización, salario neto genérico configurable (no fiscal por país), cuotas con pago inicial e interés, rentabilidad/margen/ROI, ahorro y aporte mensual para meta, propinas con división y inflación/poder adquisitivo; todo en navegador, sin persistencia, con parsing de números en formato español. La calculadora de salario neto es orientativa.
+- Herramientas para estudiantes (`resources/js/student-tools.js`, `student-utils.js` y `student-periodic-table-data.js`): calculadora de nota para aprobar, promedio ponderado, fichas de estudio con modo práctica, tiempo de lectura, citas APA 7 (libro, artículo, web), tabla periódica interactiva de 118 elementos, números romanos y notación científica; todo en navegador y sin persistencia. Citas y cálculos son orientativos.
 - Las calculadoras usan componentes Livewire solo como contenedor de vista; los botones no hacen peticiones al servidor. Pruebas JS con `npm test` (Node test runner).
 
 Contacto (`App\Livewire\ContactForm`):
@@ -304,4 +335,4 @@ Credenciales locales del admin: están en `backend/.env` (`ADMIN_EMAIL`, `ADMIN_
 
 ## Estado de validación de referencia
 
-Última validación local: `85 passed` / `479 assertions` en PHPUnit, `41 passed` en `npm test` (calculadoras, imágenes, QR, PDF y productividad), Pint OK, Composer válido, enlaces internos sin errores, assets y Livewire JS `200`, sitemap XML válido, sin secretos en archivos versionados.
+Última validación local: `91 passed` / `675 assertions` en PHPUnit, `68 passed` en `npm test` (calculadoras, imágenes, QR, PDF, productividad, desarrollo, finanzas y estudiantes), Pint OK, Composer válido, enlaces internos sin errores, assets y Livewire JS `200`, sitemap XML válido, sin secretos en archivos versionados.

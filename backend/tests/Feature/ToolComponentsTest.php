@@ -3,37 +3,65 @@
 namespace Tests\Feature;
 
 use App\Livewire\Tools\AddDaysToDate;
+use App\Livewire\Tools\ApaCitationGenerator;
 use App\Livewire\Tools\BasicCalculator;
 use App\Livewire\Tools\CalendarGenerator;
+use App\Livewire\Tools\ColorPicker;
+use App\Livewire\Tools\CompoundInterestCalculator;
 use App\Livewire\Tools\Countdown;
+use App\Livewire\Tools\CssBorderGenerator;
+use App\Livewire\Tools\CssGradientGenerator;
+use App\Livewire\Tools\CssShadowGenerator;
+use App\Livewire\Tools\CsvToJson;
 use App\Livewire\Tools\DateCalculator;
 use App\Livewire\Tools\ExtractPdfPages;
 use App\Livewire\Tools\FaviconGenerator;
+use App\Livewire\Tools\GradeCalculator;
+use App\Livewire\Tools\HtmlGenerator;
 use App\Livewire\Tools\HtmlValidator;
 use App\Livewire\Tools\ImageCompressor;
 use App\Livewire\Tools\ImageConverter;
 use App\Livewire\Tools\ImageCropper;
 use App\Livewire\Tools\ImageResizer;
 use App\Livewire\Tools\ImagesToPdf;
+use App\Livewire\Tools\InflationCalculator;
+use App\Livewire\Tools\InstallmentCalculator;
 use App\Livewire\Tools\InterestCalculator;
+use App\Livewire\Tools\JsonDiffViewer;
 use App\Livewire\Tools\JsonFormatter;
+use App\Livewire\Tools\JsonToCsv;
+use App\Livewire\Tools\LoanCalculator;
 use App\Livewire\Tools\MergePdf;
+use App\Livewire\Tools\NetSalaryCalculator;
 use App\Livewire\Tools\PasswordGenerator;
 use App\Livewire\Tools\PdfToImages;
 use App\Livewire\Tools\PercentageCalculator;
+use App\Livewire\Tools\PeriodicTable;
 use App\Livewire\Tools\PomodoroTimer;
+use App\Livewire\Tools\ProfitabilityCalculator;
 use App\Livewire\Tools\QrGenerator;
+use App\Livewire\Tools\ReadingTimeCalculator;
+use App\Livewire\Tools\RegexTester;
 use App\Livewire\Tools\RemovePdfPages;
+use App\Livewire\Tools\RomanNumeralConverter;
 use App\Livewire\Tools\RotatePdf;
 use App\Livewire\Tools\RuleOfThreeCalculator;
+use App\Livewire\Tools\SavingsCalculator;
 use App\Livewire\Tools\ScientificCalculator;
+use App\Livewire\Tools\ScientificNotationCalculator;
 use App\Livewire\Tools\SlugGenerator;
 use App\Livewire\Tools\SplitPdf;
+use App\Livewire\Tools\SqlFormatter;
 use App\Livewire\Tools\Stopwatch;
+use App\Livewire\Tools\StudyFlashcards;
 use App\Livewire\Tools\SubtractDaysFromDate;
 use App\Livewire\Tools\TextComparator;
 use App\Livewire\Tools\Timer;
+use App\Livewire\Tools\TimestampTester;
+use App\Livewire\Tools\TipCalculator;
 use App\Livewire\Tools\UnitConverter;
+use App\Livewire\Tools\UuidGenerator;
+use App\Livewire\Tools\WeightedAverageCalculator;
 use App\Livewire\Tools\WordCounter;
 use App\Livewire\Tools\WorkHoursCalculator;
 use Livewire\Livewire;
@@ -468,5 +496,154 @@ class ToolComponentsTest extends TestCase
             ->assertSee('workHoursCalculator()', false)
             ->assertSee('Agregar jornada')
             ->assertSee('Total trabajado');
+    }
+
+    public function test_developer_tool_views_render(): void
+    {
+        Livewire::test(RegexTester::class)
+            ->assertSee('Probador de expresiones Regex')
+            ->assertSee('regexTester()', false)
+            ->assertSee('Flags: g global');
+
+        Livewire::test(SqlFormatter::class)
+            ->assertSee('Formateador SQL')
+            ->assertSee('sqlFormatter()', false)
+            ->assertSee('PostgreSQL');
+
+        Livewire::test(UuidGenerator::class)
+            ->assertSee('Generador de UUID')
+            ->assertSee('uuidGenerator()', false)
+            ->assertSee('Mayúsculas');
+
+        Livewire::test(ColorPicker::class)
+            ->assertSee('Selector de colores')
+            ->assertSee('colorPicker()', false)
+            ->assertSee('HEX');
+
+        Livewire::test(CssGradientGenerator::class)
+            ->assertSee('Generador de gradientes CSS')
+            ->assertSee('cssGradientGenerator()', false)
+            ->assertSee('Paradas de color');
+
+        Livewire::test(CssShadowGenerator::class)
+            ->assertSee('Generador de sombras CSS')
+            ->assertSee('cssShadowGenerator()', false)
+            ->assertSee('Sombra de caja (box-shadow)');
+
+        Livewire::test(CssBorderGenerator::class)
+            ->assertSee('Generador de bordes CSS')
+            ->assertSee('cssBorderGenerator()', false)
+            ->assertSee('Superior izquierda');
+
+        Livewire::test(JsonToCsv::class)
+            ->assertSee('Conversor JSON a CSV')
+            ->assertSee('jsonToCsv()', false)
+            ->assertSee('Aplanar objetos anidados');
+
+        Livewire::test(CsvToJson::class)
+            ->assertSee('Conversor CSV a JSON')
+            ->assertSee('csvToJson()', false)
+            ->assertSee('Detectar automáticamente');
+
+        Livewire::test(TimestampTester::class)
+            ->assertSee('Probador de timestamps')
+            ->assertSee('timestampTester()', false)
+            ->assertSee('Unix a fecha');
+
+        Livewire::test(HtmlGenerator::class)
+            ->assertSee('Generador de código HTML')
+            ->assertSee('htmlGenerator()', false)
+            ->assertSee('Vista previa');
+
+        Livewire::test(JsonDiffViewer::class)
+            ->assertSee('Visor de diferencias JSON')
+            ->assertSee('jsonDiffViewer()', false)
+            ->assertSee('Diferencias');
+    }
+
+    public function test_finance_tool_views_render(): void
+    {
+        Livewire::test(LoanCalculator::class)
+            ->assertSee('Calculadora de préstamos')
+            ->assertSee('loanCalculator()', false)
+            ->assertSee('Cuota mensual');
+
+        Livewire::test(CompoundInterestCalculator::class)
+            ->assertSee('Calculadora de interés compuesto')
+            ->assertSee('compoundInterestCalculator()', false)
+            ->assertSee('Capitalización');
+
+        Livewire::test(NetSalaryCalculator::class)
+            ->assertSee('Calculadora de salario neto')
+            ->assertSee('netSalaryCalculator()', false)
+            ->assertSee('Frecuencia de pago');
+
+        Livewire::test(InstallmentCalculator::class)
+            ->assertSee('Calculadora de cuotas')
+            ->assertSee('installmentCalculator()', false)
+            ->assertSee('Número de cuotas');
+
+        Livewire::test(ProfitabilityCalculator::class)
+            ->assertSee('Calculadora de rentabilidad')
+            ->assertSee('profitabilityCalculator()', false)
+            ->assertSee('Costo o inversión inicial');
+
+        Livewire::test(SavingsCalculator::class)
+            ->assertSee('Calculadora de ahorro')
+            ->assertSee('savingsCalculator()', false)
+            ->assertSee('Proyectar ahorro');
+
+        Livewire::test(TipCalculator::class)
+            ->assertSee('Calculadora de propinas')
+            ->assertSee('tipCalculator()', false)
+            ->assertSee('Propina (%)');
+
+        Livewire::test(InflationCalculator::class)
+            ->assertSee('Calculadora de inflación')
+            ->assertSee('inflationCalculator()', false)
+            ->assertSee('Poder adquisitivo futuro');
+    }
+
+    public function test_student_tool_views_render(): void
+    {
+        Livewire::test(GradeCalculator::class)
+            ->assertSee('Calculadora de notas')
+            ->assertSee('gradeCalculator()', false)
+            ->assertSee('Nota necesaria en lo que queda');
+
+        Livewire::test(WeightedAverageCalculator::class)
+            ->assertSee('Calculadora de promedio ponderado')
+            ->assertSee('weightedAverageCalculator()', false)
+            ->assertSee('Añadir nota');
+
+        Livewire::test(StudyFlashcards::class)
+            ->assertSee('Generador de fichas de estudio')
+            ->assertSee('studyFlashcards()', false)
+            ->assertSee('Modo estudio');
+
+        Livewire::test(ReadingTimeCalculator::class)
+            ->assertSee('Calculadora de tiempo de lectura')
+            ->assertSee('readingTimeCalculator()', false)
+            ->assertSee('Tiempo de lectura');
+
+        Livewire::test(ApaCitationGenerator::class)
+            ->assertSee('Generador de citas bibliográficas APA')
+            ->assertSee('apaCitationGenerator()', false)
+            ->assertSee('Referencia APA');
+
+        Livewire::test(PeriodicTable::class)
+            ->assertSee('Tabla periódica interactiva')
+            ->assertSee('periodicTable()', false)
+            ->assertSee('Buscar elemento');
+
+        Livewire::test(RomanNumeralConverter::class)
+            ->assertSee('Conversor de números romanos')
+            ->assertSee('romanNumeralConverter()', false)
+            ->assertSee('Decimal a romano');
+
+        Livewire::test(ScientificNotationCalculator::class)
+            ->assertSee('Calculadora de notación científica')
+            ->assertSee('scientificNotationCalculator()', false)
+            ->assertSee('Notación científica');
     }
 }

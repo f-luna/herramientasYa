@@ -149,6 +149,57 @@ class PublicSiteTest extends TestCase
             ->assertSee('dateCalculator()', false);
     }
 
+    public function test_developer_tools_category_and_pages_are_available(): void
+    {
+        $this->get('/categorias/desarrollo')
+            ->assertOk()
+            ->assertSee('Probador de expresiones Regex')
+            ->assertSee('Formateador SQL');
+
+        $this->get('/herramientas?q=uuid')
+            ->assertOk()
+            ->assertSee('Generador de UUID');
+
+        $this->get('/herramientas/formateador-sql')
+            ->assertOk()
+            ->assertSee('Formateador SQL')
+            ->assertSee('sqlFormatter()', false);
+    }
+
+    public function test_finance_category_and_tools_are_available(): void
+    {
+        $this->get('/categorias/finanzas')
+            ->assertOk()
+            ->assertSee('Calculadora de préstamos')
+            ->assertSee('Calculadora de inflación');
+
+        $this->get('/herramientas?q=propina')
+            ->assertOk()
+            ->assertSee('Calculadora de propinas');
+
+        $this->get('/herramientas/calculadora-de-prestamos')
+            ->assertOk()
+            ->assertSee('Calculadora de préstamos')
+            ->assertSee('loanCalculator()', false);
+    }
+
+    public function test_student_category_and_tools_are_available(): void
+    {
+        $this->get('/categorias/estudiantes')
+            ->assertOk()
+            ->assertSee('Calculadora de notas')
+            ->assertSee('Tabla periódica');
+
+        $this->get('/herramientas?q=notas')
+            ->assertOk()
+            ->assertSee('Calculadora de notas');
+
+        $this->get('/herramientas/tabla-periodica')
+            ->assertOk()
+            ->assertSee('Tabla periódica interactiva')
+            ->assertSee('periodicTable()', false);
+    }
+
     public function test_sitemap_lists_published_content_only(): void
     {
         $draft = Tool::factory()->create(['slug' => 'borrador-sitemap']);

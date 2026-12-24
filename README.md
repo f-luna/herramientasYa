@@ -2,7 +2,7 @@
 
 Monorepo de desarrollo local para HerramientasYa. La aplicación Laravel 13 vive en `backend/`, la configuración de Nginx vive en `nginx/` y `compose.yaml` coordina los servicios desde la raíz.
 
-La infraestructura usa PHP 8.4-FPM, Nginx, PostgreSQL 17, Livewire 4, Filament 5, Blade, Tailwind CSS 4, Vite 8 y Docker Compose. Incluye panel Filament, sitio público, 34 herramientas funcionales, catálogo, búsqueda, contacto, SEO y despliegue local/producción en EC2.
+La infraestructura usa PHP 8.4-FPM, Nginx, PostgreSQL 17, Livewire 4, Filament 5, Blade, Tailwind CSS 4, Vite 8 y Docker Compose. Incluye panel Filament, sitio público, 62 herramientas funcionales, catálogo, búsqueda, contacto, SEO y despliegue local/producción en EC2.
 
 ## Estructura
 
@@ -308,7 +308,7 @@ docker compose exec backend php artisan migrate
 docker compose exec backend php artisan db:seed --force
 ```
 
-El seed crea 9 categorías y 34 herramientas publicadas con sus componentes funcionales.
+El seed crea 10 categorías y 62 herramientas publicadas con sus componentes funcionales.
 
 ## Sitio público
 
@@ -332,6 +332,14 @@ Herramientas funcionales implementadas:
 - Calculadora (`basic-calculator`): operaciones básicas, porcentajes y teclado, con cálculo instantáneo en el navegador.
 - Calculadora científica (`scientific-calculator`): trigonometría DEG/RAD, logaritmos, potencias, raíces, factoriales y paréntesis.
 - Calculadora de interés (`interest-calculator`): interés simple y compuesto con tasa anual, plazo y frecuencia de capitalización.
+- Calculadora de préstamos (`loan-calculator`): cuota fija, intereses totales y tabla de amortización.
+- Calculadora de interés compuesto (`compound-interest-calculator`): capital inicial, aportes mensuales, capitalización y proyección anual.
+- Calculadora de salario neto (`net-salary-calculator`): salario bruto a neto con deducciones configurables.
+- Calculadora de cuotas (`installment-calculator`): distribución en cuotas con pago inicial e interés opcional.
+- Calculadora de rentabilidad (`profitability-calculator`): ganancia, margen y ROI.
+- Calculadora de ahorro (`savings-calculator`): proyección de ahorro y aporte mensual necesario para una meta.
+- Calculadora de propinas (`tip-calculator`): propina, total y división de cuenta entre personas.
+- Calculadora de inflación (`inflation-calculator`): costo futuro, poder adquisitivo e inflación acumulada.
 - Compresor de imágenes (`image-compressor`): reduce el peso de JPG, PNG y WebP en el navegador.
 - Redimensionador de imágenes (`image-resizer`): cambia ancho y alto manteniendo la proporción.
 - Convertidor de imágenes (`image-converter`): convierte entre JPG, PNG y WebP.
@@ -357,6 +365,26 @@ Herramientas funcionales implementadas:
 - Generador de calendarios (`calendar-generator`): calendario mensual con navegación y semana iniciando en lunes o domingo.
 - Contador regresivo (`countdown`): cuenta regresiva para eventos en días, horas, minutos y segundos.
 - Calculadora de horas trabajadas (`work-hours-calculator`): suma jornadas, descuenta descansos y detecta cruces de medianoche.
+- Probador de expresiones Regex (`regex-tester`): prueba patrones, flags, coincidencias y grupos de captura.
+- Formateador SQL (`sql-formatter`): organiza consultas con dialecto, sangría y palabras clave configurables.
+- Generador de UUID (`uuid-generator`): crea UUID v4 en lote con mayúsculas o sin guiones.
+- Selector de colores (`color-picker`): convierte entre HEX, RGB y HSL con vista previa.
+- Generador de gradientes CSS (`css-gradient-generator`): crea gradientes lineales, radiales y cónicos.
+- Generador de sombras CSS (`css-shadow-generator`): diseña `box-shadow` y `text-shadow` por capas.
+- Generador de bordes CSS (`css-border-generator`): ajusta `border-radius` y bordes con estilo y color.
+- Conversor JSON a CSV (`json-to-csv`): transforma arrays de objetos con escape y objetos anidados.
+- Conversor CSV a JSON (`csv-to-json`): convierte CSV con comillas, saltos y detección de delimitador.
+- Probador de timestamps (`timestamp-tester`): convierte Unix, ISO 8601, UTC y hora local.
+- Generador de código HTML (`html-generator`): crea fragmentos HTML con vista previa segura.
+- Visor de diferencias JSON (`json-diff-viewer`): compara estructuras JSON por rutas.
+- Calculadora de notas (`grade-calculator`): calcula la nota necesaria para aprobar según el peso restante.
+- Calculadora de promedio ponderado (`weighted-average-calculator`): promedio con notas y porcentajes.
+- Generador de fichas de estudio (`study-flashcards`): tarjetas de pregunta y respuesta con modo estudio.
+- Calculadora de tiempo de lectura (`reading-time-calculator`): tiempo estimado, palabras, caracteres, oraciones y párrafos.
+- Generador de citas bibliográficas APA (`apa-citation-generator`): referencias APA 7 para libros, artículos y páginas web.
+- Tabla periódica (`periodic-table`): 118 elementos con búsqueda, filtros y detalle.
+- Conversor de números romanos (`roman-numeral-converter`): decimal ↔ romano del 1 al 3999.
+- Calculadora de notación científica (`scientific-notation-calculator`): decimal ↔ notación científica.
 
 El detalle técnico está en [docs/sitio-publico.md](docs/sitio-publico.md).
 
@@ -556,7 +584,7 @@ Abre Docker Desktop y espera a que el motor esté activo. Verifica con `docker i
 
 ## Alcance
 
-- MVP funcional: panel Filament, catálogo público, 34 herramientas, contacto y SEO.
+- MVP funcional: panel Filament, catálogo público, 62 herramientas, contacto y SEO.
 - Sin Redis.
 - Sin Apache.
 - Sin PHP ni PostgreSQL instalados en macOS.

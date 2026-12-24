@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Livewire\Tools;
+
+use Illuminate\Contracts\View\View;
+use Livewire\Component;
+
+class JsonToCsv extends Component
+{
+    public function render(): View
+    {
+        return view('livewire.tools.json-to-csv');
+    }
+}

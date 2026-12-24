@@ -1,37 +1,65 @@
 <?php
 
 use App\Livewire\Tools\AddDaysToDate;
+use App\Livewire\Tools\ApaCitationGenerator;
 use App\Livewire\Tools\BasicCalculator;
 use App\Livewire\Tools\CalendarGenerator;
+use App\Livewire\Tools\ColorPicker;
+use App\Livewire\Tools\CompoundInterestCalculator;
 use App\Livewire\Tools\Countdown;
+use App\Livewire\Tools\CssBorderGenerator;
+use App\Livewire\Tools\CssGradientGenerator;
+use App\Livewire\Tools\CssShadowGenerator;
+use App\Livewire\Tools\CsvToJson;
 use App\Livewire\Tools\DateCalculator;
 use App\Livewire\Tools\ExtractPdfPages;
 use App\Livewire\Tools\FaviconGenerator;
+use App\Livewire\Tools\GradeCalculator;
+use App\Livewire\Tools\HtmlGenerator;
 use App\Livewire\Tools\HtmlValidator;
 use App\Livewire\Tools\ImageCompressor;
 use App\Livewire\Tools\ImageConverter;
 use App\Livewire\Tools\ImageCropper;
 use App\Livewire\Tools\ImageResizer;
 use App\Livewire\Tools\ImagesToPdf;
+use App\Livewire\Tools\InflationCalculator;
+use App\Livewire\Tools\InstallmentCalculator;
 use App\Livewire\Tools\InterestCalculator;
+use App\Livewire\Tools\JsonDiffViewer;
 use App\Livewire\Tools\JsonFormatter;
+use App\Livewire\Tools\JsonToCsv;
+use App\Livewire\Tools\LoanCalculator;
 use App\Livewire\Tools\MergePdf;
+use App\Livewire\Tools\NetSalaryCalculator;
 use App\Livewire\Tools\PasswordGenerator;
 use App\Livewire\Tools\PdfToImages;
 use App\Livewire\Tools\PercentageCalculator;
+use App\Livewire\Tools\PeriodicTable;
 use App\Livewire\Tools\PomodoroTimer;
+use App\Livewire\Tools\ProfitabilityCalculator;
 use App\Livewire\Tools\QrGenerator;
+use App\Livewire\Tools\ReadingTimeCalculator;
+use App\Livewire\Tools\RegexTester;
 use App\Livewire\Tools\RemovePdfPages;
+use App\Livewire\Tools\RomanNumeralConverter;
 use App\Livewire\Tools\RotatePdf;
 use App\Livewire\Tools\RuleOfThreeCalculator;
+use App\Livewire\Tools\SavingsCalculator;
 use App\Livewire\Tools\ScientificCalculator;
+use App\Livewire\Tools\ScientificNotationCalculator;
 use App\Livewire\Tools\SlugGenerator;
 use App\Livewire\Tools\SplitPdf;
+use App\Livewire\Tools\SqlFormatter;
 use App\Livewire\Tools\Stopwatch;
+use App\Livewire\Tools\StudyFlashcards;
 use App\Livewire\Tools\SubtractDaysFromDate;
 use App\Livewire\Tools\TextComparator;
 use App\Livewire\Tools\Timer;
+use App\Livewire\Tools\TimestampTester;
+use App\Livewire\Tools\TipCalculator;
 use App\Livewire\Tools\UnitConverter;
+use App\Livewire\Tools\UuidGenerator;
+use App\Livewire\Tools\WeightedAverageCalculator;
 use App\Livewire\Tools\WordCounter;
 use App\Livewire\Tools\WorkHoursCalculator;
 
@@ -178,6 +206,118 @@ return [
         'work-hours-calculator' => [
             'label' => 'Calculadora de horas trabajadas',
             'component' => WorkHoursCalculator::class,
+        ],
+        'regex-tester' => [
+            'label' => 'Probador de expresiones Regex',
+            'component' => RegexTester::class,
+        ],
+        'sql-formatter' => [
+            'label' => 'Formateador SQL',
+            'component' => SqlFormatter::class,
+        ],
+        'uuid-generator' => [
+            'label' => 'Generador de UUID',
+            'component' => UuidGenerator::class,
+        ],
+        'color-picker' => [
+            'label' => 'Selector de colores',
+            'component' => ColorPicker::class,
+        ],
+        'css-gradient-generator' => [
+            'label' => 'Generador de gradientes CSS',
+            'component' => CssGradientGenerator::class,
+        ],
+        'css-shadow-generator' => [
+            'label' => 'Generador de sombras CSS',
+            'component' => CssShadowGenerator::class,
+        ],
+        'css-border-generator' => [
+            'label' => 'Generador de bordes CSS',
+            'component' => CssBorderGenerator::class,
+        ],
+        'json-to-csv' => [
+            'label' => 'Conversor JSON a CSV',
+            'component' => JsonToCsv::class,
+        ],
+        'csv-to-json' => [
+            'label' => 'Conversor CSV a JSON',
+            'component' => CsvToJson::class,
+        ],
+        'timestamp-tester' => [
+            'label' => 'Probador de timestamps',
+            'component' => TimestampTester::class,
+        ],
+        'html-generator' => [
+            'label' => 'Generador de código HTML',
+            'component' => HtmlGenerator::class,
+        ],
+        'json-diff-viewer' => [
+            'label' => 'Visor de diferencias JSON',
+            'component' => JsonDiffViewer::class,
+        ],
+        'loan-calculator' => [
+            'label' => 'Calculadora de préstamos',
+            'component' => LoanCalculator::class,
+        ],
+        'compound-interest-calculator' => [
+            'label' => 'Calculadora de interés compuesto',
+            'component' => CompoundInterestCalculator::class,
+        ],
+        'net-salary-calculator' => [
+            'label' => 'Calculadora de salario neto',
+            'component' => NetSalaryCalculator::class,
+        ],
+        'installment-calculator' => [
+            'label' => 'Calculadora de cuotas',
+            'component' => InstallmentCalculator::class,
+        ],
+        'profitability-calculator' => [
+            'label' => 'Calculadora de rentabilidad',
+            'component' => ProfitabilityCalculator::class,
+        ],
+        'savings-calculator' => [
+            'label' => 'Calculadora de ahorro',
+            'component' => SavingsCalculator::class,
+        ],
+        'tip-calculator' => [
+            'label' => 'Calculadora de propinas',
+            'component' => TipCalculator::class,
+        ],
+        'inflation-calculator' => [
+            'label' => 'Calculadora de inflación',
+            'component' => InflationCalculator::class,
+        ],
+        'grade-calculator' => [
+            'label' => 'Calculadora de notas',
+            'component' => GradeCalculator::class,
+        ],
+        'weighted-average-calculator' => [
+            'label' => 'Calculadora de promedio ponderado',
+            'component' => WeightedAverageCalculator::class,
+        ],
+        'study-flashcards' => [
+            'label' => 'Generador de fichas de estudio',
+            'component' => StudyFlashcards::class,
+        ],
+        'reading-time-calculator' => [
+            'label' => 'Calculadora de tiempo de lectura',
+            'component' => ReadingTimeCalculator::class,
+        ],
+        'apa-citation-generator' => [
+            'label' => 'Generador de citas bibliográficas APA',
+            'component' => ApaCitationGenerator::class,
+        ],
+        'periodic-table' => [
+            'label' => 'Tabla periódica',
+            'component' => PeriodicTable::class,
+        ],
+        'roman-numeral-converter' => [
+            'label' => 'Conversor de números romanos',
+            'component' => RomanNumeralConverter::class,
+        ],
+        'scientific-notation-calculator' => [
+            'label' => 'Calculadora de notación científica',
+            'component' => ScientificNotationCalculator::class,
         ],
     ],
 ];
